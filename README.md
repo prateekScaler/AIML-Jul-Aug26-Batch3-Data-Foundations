@@ -12,10 +12,22 @@ Every class has an interactive class page, full notes, runnable code and a noteb
 | 2 | Food Delivery Data Exploration and Analysis 2 | [Open the class page](https://prateekscaler.github.io/AIML-Jul-Aug26-Batch3-Data-Foundations/Class-02-Food-Delivery-Data-Exploration-2/) · [notes](Class-02-Food-Delivery-Data-Exploration-2/README.md) · [practice](Class-02-Food-Delivery-Data-Exploration-2/PRACTICE.md) · [code](Class-02-Food-Delivery-Data-Exploration-2/code/) · [notebook](https://colab.research.google.com/github/prateekScaler/AIML-Jul-Aug26-Batch3-Data-Foundations/blob/main/Class-02-Food-Delivery-Data-Exploration-2/Data-Foundations-Class-02-Food-Delivery-Data-Exploration-2.ipynb) |
 | 3 | Food Delivery Data Exploration and Analysis 2 Continued | [Open the class page](https://prateekscaler.github.io/AIML-Jul-Aug26-Batch3-Data-Foundations/Class-03-Food-Delivery-Data-Exploration-2-Continued/) · [notes](Class-03-Food-Delivery-Data-Exploration-2-Continued/README.md) · [practice](Class-03-Food-Delivery-Data-Exploration-2-Continued/PRACTICE.md) · [code](Class-03-Food-Delivery-Data-Exploration-2-Continued/code/) · [notebook](https://colab.research.google.com/github/prateekScaler/AIML-Jul-Aug26-Batch3-Data-Foundations/blob/main/Class-03-Food-Delivery-Data-Exploration-2-Continued/Data-Foundations-Class-03-Food-Delivery-Data-Exploration-2-Continued.ipynb) |
 | 4 | Food Delivery Data Exploration and Analysis 3 | [Open the class page](https://prateekscaler.github.io/AIML-Jul-Aug26-Batch3-Data-Foundations/Class-04-Food-Delivery-Data-Exploration-3/) · [notes](Class-04-Food-Delivery-Data-Exploration-3/README.md) · [practice](Class-04-Food-Delivery-Data-Exploration-3/PRACTICE.md) · [code](Class-04-Food-Delivery-Data-Exploration-3/code/) · [notebook](https://colab.research.google.com/github/prateekScaler/AIML-Jul-Aug26-Batch3-Data-Foundations/blob/main/Class-04-Food-Delivery-Data-Exploration-3/Data-Foundations-Class-04-Food-Delivery-Data-Exploration-3.ipynb) |
-| 5 | Food Delivery Data Exploration and Analysis 4 | coming up |
+| 5 | Food Delivery Data Exploration and Analysis 4 | [Open the class page](https://prateekscaler.github.io/AIML-Jul-Aug26-Batch3-Data-Foundations/Class-05-Food-Delivery-Data-Exploration-4/) · [notes](Class-05-Food-Delivery-Data-Exploration-4/README.md) · [practice](Class-05-Food-Delivery-Data-Exploration-4/PRACTICE.md) · [code](Class-05-Food-Delivery-Data-Exploration-4/code/) · [notebook](https://colab.research.google.com/github/prateekScaler/AIML-Jul-Aug26-Batch3-Data-Foundations/blob/main/Class-05-Food-Delivery-Data-Exploration-4/Data-Foundations-Class-05-Food-Delivery-Data-Exploration-4.ipynb) |
 | 6 | Food Delivery Data Exploration and Analysis 5 | coming up |
 | 7 | Amazon Sales Data Analysis 1 | coming up |
 | 8 | Amazon Sales Data Analysis 2 | coming up |
 | 9 | Amazon Sales Data Analysis 3 | coming up |
 | 10 | Amazon Sales Data Analysis 4 | coming up |
 | 11 | Analyzing Sachin Tendulkar's ODI Career | coming up |
+
+## What we have covered so far
+
+| Class | Concepts covered in class |
+|---|---|
+| 1 | Why data comes before AI; what machine learning and EDA are; Google Colab; Python lists against NumPy arrays; `np.array`; why NumPy is fast; an array holds one type only |
+| 2 | `dtype`; `shape`, `ndim` and `size`; reading a shape from the brackets; transpose (`.T`); text is not a number: `astype` and cleaning the costs; indexing; slicing; 2D arrays: rows and columns |
+| 3 | `np.arange`; slicing with a step and reversing; filtering with masks and two conditions (`&`); `np.column_stack`; `reshape` and `-1`; aggregates (`sum`, `mean`, `max`, `min`, `std`) and `axis`; `np.any`, `np.all`, `np.where` |
+| 4 | Sorting: `np.sort` and `np.argsort`; element-wise maths (`*`, `+`) on arrays; matrix multiplication (`@`, `np.dot`, `np.matmul`) and its shape rule; broadcasting |
+| 5 | The broadcasting rule (line up from the right; equal, or 1); `np.tile`; `np.vectorize`; splitting (`np.split`, `np.hsplit`, `np.vsplit`); stacking (`np.vstack`, `np.hstack`, `np.concatenate`); an introduction to Pandas: why it exists and where the name comes from |
+
+Each class page and its notes hold the full material for that class, including parts planned for the class that were not reached. Pandas on the Zomato file (Series, DataFrame, reading the file, rows and columns) is taught in Class 6.

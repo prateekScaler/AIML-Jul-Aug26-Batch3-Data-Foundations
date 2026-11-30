@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 5 · Food Delivery Data Exploration and Analysis 4</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<style>
+.ask.biz,.take.biz{border-left-color:var(--amber)!important}
+.biz .who{color:var(--amber)}
+.take.biz::before,.take.blk::before{content:""!important}
+.take.blk{border-left-color:var(--indigo)!important}
+</style><style>
+.mmv{margin:18px auto 4px;max-width:640px;text-align:center;font-size:.95rem;color:var(--text)}
+.mmv-title{font-weight:700;margin-bottom:8px}
+.mmv-presets button,.mmv-ctl button{font:inherit;font-size:.85rem;background:none;border:1.5px solid var(--border,#cbd5e1);border-radius:6px;padding:4px 10px;margin:0 4px;cursor:pointer;color:var(--text)}
+.mmv-presets button.on{border-color:#6366f1;color:#4338ca;font-weight:700}
+.mmv-ctl button.mmv-next{border-color:#10b981;color:#047857;font-weight:700}
+.mmv-grids{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 10px;flex-wrap:wrap}
+.mmv-g{display:grid;gap:4px}
+.mmv-g .lbl{font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.mmv-c{min-width:46px;height:32px;line-height:28px;border:2px solid #94a3b8;border-radius:6px;background:#fff;color:#0f172a;font-family:Menlo,monospace;font-size:.9rem;transition:background .25s,border-color .25s}
+.mmv-c.row{background:#dcfce7;border-color:#10b981}
+.mmv-c.col{background:#fef3c7;border-color:#f59e0b}
+.mmv-c.res{cursor:pointer;color:#94a3b8}
+.mmv-c.res.done{color:#0f172a}
+.mmv-c.res.cur{background:#dcfce7;border-color:#10b981;color:#0f172a;font-weight:700}
+.mmv-op{font-size:1.3rem;font-weight:700}
+.mmv-sum{min-height:2.6em;font-size:1rem;margin:4px 0 10px}
+.mmv-sum .g{color:#047857;font-weight:700} .mmv-sum .y{color:#b45309;font-weight:700}
+</style>
+<style>.pq{display:none;font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}</style>
+</head>
+<body data-key="aiml3-df-c05" data-class="Class 5" data-title="Food Delivery Data Exploration and Analysis 4" data-course="Data Foundations · AIML Jul-Aug26 Batch 3" data-date="2026-11-30" data-tool-url="https://colab.research.google.com/" data-tool-label="Colab">
+
+<div class="cover" id="cover">
+  <h1><small>Class 5</small>Food Delivery Data Exploration and Analysis 4</h1>
+  <div class="by">Prateek Vijay</div>
+</div>
+
+<main class="main"><div class="wrap">
+
+<section class="step" data-nav="Last class" data-tag="Recap">
+  <h2>Before we start: two questions on last class</h2>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>A = np.array([[1, 2], [3, 4]])
+print(A @ np.array([10, 20]))</pre>
+    <div class="opts">
+      <button class="opt"><code>[[10 40] [30 80]]</code></button>
+      <button class="opt" data-ok><code>[ 50 110]</code></button>
+      <button class="opt"><code>[40 60]</code></button>
+      <button class="opt"><code>160</code></button>
+    </div>
+    <div class="expl"><b>[ 50 110].</b> <code>@</code> takes each row with the column <code>[10 20]</code>, multiplies in pairs and adds: 1 × 10 + 2 × 20 = 50, then 3 × 10 + 4 × 20 = 110. <code>[[10 40] [30 80]]</code> is <code>A * [10, 20]</code>: element by element, no adding.
+<div class="diag"><svg viewBox="0 0 560 94" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="8" width="230" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="131" y="29.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">row 0: [1 2] @ [10 20]</text><text x="260" y="30" text-anchor="start" font-size="13" fill="#047857">10 + 40 = 50</text><rect x="16" y="50" width="230" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="131" y="71.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">row 1: [3 4] @ [10 20]</text><text x="260" y="72" text-anchor="start" font-size="13" fill="#047857">30 + 80 = 110</text></svg><div class="cap">A row times a column, then add.</div></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">Shape <code>(2, 3) @ (3, 4)</code> gives which shape?</div>
+    
+    <div class="opts">
+      <button class="opt"><code>(3, 3)</code></button>
+      <button class="opt"><code>(2, 3)</code></button>
+      <button class="opt">An error</button>
+      <button class="opt" data-ok><code>(2, 4)</code></button>
+    </div>
+    <div class="expl"><b>(2, 4).</b> The middle numbers match (3 and 3), and the outside numbers stay: 2 and 4.
+<div class="diag"><svg viewBox="0 0 560 52" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="8" width="230" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="131" y="29.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">(2, 3) @ (3, 4)</text><text x="260" y="30" text-anchor="start" font-size="13" fill="#047857">middle 3 = 3, keep the outside: (2, 4)</text></svg><div class="cap">Keep the outside numbers.</div></div></div>
+  </div>
+  <ul class="b" data-brk><li><b>When <code>*</code> and when <code>@</code>?</b> A rule of thumb: one answer <b>per position</b> → <code>*</code>. Multiply in pairs <b>and add up</b> to a total or a score → <code>@</code>.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">Two dishes cost ₹100 and ₹200. Each gets its own price rise: 10% and 5%. You want each new price. Which do you use on <code>[100, 200]</code> and <code>[1.1, 1.05]</code>?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>Element-wise <code>*</code></button>
+      <button class="opt">Matrix multiplication <code>@</code></button>
+      <button class="opt">Either: they give the same</button>
+      <button class="opt">Neither</button>
+    </div>
+    <div class="expl"><b>Element-wise <code>*</code>.</b> One answer per dish: 100 × 1.1 and 200 × 1.05, giving <code>[110. 210.]</code>. <code>@</code> would add the two products into one number, 320, which is no dish's price.
+</div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">Two outlets sold dosa, coffee and vada: <code>orders</code> is a <code>(2, 3)</code> table, one row per outlet. Prices are ₹80, ₹30, ₹40. You want <b>each outlet's revenue</b>. Which do you use?</div>
+    <pre class="py" data-file="x.py" data-nocopy>orders = np.array([[20, 35, 10],
+                   [12, 18, 25]])
+prices = np.array([80, 30, 40])</pre>
+    <div class="opts">
+      <button class="opt">Element-wise <code>*</code></button>
+      <button class="opt" data-ok>Matrix multiplication <code>@</code></button>
+      <button class="opt">Either: they give the same</button>
+      <button class="opt">Neither</button>
+    </div>
+    <div class="expl"><b>Matrix multiplication <code>@</code>.</b> Each outlet's revenue is one number: its row times the prices, added up. <code>orders @ prices</code> gives <code>[3050 2500]</code>: 20 × 80 + 35 × 30 + 10 × 40 = 3050. <code>orders * prices</code> gives the 6 line amounts, <code>[[1600 1050 400] [960 540 1000]]</code>; you would still have to add each row.
+</div>
+  </div>
+</section>
+
+<section class="step" data-nav="Today's questions" data-tag="Today">
+  <h2>Today: the questions the business asks</h2>
+  <ul class="b"><li>Same food delivery app, same 10 restaurants. Last class ended with broadcasting. Today we make its rule simple, finish two tools, and meet Pandas.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Who asks</th><th>The question</th><th>The tool today</th></tr>
+    <tr><td>Pricing</td><td>Will one fee or discount list fit a whole menu table?</td><td>the broadcasting rule</td></tr>
+    <tr><td>New outlets</td><td>A copy of the menu for every outlet</td><td><code>np.tile</code></td></tr>
+    <tr><td>Marketing</td><td>Tag and discount restaurants with our own Python rule</td><td><code>np.vectorize</code></td></tr>
+    <tr><td>The data science team</td><td>Keep some restaurants aside to test a model</td><td><code>np.split</code></td></tr>
+    <tr><td>The manager</td><td>New restaurants joined; a new column arrived</td><td><code>np.vstack</code>, <code>np.hstack</code></td></tr>
+    <tr><td>The analyst</td><td>Data with names and mixed types: the real Zomato file</td><td>Pandas: why it exists, and NumPy against Pandas</td></tr>
+  </table>
+  <div class="take">Every tool today answers one of these. At the end, we fill in the answers.</div>
+</section>
+
+<section class="step" data-nav="The rule" data-tag="Broadcasting rule">
+  <h2>The broadcasting rule, in simple words</h2>
+  <ul class="b"><li><b>Broadcasting</b>: NumPy can add, subtract or multiply two arrays of <b>different shapes</b> by stretching the smaller one. Why: one fee or discount reaches every price in one line.</li></ul>
+  <div class="anat" data-brk><div class="a"><code>1. Line them up</code><div class="m">write the two shapes one under the other, lined up at the right end</div></div><div class="a"><code>2. Check each pair</code><div class="m">the two numbers must be equal, or one of them must be 1</div></div><div class="a"><code>3. A 1 stretches</code><div class="m">it grows to match the other number. Anything else is an error.</div></div></div>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Pricing:</b> add a ₹20 packing fee to three dishes: ₹100, ₹200, ₹300.</div></div>
+  <div class="ask"><span class="ic">✋</span><div><code>(3,)</code> and one number. Does it fit?</div></div>
+  <pre class="py" data-file="broadcasting_rule.py" data-wide>prices = np.array([100, 200, 300])
+print(prices + 20)</pre>
+  <div class="vote">
+    <div class="vopt" data-win>Yes: [120 220 320]</div>
+    <div class="vopt">No: an error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">[120 220 320]</div>
+    <ul class="b">
+      <li>One number fits anything: it is the smallest shape there is, and it stretches to <code>(3,)</code>.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 116" xmlns="http://www.w3.org/2000/svg"><text x="219" y="44" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">prices</text><text x="219" y="92" text-anchor="end" font-size="12" font-weight="700" fill="#0f172a">added</text><rect x="233" y="24" width="70" height="32" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="268" y="44.5" text-anchor="middle" font-size="14" font-family="Menlo,monospace" fill="#0f172a">100</text><rect x="311" y="24" width="70" height="32" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="346" y="44.5" text-anchor="middle" font-size="14" font-family="Menlo,monospace" fill="#0f172a">200</text><rect x="389" y="24" width="70" height="32" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="424" y="44.5" text-anchor="middle" font-size="14" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="233" y="72" width="70" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="268" y="92.5" text-anchor="middle" font-size="14" font-family="Menlo,monospace" fill="#0f172a">20</text><rect x="311" y="72" width="70" height="32" rx="6" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="346.0" y="93" text-anchor="middle" font-size="14" fill="#b45309">20</text><rect x="389" y="72" width="70" height="32" rx="6" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="424.0" y="93" text-anchor="middle" font-size="14" fill="#b45309">20</text></svg><div class="cap">The 20 stretches to 3 places. Dashed: reused, not stored.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> one fee, tax or discount reaches every price, whether there are 3 or 3 lakh.</div>
+</section>
+
+<section class="step" data-nav="A table and a row" data-tag="Broadcasting rule">
+  <h2>A table and a row: check it like this</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Pricing:</b> two outlets, three dishes. One packaging charge per dish, for both outlets.</div></div>
+  <ul class="b"><li><b>What the numbers mean.</b> <code>menu</code> has shape <code>(2, 3)</code>: <b>2</b> rows, one per outlet, and <b>3</b> columns, one per dish. <code>packing</code> has shape <code>(3,)</code>: just <b>3</b> numbers, one per dish, and no rows at all.</li></ul>
+  <ol style="margin:.5rem 0 .5rem 1.6rem;padding-left:0"><li>Put the shapes in a table: rows on the left, columns on the right. Line them up at the right end.</li><li>Columns: 3 dishes in the menu, 3 dishes in the packing list. Equal ✓.</li><li>Rows: the menu has 2 outlets; the packing list has no rows, which counts as 1 ✓. A 1 stretches: the packing row is used for both outlets.</li><li>Both checks ✓, so it works. The result keeps the bigger number in each place: <code>(2, 3)</code>, 2 outlets × 3 dishes.</li></ol>
+  <pre class="py" data-file="broadcasting_rule.py" data-wide>menu = np.array([[250, 40, 60],
+                 [230, 45, 65]])
+packing = np.array([10, 5, 15])
+print(menu.shape, packing.shape)
+print(menu + packing)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">(2, 3) (3,)
+[[260  45  75]
+ [240  50  80]]</div>
+    <ul class="b">
+      <li>The packing row was added to both outlets. With only 2 numbers, <code>(2,)</code>, the right column is 3 against 2: ✗, an error.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 108" xmlns="http://www.w3.org/2000/svg"><text x="128.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">menu (2, 3)</text><rect x="55" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="78" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="105" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="128" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="155" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="178" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><rect x="55" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="78" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">230</text><rect x="105" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="128" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">45</text><rect x="155" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="178" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">65</text><text x="224" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="320.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">packing (3,)</text><rect x="247" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="270" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="297" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="320" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="347" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="370" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">15</text><rect x="247" y="68" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="270" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">10</text><rect x="297" y="68" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="320" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">5</text><rect x="347" y="68" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="370" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">15</text><text x="416" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="512.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">result (2, 3)</text><rect x="439" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="462" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">260</text><rect x="489" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="512" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">45</text><rect x="539" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="562" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">75</text><rect x="439" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="462" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">240</text><rect x="489" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="512" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50</text><rect x="539" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="562" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">80</text></svg><div class="cap">The same check with the real numbers: the packing row is copied down to outlet 1 (dashed). 250 + 10 = 260, 40 + 5 = 45, 60 + 15 = 75.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> one packaging list serves every outlet; a list with a dish missing is caught at once.</div>
+</section>
+
+<section class="step" data-nav="A column and a row" data-tag="Broadcasting rule">
+  <h2>A column and a row: both stretch</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Pricing:</b> a sale preview: three dishes at ₹100, ₹200, ₹400, each at 10%, 20% and 50% off.</div></div>
+  <ul class="b"><li><b>Why these shapes?</b> The data does not arrive like this: we <b>choose</b> the shapes, because we want a table with one <b>row per dish</b> and one <b>column per discount</b>.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>First the plain way: both as flat arrays of 3. What do we get?</div></div>
+  <pre class="py" data-file="broadcasting_rule.py" data-wide>p = np.array([100, 200, 400])
+d = np.array([0.9, 0.8, 0.5])
+print(p * d)</pre>
+  <div class="vote">
+    <div class="vopt">A 3 × 3 table</div>
+    <div class="vopt" data-win>3 numbers: each dish at only one discount</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">[ 90. 160. 200.]</div>
+    <ul class="b">
+      <li>Same shape, <code>(3,)</code> and <code>(3,)</code>: element by element. ₹100 at 10% off, ₹200 at 20% off, ₹400 at 50% off. Each dish meets only one discount.</li>
+      <li>To get <b>every</b> dish at <b>every</b> discount, put the prices down a column and the discounts across a row.</li>
+    </ul>
+    
+  </div>
+  <pre class="py" data-file="broadcasting_rule.py" data-wide>p = np.array([100, 200, 400])
+d = np.array([0.9, 0.8, 0.5])
+print(p.reshape(-1, 1).shape, d.reshape(1, -1).shape)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">(3, 1) (1, 3)</div>
+    <ul class="b">
+      <li><code>reshape(-1, 1)</code> stands the prices up as a column: one row per dish. <code>reshape(1, -1)</code> lays the discounts across: one column per discount. Writing <code>[[100], [200], [400]]</code> by hand gives the same column.</li>
+    </ul>
+    
+  </div>
+  <table class="tbl">
+    <tr><th>Array</th><th>Shape</th><th>Where is the 1?</th><th>So it stretches</th></tr>
+    <tr><td><code>prices</code></td><td><code>(3, 1)</code></td><td>1 column</td><td><b>right</b>, to 3 columns</td></tr>
+    <tr><td><code>off</code></td><td><code>(1, 3)</code></td><td>1 row</td><td><b>down</b>, to 3 rows</td></tr>
+  </table>
+  <div class="ask"><span class="ic">✋</span><div>Line them up: 1 against 3, then 3 against 1. What shape comes out?</div></div>
+  <pre class="py" data-file="broadcasting_rule.py" data-wide>prices = np.array([[100], [200], [400]])
+off = np.array([[0.9, 0.8, 0.5]])
+print(prices * off)</pre>
+  <div class="vote">
+    <div class="vopt">(3, 1)</div>
+    <div class="vopt">(1, 3)</div>
+    <div class="vopt" data-win>(3, 3)</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">[[ 90.  80.  50.]
+ [180. 160. 100.]
+ [360. 320. 200.]]</div>
+    <ul class="b">
+      <li>Each pair has a 1, so both stretch: <code>(3, 3)</code>. Row = dish, column = discount.</li>
+      <li>Check in your head: 100 × 0.9 = 90, 200 × 0.8 = 160, 400 × 0.5 = 200.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 142" xmlns="http://www.w3.org/2000/svg"><text x="128.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">prices (3, 1)</text><rect x="55" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="78" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">100</text><rect x="105" y="34" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="128" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">100</text><rect x="155" y="34" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="178" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">100</text><rect x="55" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="78" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">200</text><rect x="105" y="68" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="128" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">200</text><rect x="155" y="68" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="178" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">200</text><rect x="55" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="78" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">400</text><rect x="105" y="102" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="128" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">400</text><rect x="155" y="102" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="178" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">400</text><text x="224" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">*</text><text x="320.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">off (1, 3)</text><rect x="247" y="34" width="46" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="270" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">0.9</text><rect x="297" y="34" width="46" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="320" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">0.8</text><rect x="347" y="34" width="46" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="370" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">0.5</text><rect x="247" y="68" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="270" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">0.9</text><rect x="297" y="68" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="320" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">0.8</text><rect x="347" y="68" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="370" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">0.5</text><rect x="247" y="102" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="270" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">0.9</text><rect x="297" y="102" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="320" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">0.8</text><rect x="347" y="102" width="46" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="370" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#94a3b8">0.5</text><text x="416" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="512.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">result (3, 3)</text><rect x="439" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="462" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">90</text><rect x="489" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="512" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">80</text><rect x="539" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="562" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50</text><rect x="439" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="462" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">180</text><rect x="489" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="512" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">160</text><rect x="539" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="562" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">100</text><rect x="439" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="462" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">360</text><rect x="489" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="512" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">320</text><rect x="539" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="562" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">200</text></svg><div class="cap">Look for the 1: the column stretches right, the row stretches down.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> every dish at every discount in one table, before the sale starts.</div>
+</section>
+
+<section class="step" data-nav="Why it fails" data-tag="Broadcasting rule">
+  <h2>When it fails, and why</h2>
+  <ul class="b"><li>Compare the shapes one pair at a time, starting from the right. Each pair has to pass <b>one</b> of two checks:</li></ul>
+  <ol style="margin:.5rem 0 .5rem 1.6rem;padding-left:0"><li><b>Are the two numbers equal?</b> If so, the pair fits.</li><li><b>Is one of them 1?</b> If so, the 1 stretches to match the other number. A missing number counts as 1.</li></ol>
+  <ul class="b"><li>If a pair passes neither check, the operation fails. NumPy won't stretch a 2 into a 3 because it can't tell which values to repeat, and it never pads with zeros.</li></ul>
+  <ul class="b" data-brk><li><b>Example 1: <code>(2, 3)</code> and <code>(3,)</code></b></li></ul>
+  <table class="tbl">
+    <tr><th>Pair</th><th>Equal?</th><th>One is 1?</th><th>Result</th></tr>
+    <tr><td>3 and 3</td><td>Yes</td><td>(not needed)</td><td>✓ Fits</td></tr>
+    <tr><td>2 and <i>(missing)</i></td><td>No</td><td>Yes, missing counts as 1</td><td>✓ The 1 stretches to 2</td></tr>
+  </table>
+  <ul class="b"><li>Both pairs pass, so it <b>works</b>.</li></ul>
+  <ul class="b" data-brk><li><b>Example 2: <code>(2, 3)</code> and <code>(2,)</code></b></li></ul>
+  <table class="tbl">
+    <tr><th>Pair</th><th>Equal?</th><th>One is 1?</th><th>Result</th></tr>
+    <tr><td>3 and 2</td><td>No</td><td>No</td><td>✗ Fails</td></tr>
+  </table>
+  <ul class="b"><li>The first pair fails both checks, so it <b>fails</b>.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>Six cases from our app. Line up each pair from the right, decide, then click the last cell to check.</div></div>
+  <table class="tbl" data-cells>
+    <tr><th>The case</th><th>Shapes</th><th>From the right: fits?</th></tr>
+    <tr><td>₹30 fee on every bill</td><td><span style="white-space:nowrap"><svg width="33" height="49" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="1" y="33" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="33" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/></svg> <b>+</b> <svg width="17" height="17" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/></svg></span><br><code style="white-space:nowrap">(3, 2)</code> and <code style="white-space:nowrap">one number</code></td><td><svg width="33" height="49" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="1" y="33" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="17" y="33" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/></svg><br>one number fits anything → <code style="white-space:nowrap">(3, 2)</code></td></tr>
+    <tr><td>Packaging per dish, 2 outlets</td><td><span style="white-space:nowrap"><svg width="49" height="33" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="33" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/></svg> <b>+</b> <svg width="49" height="17" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/></svg></span><br><code style="white-space:nowrap">(2, 3)</code> and <code style="white-space:nowrap">(3,)</code></td><td><svg width="49" height="33" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="33" y="17" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/></svg><br>3 vs 3 ✓, then nothing = 1 ✓ → <code style="white-space:nowrap">(2, 3)</code></td></tr>
+    <tr><td>One fee per outlet, as a column</td><td><span style="white-space:nowrap"><svg width="49" height="33" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="33" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/></svg> <b>+</b> <svg width="17" height="33" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/></svg></span><br><code style="white-space:nowrap">(2, 3)</code> and <code style="white-space:nowrap">(2, 1)</code></td><td><svg width="49" height="33" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="33" y="17" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/></svg><br>3 vs 1 ✓ stretch, 2 vs 2 ✓ → <code style="white-space:nowrap">(2, 3)</code></td></tr>
+    <tr><td>Prices × discounts</td><td><span style="white-space:nowrap"><svg width="17" height="49" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="1" y="33" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/></svg> <b>+</b> <svg width="49" height="17" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/></svg></span><br><code style="white-space:nowrap">(3, 1)</code> and <code style="white-space:nowrap">(1, 3)</code></td><td><svg width="49" height="49" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="33" y="17" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="1" y="33" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="17" y="33" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="33" y="33" width="14" height="14" rx="2" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/></svg><br>both have a 1, both stretch → <code style="white-space:nowrap">(3, 3)</code></td></tr>
+    <tr><td>Packaging for only 2 dishes</td><td><span style="white-space:nowrap"><svg width="49" height="33" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="33" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/></svg> <b>+</b> <svg width="33" height="17" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/></svg></span><br><code style="white-space:nowrap">(2, 3)</code> and <code style="white-space:nowrap">(1, 2)</code></td><td><svg width="49" height="33" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2"/><rect x="33" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2"/></svg><br>3 vs 2 ✗ → <b>error</b></td></tr>
+    <tr><td>One fee per outlet, written flat</td><td><span style="white-space:nowrap"><svg width="49" height="33" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="33" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/></svg> <b>+</b> <svg width="33" height="17" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/></svg></span><br><code style="white-space:nowrap">(2, 3)</code> and <code style="white-space:nowrap">(2,)</code></td><td><svg width="49" height="33" style="vertical-align:middle"><rect x="1" y="1" width="14" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2"/><rect x="17" y="1" width="14" height="14" rx="2" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/><rect x="33" y="1" width="14" height="14" rx="2" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/><rect x="1" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2"/><rect x="17" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2"/><rect x="33" y="17" width="14" height="14" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2"/></svg><br>3 vs 2 ✗ → <b>error</b>. Write it as <code style="white-space:nowrap">(2, 1)</code>.</td></tr>
+  </table>
+  <ul class="b" data-brk><li>Solid: stored. Dashed: the stretch. Red: the right ends do not line up, so there is nothing to stretch.</li></ul>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a fee list that does not fit the menu stops with an error, before any customer sees a wrong price.</div>
+</section>
+
+<section class="step" data-nav="Quiz: the rule" data-tag="Broadcasting rule">
+  <h2>Quick check: the broadcasting rule</h2>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What is the shape?</div>
+    <pre class="py" data-file="x.py" data-nocopy>a = np.array([5, 10, 15, 20])
+print((a + 1).shape)</pre>
+    <div class="opts">
+      <button class="opt" data-ok><code>(4,)</code></button>
+      <button class="opt"><code>(1,)</code></button>
+      <button class="opt"><code>(5,)</code></button>
+      <button class="opt">An error</button>
+    </div>
+    <div class="expl"><b>(4,).</b> One number fits anything; it stretches to the 4 places.
+</div>
+  </div>
+  <ul class="b" data-brk><li><b>Three quick ones.</b> For each: line the shapes up at the right, check the right pair first, then the left pair.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">A table of 4 rows and 3 columns, plus a row of 3 numbers. What shape comes out?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = np.array([[1, 2, 3],
+              [4, 5, 6],
+              [7, 8, 9],
+              [1, 2, 3]])
+r = np.array([10, 20, 30])
+print((t + r).shape)</pre>
+    <div class="opts">
+      <button class="opt">An error</button>
+      <button class="opt"><code>(3,)</code></button>
+      <button class="opt"><code>(4,)</code></button>
+      <button class="opt" data-ok><code>(4, 3)</code></button>
+    </div>
+    <div class="expl"><b>(4, 3): it works.</b> By the rule:<ol style="margin:.5rem 0 .5rem 1.6rem;padding-left:0"><li>Line up <code>(4, 3)</code> over <code>(3,)</code>, right ends together.</li><li>Right pair: 3 and 3. Equal ✓.</li><li>Left pair: 4 and nothing. Nothing counts as 1 ✓, so the row stretches down to 4 rows.</li><li>Both ✓: the result keeps the bigger numbers, <code>(4, 3)</code>.</li></ol>As a picture:
+<div class="diag"><svg viewBox="0 0 640 196" xmlns="http://www.w3.org/2000/svg"><text x="320" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">rows</text><text x="490" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">columns</text><text x="230" y="58" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">t (4, 3)</text><rect x="250" y="32" width="140" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="320" y="55.5" text-anchor="middle" font-size="13" fill="#0f172a">4</text><rect x="420" y="32" width="140" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="490" y="55.5" text-anchor="middle" font-size="13" fill="#0f172a">3</text><text x="230" y="110" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">r (3,)</text><rect x="250" y="84" width="140" height="38" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="320" y="108" text-anchor="middle" font-size="12" fill="#64748b">none → counts as 1</text><rect x="420" y="84" width="140" height="38" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="490" y="107.5" text-anchor="middle" font-size="13" fill="#0f172a">3</text><text x="320" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">1 stretches to 4 ✓</text><text x="490" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">3 = 3 ✓</text><text x="390" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">works: (4, 3)</text></svg></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">The same table, plus 4 numbers (one per row, written flat). What happens?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = np.array([[1, 2, 3],
+              [4, 5, 6],
+              [7, 8, 9],
+              [1, 2, 3]])
+v = np.array([1, 2, 3, 4])
+print(t + v)</pre>
+    <div class="opts">
+      <button class="opt"><code>(4, 3)</code></button>
+      <button class="opt"><code>(4, 4)</code></button>
+      <button class="opt" data-ok>An error</button>
+      <button class="opt"><code>(3, 4)</code></button>
+    </div>
+    <div class="expl"><b>An error.</b> By the rule:<ol style="margin:.5rem 0 .5rem 1.6rem;padding-left:0"><li>Line up <code>(4, 3)</code> over <code>(4,)</code>, right ends together. The 4 goes under the <b>3</b>, not under the 4.</li><li>Right pair: 3 and 4. Not equal, and neither is 1 ✗.</li><li>One ✗ is enough: stop. NumPy gives a ValueError.</li></ol>To add one number per row, write it as a column, <code>(4, 1)</code>. As a picture:
+<div class="diag"><svg viewBox="0 0 640 196" xmlns="http://www.w3.org/2000/svg"><text x="320" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">rows</text><text x="490" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">columns</text><text x="230" y="58" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">t (4, 3)</text><rect x="250" y="32" width="140" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="320" y="55.5" text-anchor="middle" font-size="13" fill="#0f172a">4</text><rect x="420" y="32" width="140" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="490" y="55.5" text-anchor="middle" font-size="13" fill="#0f172a">3</text><text x="230" y="110" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">v (4,)</text><rect x="250" y="84" width="140" height="38" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="320" y="108" text-anchor="middle" font-size="12" fill="#64748b">none → counts as 1</text><rect x="420" y="84" width="140" height="38" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="490" y="107.5" text-anchor="middle" font-size="13" fill="#0f172a">4</text><text x="320" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">(no need to check)</text><text x="490" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">3 ≠ 4 ✗</text><text x="390" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">error: 3 against 4, and neither is 1</text></svg></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 1</span>A table of 3 rows and 2 columns, plus a column of 3 numbers. What shape comes out?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = np.array([[1, 2],
+              [3, 4],
+              [5, 6]])
+c = np.array([[10], [20], [30]])
+print((t + c).shape)</pre>
+    <div class="opts">
+      <button class="opt"><code>(3, 1)</code></button>
+      <button class="opt" data-ok><code>(3, 2)</code></button>
+      <button class="opt">An error</button>
+      <button class="opt"><code>(6, 2)</code></button>
+    </div>
+    <div class="expl"><b>(3, 2): it works.</b> By the rule:<ol style="margin:.5rem 0 .5rem 1.6rem;padding-left:0"><li>Line up <code>(3, 2)</code> over <code>(3, 1)</code>, right ends together.</li><li>Right pair: 2 and 1. The 1 stretches to 2 ✓.</li><li>Left pair: 3 and 3. Equal ✓.</li><li>Both ✓: <code>(3, 2)</code>. Each row gets its own number, added across the row.</li></ol>As a picture:
+<div class="diag"><svg viewBox="0 0 640 196" xmlns="http://www.w3.org/2000/svg"><text x="320" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">rows</text><text x="490" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">columns</text><text x="230" y="58" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">t (3, 2)</text><rect x="250" y="32" width="140" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="320" y="55.5" text-anchor="middle" font-size="13" fill="#0f172a">3</text><rect x="420" y="32" width="140" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="490" y="55.5" text-anchor="middle" font-size="13" fill="#0f172a">2</text><text x="230" y="110" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">c (3, 1)</text><rect x="250" y="84" width="140" height="38" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="320" y="107.5" text-anchor="middle" font-size="13" fill="#0f172a">3</text><rect x="420" y="84" width="140" height="38" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="490" y="107.5" text-anchor="middle" font-size="13" fill="#0f172a">1</text><text x="320" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">3 = 3 ✓</text><text x="490" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">1 stretches to 2 ✓</text><text x="390" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">works: (3, 2)</text></svg></div></div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> Line up the shapes at the right. Each pair: equal, or one is 1. A 1 (or a missing number) stretches. Anything else is an error.</div>
+</section>
+
+<section class="step" data-nav="np.tile" data-tag="tile">
+  <h2><code>np.tile</code>: real copies</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">New outlets:</b> three new outlets open with the same menu. Each needs its own copy, because outlet 2 will charge ₹260 for biryani.</div></div>
+  <ul class="b"><li>Why not broadcasting? In <code>menu + fee</code>, NumPy never builds 3 rows: it reuses the one menu row for the sum, then forgets it. There is no table of 3 outlets to keep, so there is no row 2 to change.</li><li>To keep and edit a row per outlet, we need real copies.</li></ul>
+  <ul class="b" data-brk><li><b><code>np.tile</code></b> repeats the menu for real: 3 separate rows in memory.</li></ul>
+  <div class="anat"><div class="a"><code>np.tile(menu, (3, 1))</code><div class="m">repeat menu 3 times down and 1 time across: a real (3, 3) array</div></div></div>
+  <pre class="py" data-file="tile.py" data-wide>menu = np.array([250, 40, 60])
+outlets = np.tile(menu, (3, 1))
+outlets[2, 0] = 260
+print(outlets)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">[[250  40  60]
+ [250  40  60]
+ [260  40  60]]</div>
+    <ul class="b">
+      <li>Three real rows. Editing row 2 leaves rows 0 and 1 alone.</li>
+      <li>Outlet 2 charges ₹260; outlets 0 and 1 still charge ₹250.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 142" xmlns="http://www.w3.org/2000/svg"><text x="224.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">menu</text><rect x="151" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="174" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="201" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="224" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="251" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="274" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><text x="320" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="416.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">outlets</text><rect x="343" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="366" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="393" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="416" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="443" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="466" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><rect x="343" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="366" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="393" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="416" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="443" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="466" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><rect x="343" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="366" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">260</text><rect x="393" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="416" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="443" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="466" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text></svg><div class="cap">Solid boxes: tile makes real copies. Compare the dashed boxes of broadcasting.</div></div>
+  <table class="tbl">
+    <tr><th></th><th>Broadcasting</th><th><code>np.tile</code></th></tr>
+    <tr><td>The repeat</td><td>stretched for one operation</td><td>real copies, stored</td></tr>
+    <tr><td>Memory</td><td>nothing extra</td><td>the full table</td></tr>
+    <tr><td>Use when</td><td>you only need the result</td><td>you will keep or edit the repeated table</td></tr>
+  </table>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a copy per outlet is what the business keeps and edits. For a one-off sum, broadcasting is enough.</div>
+  <div class="take blk"><b>Block recap:</b> Broadcasting stretches a smaller array when shapes fit from the right (equal or 1). It makes no copies. <code>np.tile</code> makes real copies you can keep and edit.</div>
+</section>
+
+<section class="step" data-nav="Quiz: np.tile" data-tag="tile">
+  <h2>Quick check: what goes in the brackets?</h2>
+  <ul class="b"><li><code>np.tile(menu, (rows, columns))</code>: the first number says how many times to repeat <b>down</b>, the second how many times <b>across</b>.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>menu = np.array([250, 40, 60])
+print(np.tile(menu, (2, 1)))</pre>
+    <div class="opts">
+      <button class="opt"><code>[250 40 60 250 40 60]</code></button>
+      <button class="opt"><code>[[250 250] [40 40] [60 60]]</code></button>
+      <button class="opt">An error</button>
+      <button class="opt" data-ok><code>[[250 40 60] [250 40 60]]</code></button>
+    </div>
+    <div class="expl"><b>Two rows of the menu.</b> <code>(2, 1)</code>: 2 times down, 1 time across. So the menu is copied once below itself.
+<div class="diag"><svg viewBox="0 0 640 108" xmlns="http://www.w3.org/2000/svg"><text x="224.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">menu</text><rect x="151" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="174" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="201" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="224" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="251" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="274" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><text x="320" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="416.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">(2, 1): 2 down, 1 across</text><rect x="343" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="366" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="393" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="416" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="443" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="466" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><rect x="343" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="366" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="393" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="416" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="443" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="466" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text></svg><div class="cap">Down 2 times.</div></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">And with <code>(1, 2)</code>, what is the shape?</div>
+    <pre class="py" data-file="x.py" data-nocopy>menu = np.array([250, 40, 60])
+print(np.tile(menu, (1, 2)).shape)</pre>
+    <div class="opts">
+      <button class="opt"><code>(2, 3)</code></button>
+      <button class="opt" data-ok><code>(1, 6)</code></button>
+      <button class="opt"><code>(6, 1)</code></button>
+      <button class="opt"><code>(3, 2)</code></button>
+    </div>
+    <div class="expl"><b>(1, 6).</b> 1 time down, 2 times across: one long row, the menu twice side by side, <code>[[250 40 60 250 40 60]]</code>.
+<div class="diag"><svg viewBox="0 0 640 74" xmlns="http://www.w3.org/2000/svg"><text x="149.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">menu</text><rect x="76" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="99" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="126" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="149" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="176" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="199" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><text x="245" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="416.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">(1, 2): 1 down, 2 across</text><rect x="268" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="291" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="318" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="341" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="368" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="391" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><rect x="418" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="441" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="468" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="491" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="518" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="541" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text></svg><div class="cap">Across 2 times.</div></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 2</span>Four new outlets, each needs its own row of the menu. What goes in the brackets?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok><code>(4, 1)</code></button>
+      <button class="opt"><code>(1, 4)</code></button>
+      <button class="opt"><code>(4, 4)</code></button>
+      <button class="opt"><code>(3, 4)</code></button>
+    </div>
+    <div class="expl"><b>(4, 1).</b> One row per outlet means 4 times <b>down</b>; each row is one menu, so 1 time <b>across</b>. The result has shape <code>(4, 3)</code>: 4 outlets × 3 dishes. <code>(1, 4)</code> would put four menus side by side in one row.
+<div class="diag"><svg viewBox="0 0 640 176" xmlns="http://www.w3.org/2000/svg"><text x="224.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">menu</text><rect x="151" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="174" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="201" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="224" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="251" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="274" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><text x="320" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="416.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">(4, 1): one row per outlet</text><rect x="343" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="366" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="393" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="416" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="443" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="466" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><rect x="343" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="366" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="393" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="416" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="443" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="466" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><rect x="343" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="366" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="393" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="416" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="443" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="466" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text><rect x="343" y="136" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="366" y="155.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">250</text><rect x="393" y="136" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="416" y="155.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="443" y="136" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="466" y="155.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">60</text></svg><div class="cap">4 outlets × 3 dishes: shape (4, 3).</div></div></div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> First number: copies down (rows). Second number: copies across (columns). One row per outlet: <code>(outlets, 1)</code>.</div>
+</section>
+
+<section class="step" data-nav="A Python rule on an array" data-tag="Vectorize">
+  <h2>Our own rule meets an array</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Marketing:</b> tag every restaurant "High" (4.0 and above) or "Low" for a campaign. We wrote the rule as a Python function.</div></div>
+  <pre class="py" data-file="vectorize.py" data-wide>def categorize_rating(rating):
+    if rating &gt;= 4.0:
+        return "High"
+    else:
+        return "Low"
+
+print(categorize_rating(4.6))
+print(categorize_rating(ratings))</pre>
+  <div class="ask"><span class="ic">✋</span><div>The first call works. What about the whole array?</div></div>
+  <div class="vote">
+    <div class="vopt">Ten tags</div>
+    <div class="vopt">One tag for the whole array</div>
+    <div class="vopt" data-win>An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out"><span class="err">High
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()</span></div>
+    <ul class="b">
+      <li><code>ratings &gt;= 4.0</code> gives ten True/False values. <code>if</code> needs exactly one.</li>
+      <li>The function was written for one number. It does not know about arrays.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> business rules are often written as Python functions. We need them to run on the whole column.</div>
+</section>
+
+<section class="step" data-nav="np.vectorize" data-tag="Vectorize">
+  <h2><code>np.vectorize</code>: the function, for every element</h2>
+  <ul class="b"><li><b>Why the name?</b> In maths, a <b>vector</b> is a list of numbers, like our 10 ratings: a 1D array.</li><li>To <b>vectorize</b> a function is to make a function written for <b>one</b> number work on a whole <b>vector</b> at once.</li><li>You have seen this already: <code>votes * ratings</code> works on whole arrays, and NumPy calls that a vectorized operation. <code>np.vectorize</code> gives your own function the same look.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div><code>np.vectorize</code> wraps the function so it accepts an array. What prints?</div></div>
+  <pre class="py" data-file="vectorize.py" data-wide>tag = np.vectorize(categorize_rating)
+print(tag(ratings))</pre>
+  <div class="vote">
+    <div class="vopt" data-win>['High' 'High' 'Low' …]: one tag per restaurant</div>
+    <div class="vopt">High</div>
+    <div class="vopt">The same error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">['High' 'High' 'Low' 'Low' 'Low' 'Low' 'High' 'High' 'High' 'High']</div>
+    <ul class="b">
+      <li>The function now runs once for every rating: 4.1 is High, 3.8 is Low.</li>
+      <li>No loop written by us, no change to the function.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 66" xmlns="http://www.w3.org/2000/svg"><defs><marker id="k318x23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="k318x23r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker><marker id="k318x23g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker></defs><rect x="88" y="12" width="156" height="40" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="166" y="36.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">categorize_rating</text><line x1="247" y1="32.0" x2="267" y2="32.0" stroke="#64748b" stroke-width="2" marker-end="url(#k318x23)"/><rect x="270" y="12" width="140" height="40" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="340" y="36.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">np.vectorize(…)</text><line x1="413" y1="32.0" x2="433" y2="32.0" stroke="#64748b" stroke-width="2" marker-end="url(#k318x23)"/><rect x="436" y="12" width="116" height="40" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="494" y="36.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">tag(ratings)</text></svg><div class="cap">One number in, one tag out, for every element.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> six restaurants get the "High" tag; the campaign list is ready.</div>
+</section>
+
+<section class="step" data-nav="Two inputs" data-tag="Vectorize">
+  <h2>A rule with two inputs</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Marketing:</b> 10% off the cost for two at every restaurant rated 4.0 or more. What does each customer pay?</div></div>
+  <pre class="py" data-file="vectorize.py" data-wide>def discount_cost(rate, cost):
+    if rate &gt;= 4.0:
+        return cost * 0.9
+    else:
+        return cost</pre>
+  <div class="ask"><span class="ic">✋</span><div><span class="pq">Quiz 3</span>The rule takes <b>two</b> inputs, a rating and a cost. Which line runs it on our two arrays, <code>ratings</code> and <code>costs</code>?</div></div>
+  <div class="vote">
+    <div class="vopt"><code>np.vectorize(discount_cost(ratings, costs))</code></div>
+    <div class="vopt"><code>np.vectorize(discount_cost)(ratings)</code></div>
+    <div class="vopt"><code>discount_cost(np.vectorize(ratings, costs))</code></div>
+    <div class="vopt" data-win><code>np.vectorize(discount_cost)(ratings, costs)</code></div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Why</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><code>np.vectorize</code> takes the <b>function itself</b>, with no brackets after its name, and gives back a new function.</li>
+      <li>Call that new function with <b>both</b> arrays, in the same order as the parameters: rating first, cost second. They are paired by position: rating 0 with cost 0, and so on.</li>
+      <li><code>np.vectorize(discount_cost(ratings, costs))</code> calls the function first, on the whole arrays: the same <code>if</code> error as before. <code>np.vectorize(discount_cost)(ratings)</code> gives only one input, but the rule needs two.</li>
+    </ul>
+    <pre class="py" data-file="vectorize.py" data-wide>new_cost = np.vectorize(discount_cost)
+print(new_cost(ratings, costs))</pre><div class="out">[720. 720. 800. 300. 600. 600. 540. 630. 495. 450.]</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the offer is applied to the right places only: ₹720 at the 4.1 places, ₹800 at the 3.8 one.</div>
+  <div class="take blk"><b>Block recap:</b> A Python function with <code>if</code> works on one number. <code>np.vectorize</code> runs it for every element; it is convenient, not fast. Array operations like <code>*</code> and <code>np.where</code> are the fast way.</div>
+</section>
+
+<section class="step" data-nav="Convenient, not fast" data-tag="Vectorize">
+  <h2><code>np.vectorize</code> is convenient, not fast</h2>
+  <ul class="b"><li>NumPy's own documentation: <code>np.vectorize</code> is "provided primarily for convenience, not for performance". Inside, it is a Python loop (<a href="https://numpy.org/doc/stable/reference/generated/numpy.vectorize.html" target="_blank">NumPy docs</a>).</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>Copy our 10 restaurants 1 lakh times with <code>np.tile</code>: 10 lakh ratings. Which is faster: the vectorized function, or <code>np.where</code>, which you met with masks?</div></div>
+  <pre class="py" data-file="vectorize.py" data-wide>big_r = np.tile(ratings, (100_000, 1))   # 10 lakh ratings
+big_c = np.tile(costs, (100_000, 1))     # and their costs
+
+start = time.time()
+slow = np.vectorize(discount_cost)(big_r, big_c)
+print(round(time.time() - start, 3), "s  np.vectorize")
+
+start = time.time()
+fast = np.where(big_r &gt;= 4.0, big_c * 0.9, big_c)
+print(round(time.time() - start, 4), "s  np.where")
+print(np.array_equal(slow, fast))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">0.115 s  np.vectorize
+0.0013 s  np.where
+True</div>
+    <ul class="b">
+      <li>Same answer. <code>np.where</code> runs inside NumPy, in C; <code>np.vectorize</code> calls our Python function a million times.</li>
+      <li>Your times will differ. On this run: 0.115 s against 0.0013 s.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 118" xmlns="http://www.w3.org/2000/svg"><text x="130" y="39" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">np.vectorize</text><rect x="140" y="18" width="440" height="32" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="588" y="39" text-anchor="start" font-size="13" fill="#0f172a">0.115 s</text><text x="130" y="89" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">np.where</text><rect x="140" y="68" width="5" height="32" rx="4" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="153" y="89" text-anchor="start" font-size="13" fill="#0f172a">0.0013 s</text></svg><div class="cap">One run: about 88 times faster with np.where. Times vary from run to run.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> for a quick rule, <code>np.vectorize</code> is fine. For a rule that runs on every order, every day, write it with array operations.</div>
+</section>
+
+<section class="step" data-nav="np.split" data-tag="Splitting">
+  <h2><code>np.split</code>: keep some data aside</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The data science team:</b> we want to predict votes. We train on some restaurants and keep the rest aside, unseen, to test the prediction honestly.</div></div>
+  <ul class="b"><li>This is a <b>train / test split</b>: a model is judged on data it never saw. Without it, we cannot tell a good model from one that memorised.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div><code>np.split(votes, 2)</code>: 10 votes into 2 parts. What comes back?</div></div>
+  <pre class="py" data-file="splitting.py" data-wide>print(np.split(votes, 2))</pre>
+  <div class="vote">
+    <div class="vopt" data-win>Two arrays of 5</div>
+    <div class="vopt">One array of 2</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">[array([775, 787, 918,  88, 166]), array([ 286, 2556,  324,  504,  402])]</div>
+    <ul class="b">
+      <li>A list of 2 arrays, 5 restaurants each: one to train on, one to test with.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 82" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="66" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="96" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="122" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="152" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="178" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="208" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="234" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">88</text><rect x="264" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="290" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">166</text><rect x="320" y="30" width="52" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="346" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">286</text><rect x="376" y="30" width="52" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="402" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">2556</text><rect x="432" y="30" width="52" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="458" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">324</text><rect x="488" y="30" width="52" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="514" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">504</text><rect x="544" y="30" width="52" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="570" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">402</text><line x1="318" y1="22" x2="318" y2="72" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 3"/><text x="178.0" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">part 0</text><text x="458.0" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">part 1</text></svg><div class="cap">np.split(votes, 2): two equal parts.</div></div>
+  <div class="ask"><span class="ic">✋</span><div>And <code>np.split(votes, 3)</code>?</div></div>
+  <div class="vote">
+    <div class="vopt">Parts of 4, 3 and 3</div>
+    <div class="vopt" data-win>An error</div>
+    <div class="vopt">Parts of 3, 3 and 3, one vote dropped</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out"><span class="err">ValueError: array split does not result in an equal division</span></div>
+    <ul class="b">
+      <li>10 ÷ 3 is not whole. <code>np.split</code> with a number needs equal parts.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a fair test needs data the model has not seen: splitting is the first step of every model.</div>
+</section>
+
+<section class="step" data-nav="Split at a position" data-tag="Splitting">
+  <h2>Split at a position: 80% and 20%</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The data science team:</b> the usual split is 80% to train and 20% to test, not half and half.</div></div>
+  <ul class="b"><li>Give a <b>list of positions</b> instead of a number: <code>np.split(votes, [8])</code> cuts just before position 8.</li></ul>
+  <pre class="py" data-file="splitting.py" data-wide>train, test = np.split(votes, [8])
+print(train)
+print(test)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">[ 775  787  918   88  166  286 2556  324]
+[504 402]</div>
+    <ul class="b">
+      <li>8 restaurants to train on, 2 to test with: 80% and 20%.</li>
+      <li>Positions are cut points, not values: <code>[2, 5]</code> would make three parts, 0-1, 2-4 and 5 onwards.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 82" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="66" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="96" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="122" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="152" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="178" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="208" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="234" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">88</text><rect x="264" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="290" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">166</text><rect x="320" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="346" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">286</text><rect x="376" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="402" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">2556</text><rect x="432" y="30" width="52" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="458" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">324</text><rect x="488" y="30" width="52" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="514" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">504</text><rect x="544" y="30" width="52" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="570" y="51.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">402</text><line x1="486" y1="22" x2="486" y2="72" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 3"/><text x="262.0" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">part 0</text><text x="542.0" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">part 1</text></svg><div class="cap">np.split(votes, [8]): cut before position 8.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> 80/20 is the common choice: most data to learn from, enough held back to test.</div>
+</section>
+
+<section class="step" data-nav="hsplit and vsplit" data-tag="Splitting">
+  <h2><code>hsplit</code> and <code>vsplit</code>: tables</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Operations:</b> orders of 2 outlets over 4 days. Split the first two days from the last two, then outlet from outlet.</div></div>
+  <ul class="b"><li><b>h</b> is for <b>horizontal</b>, <b>v</b> for <b>vertical</b>. The letter says where the <b>pieces</b> end up, not which way the knife goes:</li><li><code>hsplit</code>: the pieces sit <b>side by side</b>, left and right, along the horizontal. It cuts between columns.</li><li><code>vsplit</code>: the pieces sit <b>one above the other</b>, top and bottom, along the vertical. It cuts between rows.</li><li>The same letters as <code>hstack</code> (side by side) and <code>vstack</code> (on top): <code>hsplit</code> undoes <code>hstack</code>, <code>vsplit</code> undoes <code>vstack</code>.</li></ul>
+  <div class="diag" data-brk><svg viewBox="0 0 680 172" xmlns="http://www.w3.org/2000/svg"><text x="134" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">np.hsplit(week, 2)</text><rect x="40" y="40" width="44" height="32" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="62" y="60.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">42</text><rect x="88" y="40" width="44" height="32" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="110" y="60.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">38</text><rect x="136" y="40" width="44" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="158" y="60.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">45</text><rect x="184" y="40" width="44" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="206" y="60.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50</text><rect x="40" y="76" width="44" height="32" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="62" y="96.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="88" y="76" width="44" height="32" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="110" y="96.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">28</text><rect x="136" y="76" width="44" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="158" y="96.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">33</text><rect x="184" y="76" width="44" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="206" y="96.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">29</text><line x1="134" y1="34" x2="134" y2="114" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 3"/><text x="86" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">left part</text><text x="182" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">right part</text><text x="134" y="160" text-anchor="middle" font-size="12" fill="#475569">pieces side by side: horizontal</text><text x="454" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">np.vsplit(week, 2)</text><rect x="360" y="40" width="44" height="32" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="382" y="60.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">42</text><rect x="408" y="40" width="44" height="32" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="430" y="60.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">38</text><rect x="456" y="40" width="44" height="32" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="478" y="60.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">45</text><rect x="504" y="40" width="44" height="32" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="526" y="60.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50</text><rect x="360" y="76" width="44" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="382" y="96.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="408" y="76" width="44" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="430" y="96.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">28</text><rect x="456" y="76" width="44" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="478" y="96.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">33</text><rect x="504" y="76" width="44" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="526" y="96.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">29</text><line x1="354" y1="74" x2="554" y2="74" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 3"/><text x="560" y="60" text-anchor="start" font-size="12" font-weight="700" fill="#047857">top part</text><text x="560" y="96" text-anchor="start" font-size="12" font-weight="700" fill="#b45309">bottom part</text><text x="454" y="160" text-anchor="middle" font-size="12" fill="#475569">pieces one above the other: vertical</text></svg><div class="cap">The h or v says where the pieces end up: side by side (h) or one above the other (v). Same as hstack and vstack, which put them back.</div></div>
+  <div class="anat" data-brk><div class="a"><code>np.hsplit(t, 2)</code><div class="m">cuts the columns: left half, right half (the same as axis=1)</div></div><div class="a"><code>np.vsplit(t, 2)</code><div class="m">cuts the rows: top half, bottom half (the same as axis=0)</div></div></div>
+  <pre class="py" data-file="splitting.py" data-wide>week = np.array([[42, 38, 45, 50],
+                 [30, 28, 33, 29]])
+print(np.hsplit(week, 2))
+print(np.vsplit(week, 2))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">[array([[42, 38],
+       [30, 28]]), array([[45, 50],
+       [33, 29]])]
+[array([[42, 38, 45, 50]]), array([[30, 28, 33, 29]])]</div>
+    <ul class="b">
+      <li><code>hsplit</code>: days 0-1, then days 2-3, each still with both outlets.</li>
+      <li><code>vsplit</code>: outlet 0, then outlet 1, each with all 4 days.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>What is the 2?</b> The number of <b>equal pieces</b> you want. <code>np.hsplit(week, 2)</code>: cut the 4 columns into 2 pieces of 2 columns each. It must divide evenly: <code>np.hsplit(week, 3)</code> is an error, because 4 columns cannot make 3 equal pieces.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><code>week</code> has 2 rows and 4 columns. What does <code>np.hsplit(week, 4)</code> give?</div>
+    <pre class="py" data-file="x.py" data-nocopy>week = np.array([[42, 38, 45, 50],
+                 [30, 28, 33, 29]])
+print(np.hsplit(week, 4))</pre>
+    <div class="opts">
+      <button class="opt">2 pieces, each of shape <code>(2, 2)</code></button>
+      <button class="opt" data-ok>4 pieces, each of shape <code>(2, 1)</code></button>
+      <button class="opt">4 pieces, each of shape <code>(1, 4)</code></button>
+      <button class="opt">An error</button>
+    </div>
+    <div class="expl"><b>4 pieces, each of shape (2, 1).</b> The 4 asks for 4 equal pieces. <code>hsplit</code> cuts between columns, so each piece is one day's column with both outlets: the first is <code>[[42] [30]]</code>. Each piece is still 2D.
+<div class="diag"><svg viewBox="0 0 640 108" xmlns="http://www.w3.org/2000/svg"><text x="136.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">week (2, 4)</text><rect x="38" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="61" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">42</text><rect x="88" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="111" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">38</text><rect x="138" y="34" width="46" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="161" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">45</text><rect x="188" y="34" width="46" height="30" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="211" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50</text><rect x="38" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="61" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="88" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="111" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">28</text><rect x="138" y="68" width="46" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="161" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">33</text><rect x="188" y="68" width="46" height="30" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="211" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">29</text><text x="257" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="303.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">piece 0</text><rect x="280" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="303" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">42</text><rect x="280" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="303" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><text x="349" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a"></text><text x="395.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">piece 1</text><rect x="372" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="395" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">38</text><rect x="372" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="395" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">28</text><text x="441" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a"></text><text x="487.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">piece 2</text><rect x="464" y="34" width="46" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="487" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">45</text><rect x="464" y="68" width="46" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="487" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">33</text><text x="533" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a"></text><text x="579.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">piece 3</text><rect x="556" y="34" width="46" height="30" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="579" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50</text><rect x="556" y="68" width="46" height="30" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="579" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">29</text></svg><div class="cap">np.hsplit(week, 4): four pieces, one column each.</div></div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> one table, cut the way the question needs: by days for a weekend report, by outlet for an outlet report.</div>
+</section>
+
+<section class="step" data-nav="Quiz: splitting" data-tag="Splitting">
+  <h2>Quick check: splitting</h2>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt"><span class="pq">Quiz 4</span>What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>arr = np.array([[1, 2], [3, 4], [5, 6]])
+print(np.hsplit(arr, 2))</pre>
+    <div class="opts">
+      <button class="opt"><code>[array([[1, 2]]), array([[3, 4], [5, 6]])]</code></button>
+      <button class="opt"><code>[array([1, 3, 5]), array([2, 4, 6])]</code></button>
+      <button class="opt">An error</button>
+      <button class="opt" data-ok><code>[array([[1], [3], [5]]), array([[2], [4], [6]])]</code></button>
+    </div>
+    <div class="expl"><b>Two columns, each still 2D.</b> <code>hsplit</code> cuts the columns: column 0 is 1, 3, 5 and column 1 is 2, 4, 6. Each part keeps its 3 rows, so it prints as <code>[[1] [3] [5]]</code>, a <code>(3, 1)</code> array.<br><b>The general rule:</b> every piece has the <b>same number of dimensions</b> as the array it was cut from. Cut a 2D table, get 2D pieces (here <code>(3, 1)</code>, not <code>(3,)</code>); cut a 1D array, get 1D pieces.
+<div class="diag"><svg viewBox="0 0 640 142" xmlns="http://www.w3.org/2000/svg"><text x="228.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">arr (3, 2)</text><rect x="180" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="203" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="230" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="253" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="180" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="203" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="230" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="253" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><rect x="180" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="203" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="230" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="253" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">6</text><text x="299" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="345.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">part 0</text><rect x="322" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="345" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="322" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="345" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="322" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="345" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><text x="391" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="437.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">part 1</text><rect x="414" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="437" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="414" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="437" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><rect x="414" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="437" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">6</text></svg><div class="cap">hsplit cuts between the columns.</div></div></div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> <code>np.split(a, n)</code> makes n equal parts (or an error); <code>np.split(a, [positions])</code> cuts at those positions. <code>hsplit</code> cuts columns, <code>vsplit</code> cuts rows. Every piece keeps the number of dimensions of the original.</div>
+</section>
+
+<section class="step" data-nav="np.vstack" data-tag="Stacking">
+  <h2><code>np.vstack</code>: new rows</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> a new restaurant joined: 350 votes, ₹450 for two. Add it to the table without rebuilding it.</div></div>
+  <ul class="b"><li>Our table: one row per restaurant, columns votes and cost. <code>np.vstack</code> puts arrays on top of each other.</li></ul>
+  <pre class="py" data-file="stacking.py" data-wide>old = np.array([[775, 800],
+                [787, 800]])
+new = np.array([[350, 450]])
+print(np.vstack([old, new]))</pre>
+  <div class="ask"><span class="ic">✋</span><div>What comes out?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>A table of 3 rows</div>
+    <div class="vopt">A table of 2 rows and 3 columns</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">[[775 800]
+ [787 800]
+ [350 450]]</div>
+    <ul class="b">
+      <li>The new row goes underneath: 3 restaurants now.</li>
+      <li>The columns must match: a new row with 3 numbers on a 2-column table gives <code>ValueError</code> (the dimensions must match).</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 142" xmlns="http://www.w3.org/2000/svg"><text x="178.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">old (2, 2)</text><rect x="130" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="180" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="130" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="180" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><text x="249" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="320.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">new (1, 2)</text><rect x="272" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="295" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">350</text><rect x="322" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="345" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">450</text><text x="391" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="462.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">stacked (3, 2)</text><rect x="414" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="464" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="487" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="414" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="464" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="487" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="414" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="437" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">350</text><rect x="464" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="487" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">450</text></svg><div class="cap">vstack: same columns, more rows.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> new restaurants join every day; vstack adds them as rows.</div>
+</section>
+
+<section class="step" data-nav="Quiz: vstack" data-tag="Stacking">
+  <h2>Quick check: stacking rows</h2>
+  <ul class="b"><li>Orders of 3 dishes, one 1D array per day. <code>np.vstack</code> puts each day in its own row.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">Two days, two 1D arrays of 3. What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>mon = np.array([12, 30, 8])
+tue = np.array([15, 28, 10])
+print(np.vstack([mon, tue]))</pre>
+    <div class="opts">
+      <button class="opt"><code>[12 30  8 15 28 10]</code></button>
+      <button class="opt" data-ok><code>[[12 30  8] [15 28 10]]</code></button>
+      <button class="opt"><code>[[12 15] [30 28] [8 10]]</code></button>
+      <button class="opt">An error</button>
+    </div>
+    <div class="expl"><b>Two rows.</b> Each 1D array becomes one row, in order: Monday on top, Tuesday below. Shape <code>(2, 3)</code>: 2 days × 3 dishes.
+<div class="diag"><svg viewBox="0 0 640 108" xmlns="http://www.w3.org/2000/svg"><text x="128.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">mon (3,)</text><rect x="55" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="78" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">12</text><rect x="105" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="128" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="155" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="178" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">8</text><text x="224" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="320.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">tue (3,)</text><rect x="247" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="270" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">15</text><rect x="297" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="320" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">28</text><rect x="347" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="370" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><text x="416" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="512.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">result (2, 3)</text><rect x="439" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="462" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">12</text><rect x="489" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="512" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="539" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="562" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">8</text><rect x="439" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="462" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">15</text><rect x="489" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="512" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">28</text><rect x="539" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="562" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text></svg><div class="cap">Each 1D array becomes one row.</div></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">Three days now. What is the shape?</div>
+    <pre class="py" data-file="x.py" data-nocopy>mon = np.array([12, 30, 8])
+tue = np.array([15, 28, 10])
+wed = np.array([11, 35, 9])
+print(np.vstack([mon, tue, wed]).shape)</pre>
+    <div class="opts">
+      <button class="opt"><code>(3,)</code></button>
+      <button class="opt"><code>(2, 3)</code></button>
+      <button class="opt" data-ok><code>(3, 3)</code></button>
+      <button class="opt"><code>(3, 3, 3)</code></button>
+    </div>
+    <div class="expl"><b>(3, 3)</b>: 3 days × 3 dishes. Stacking more arrays adds <b>rows</b>, not dimensions: the result is still a 2D table, just one row longer.
+</div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">A 2D table of 2 days, plus Wednesday as a 1D array. What is the shape?</div>
+    <pre class="py" data-file="x.py" data-nocopy>mon = np.array([12, 30, 8])
+tue = np.array([15, 28, 10])
+wed = np.array([11, 35, 9])
+week = np.vstack([mon, tue])
+print(np.vstack([week, wed]).shape)</pre>
+    <div class="opts">
+      <button class="opt" data-ok><code>(3, 3)</code></button>
+      <button class="opt"><code>(2, 3, 3)</code></button>
+      <button class="opt">An error: 2D and 1D</button>
+      <button class="opt"><code>(4, 3)</code></button>
+    </div>
+    <div class="expl"><b>(3, 3).</b> <code>vstack</code> treats the 1D array as one more row. The table had 2 rows; now it has 3. Still 2D: stacking never adds a dimension, it adds rows. The only thing that must match is the number of columns, 3 dishes.
+<div class="diag"><svg viewBox="0 0 640 142" xmlns="http://www.w3.org/2000/svg"><text x="128.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">week (2, 3)</text><rect x="55" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="78" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">12</text><rect x="105" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="128" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="155" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="178" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">8</text><rect x="55" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="78" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">15</text><rect x="105" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="128" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">28</text><rect x="155" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="178" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><text x="224" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="320.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">wed (3,)</text><rect x="247" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="270" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">11</text><rect x="297" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="320" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">35</text><rect x="347" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="370" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">9</text><text x="416" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="512.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">result (3, 3)</text><rect x="439" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="462" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">12</text><rect x="489" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="512" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="539" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="562" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">8</text><rect x="439" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="462" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">15</text><rect x="489" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="512" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">28</text><rect x="539" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="562" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="439" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="462" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">11</text><rect x="489" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="512" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">35</text><rect x="539" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="562" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">9</text></svg><div class="cap">One more row, same number of columns, still 2D.</div></div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> each day's orders arrive as one array; vstack builds the week, one row per day.</div>
+</section>
+
+<section class="step" data-nav="np.hstack" data-tag="Stacking">
+  <h2><code>np.hstack</code>: a new column</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> ratings arrived for the first 3 restaurants. Put them next to the votes.</div></div>
+  <ul class="b"><li><code>np.hstack</code> joins arrays <b>side by side</b>: the h is for horizontal. First, try it with plain 1D arrays.</li></ul>
+  <pre class="py" data-file="stacking.py" data-wide>votes3 = np.array([775, 787, 918])
+rating3 = np.array([4.1, 4.1, 3.8])
+print(np.hstack([votes3, rating3]))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Two 1D arrays of 3. What does <code>np.hstack</code> give?</div></div>
+  <div class="vote">
+    <div class="vopt">A table of 3 rows and 2 columns</div>
+    <div class="vopt" data-win>One long 1D array of 6</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">[775.  787.  918.    4.1   4.1   3.8]</div>
+    <ul class="b">
+      <li>A 1D array has no rows and no columns, only a line of values. So <code>hstack</code> joins them <b>end to end</b>: one line of 6. Side by side, along the horizontal.</li>
+      <li>Not what the manager wants: the votes and ratings are now mixed in one line.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Now in 2D.</b> To get one row per restaurant and one column per fact, give <code>hstack</code> <b>columns</b>: shape <code>(3, 1)</code>, written with inner brackets (or with <code>reshape(-1, 1)</code>).</li></ul>
+  <pre class="py" data-file="stacking.py" data-wide>votes3 = np.array([[775], [787], [918]])
+rating3 = np.array([[4.1], [4.1], [3.8]])
+print(np.hstack([votes3, rating3]))</pre>
+  <div class="diag" data-brk><svg viewBox="0 0 640 142" xmlns="http://www.w3.org/2000/svg"><text x="228.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1D: one line (3,)</text><rect x="155" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="178" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="205" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="228" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="255" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="278" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><text x="324" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="370.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">votes3</text><rect x="347" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="370" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="347" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="370" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="347" y="102" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="370" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><text x="416" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="462.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">rating3</text><rect x="439" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="462" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="439" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="462" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="439" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="462" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text></svg><div class="cap">Inner brackets stand each value on its own row: votes3 and rating3 are columns, 3 rows and 1 column each, shape (3, 1).</div></div>
+  <div class="ask"><span class="ic">✋</span><div>Both are <code>(3, 1)</code> now. What does <code>np.hstack</code> make?</div></div>
+  <div class="vote">
+    <div class="vopt">(6, 1): one long column</div>
+    <div class="vopt" data-win>(3, 2): votes, then rating</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">[[775.    4.1]
+ [787.    4.1]
+ [918.    3.8]]</div>
+    <ul class="b">
+      <li>Side by side: one row per restaurant, 2 columns.</li>
+      <li>The votes became floats: one type only, as in Class 1.</li>
+      <li>The rows must match: 3 votes need 3 ratings.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 142" xmlns="http://www.w3.org/2000/svg"><text x="203.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">votes3</text><rect x="180" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="180" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="180" y="102" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><text x="249" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="295.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">rating3</text><rect x="272" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="295" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="272" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="295" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="272" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="295" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><text x="341" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="412.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">stacked (3, 2)</text><rect x="364" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775.</text><rect x="414" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="437" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="364" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787.</text><rect x="414" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="437" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="364" y="102" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918.</text><rect x="414" y="102" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="437" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text></svg><div class="cap">hstack: same rows, more columns.</div></div>
+  <table class="tbl">
+    <tr><th></th><th><code>np.vstack</code></th><th><code>np.hstack</code></th><th><code>np.concatenate</code></th></tr>
+    <tr><td>adds</td><td>rows (underneath)</td><td>columns (to the right)</td><td>either: you choose <code>axis</code></td></tr>
+    <tr><td>must match</td><td>the number of columns</td><td>the number of rows</td><td>every other dimension</td></tr>
+  </table>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a new feature, such as a rating or a popularity score, joins the table as a column.</div>
+</section>
+
+<section class="step" data-nav="np.concatenate" data-tag="Stacking">
+  <h2><code>np.concatenate</code>: one function, you choose the direction</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> one team sent 2 more restaurants; another sent the ratings. Join both to my table.</div></div>
+  <ul class="b"><li><code>np.concatenate</code> joins arrays, like <code>vstack</code> and <code>hstack</code>, but <b>you say the direction</b> with <code>axis</code>.</li></ul>
+  <div class="anat" data-brk><div class="a"><code>np.concatenate((a, b), axis=0)</code><div class="m">joins below: more rows. The same as np.vstack.</div></div><div class="a"><code>np.concatenate((a, b), axis=1)</code><div class="m">joins beside: more columns. The same as np.hstack.</div></div><div class="a"><code>((a, b))</code><div class="m">the arrays go in together, inside their own round brackets</div></div></div>
+  <pre class="py" data-file="stacking.py" data-wide>table = np.array([[775, 800],
+                  [787, 800]])
+more = np.array([[918, 800],
+                 [88, 300]])
+rating = np.array([[4.1], [4.1]])
+print(np.concatenate((table, more), axis=0))
+print(np.concatenate((table, rating), axis=1))</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>table</code> has 2 rows and 2 columns. After the first line, how many rows?</div></div>
+  <div class="vote">
+    <div class="vopt">2 rows, 4 columns</div>
+    <div class="vopt" data-win>4 rows, 2 columns</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">[[775 800]
+ [787 800]
+ [918 800]
+ [ 88 300]]
+[[775.  800.    4.1]
+ [787.  800.    4.1]]</div>
+    <ul class="b">
+      <li><code>axis=0</code>: <code>more</code> goes <b>below</b>: 4 restaurants, still 2 columns (votes, cost).</li>
+      <li><code>axis=1</code>: <code>rating</code> goes <b>beside</b>: still 2 restaurants, now 3 columns. (Floats, because 4.1 is a float: one type only.)</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 176" xmlns="http://www.w3.org/2000/svg"><text x="178.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">table</text><rect x="130" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="180" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="130" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="180" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><text x="249" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="320.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">more</text><rect x="272" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="295" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="322" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="345" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="272" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="295" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">88</text><rect x="322" y="68" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="345" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><text x="391" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="462.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">axis=0: below</text><rect x="414" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="464" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="487" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="414" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="464" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="487" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="414" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="437" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="464" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="487" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="414" y="136" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="437" y="155.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">88</text><rect x="464" y="136" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="487" y="155.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text></svg><div class="cap">axis=0 adds rows. The columns must match: 2 and 2.</div></div>
+  <div class="diag" data-brk><svg viewBox="0 0 640 108" xmlns="http://www.w3.org/2000/svg"><text x="178.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">table</text><rect x="130" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="180" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="130" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="180" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><text x="249" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="295.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">rating</text><rect x="272" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="295" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="272" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="295" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><text x="341" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="437.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">axis=1: beside</text><rect x="364" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775.</text><rect x="414" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800.</text><rect x="464" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="487" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="364" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787.</text><rect x="414" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800.</text><rect x="464" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="487" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text></svg><div class="cap">axis=1 adds columns. The rows must match: 2 and 2.</div></div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>x = np.array([[1, 2],
+              [3, 4]])
+y = np.array([[5, 6]])
+print(np.concatenate((x, y), axis=0))</pre>
+    <div class="opts">
+      <button class="opt"><code>[[1 2 5] [3 4 6]]</code></button>
+      <button class="opt"><code>[1 2 3 4 5 6]</code></button>
+      <button class="opt" data-ok><code>[[1 2] [3 4] [5 6]]</code></button>
+      <button class="opt">An error</button>
+    </div>
+    <div class="expl"><b>[[1 2] [3 4] [5 6]].</b> <code>axis=0</code> joins below: <code>y</code> becomes a third row. The columns match (2 and 2), so it works. With <code>axis=1</code> it would be an error: <code>x</code> has 2 rows and <code>y</code> has 1, so they cannot sit side by side.
+<div class="diag"><svg viewBox="0 0 640 142" xmlns="http://www.w3.org/2000/svg"><text x="178.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">x (2, 2)</text><rect x="130" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="180" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="130" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="180" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><text x="249" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="320.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">y (1, 2)</text><rect x="272" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="295" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="322" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="345" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">6</text><text x="391" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="462.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">axis=0 (3, 2)</text><rect x="414" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="464" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="487" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="414" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="464" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="487" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><rect x="414" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="437" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="464" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="487" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">6</text></svg><div class="cap">y goes below x.</div></div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> one function for both jobs: new restaurants go below (axis=0), new facts go beside (axis=1).</div>
+</section>
+
+<section class="step" data-nav="Quiz: stacking" data-tag="Stacking">
+  <h2>Quick check: stacking</h2>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt"><span class="pq">Quiz 5</span>What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>a = np.array([[1, 2]])
+b = np.array([[3, 4]])
+print(np.concatenate((a, b), axis=1))</pre>
+    <div class="opts">
+      <button class="opt"><code>[[1 2] [3 4]]</code></button>
+      <button class="opt" data-ok><code>[[1 2 3 4]]</code></button>
+      <button class="opt"><code>[[1 3] [2 4]]</code></button>
+      <button class="opt">An error</button>
+    </div>
+    <div class="expl"><b>[[1 2 3 4]].</b> <code>axis=1</code> joins along the columns, like <code>hstack</code>: one row of 4. With <code>axis=0</code> it joins rows, like <code>vstack</code>: <code>[[1 2] [3 4]]</code>.
+<div class="diag"><svg viewBox="0 0 640 74" xmlns="http://www.w3.org/2000/svg"><text x="128.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">a (1, 2)</text><rect x="80" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="103" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="130" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="153" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><text x="199" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="270.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">b (1, 2)</text><rect x="222" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="245" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="272" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="295" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><text x="341" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="462.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">axis=1 (1, 4)</text><rect x="364" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="387" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="414" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="437" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="464" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="487" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="514" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="537" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text></svg><div class="cap">axis=1: side by side.</div></div></div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> <code>vstack</code> adds rows (columns must match); <code>hstack</code> adds columns (rows must match); <code>concatenate</code> does either with <code>axis</code>.</div>
+</section>
+
+<section class="step" data-nav="Why Pandas" data-tag="Pandas">
+  <h2>Why Pandas? NumPy is not enough for business data</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analyst:</b> our real data is a table: restaurant names (text), votes (numbers), locations, ratings like "4.1/5". Can NumPy hold it?</div></div>
+  <ul class="b"><li>Two things we hit with NumPy in our own case:</li><li><b>One type only.</b> In Class 3, putting votes and costs in one table turned the votes into <code>775.</code>; a restaurant's name could not sit in that table at all.</li><li><b>No names.</b> To find Jalsa we had to remember "position 0". Columns had no names either.</li></ul>
+  <ul class="b" data-brk><li><b>Pandas</b> is built on NumPy (each column is a NumPy array inside) and adds what business tables need: <b>column names and row labels</b>, <b>a different type per column</b>, <b>missing values</b>, and <b>reading files</b> such as CSV and Excel.</li></ul>
+  <ul class="b"><li><b>Why "pandas"?</b> From <b>panel data</b>, an economics term for tables that follow the same people or firms over time, and a play on <b>"Python data analysis"</b>. Wes McKinney began it in 2008 while working at AQR Capital, a finance firm (<a href="https://en.wikipedia.org/wiki/Pandas_(software)" target="_blank">Wikipedia</a>; <a href="https://opensource.posit.co/resources/videos/2024-04-25_why-he-created-pandas-the-future-of-data-systems-wes-mckinney-the-data-scientist-show-086/" target="_blank">his own account</a>). Not the animal.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">Why can a NumPy array not keep restaurant names as text and votes as numbers in one table?</div>
+    
+    <div class="opts">
+      <button class="opt">NumPy cannot store text at all</button>
+      <button class="opt" data-ok>It holds one type only, so it would turn everything into text</button>
+      <button class="opt">Arrays cannot have more than one column</button>
+      <button class="opt">It can; there is no problem</button>
+    </div>
+    <div class="expl"><b>One type only.</b> NumPy picks one type for the whole array: with names in it, the votes would become text too, and maths on them would stop working. A Pandas DataFrame keeps a type per column.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> business data is a table of mixed columns with names. Pandas is the tool built for exactly that, on top of NumPy.</div>
+</section>
+
+<section class="step" data-nav="The real file" data-tag="Pandas">
+  <h2>The real Zomato file in Pandas</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> the full Zomato Bangalore data, not just our 10 rows.</div></div>
+  <ul class="b"><li>In Colab, this cell downloads the file and unpacks it (lines that start with <code>!</code> are commands for Colab, not Python):</li></ul>
+  <pre class="py" data-file="colab cell" data-plain data-wide>url = "https://d2beiqkhq929f0.cloudfront.net/public_assets/"
+url += "assets/000/100/375/original/zomato_dataset.zip"
+!wget $url
+!unzip zomato_dataset.zip</pre>
+  <ul class="b"><li>It unpacks <code>zomato_dataset.csv</code> (about 485 MB). Then read it with Pandas:</li></ul>
+  <pre class="py" data-file="pandas_zomato.py" data-wide>import pandas as pd
+df = pd.read_csv('zomato_dataset.csv')
+print(df.shape)
+print(df[['name', 'votes', 'location']].head(3))</pre>
+  <div class="ask"><span class="ic">✋</span><div>What is the shape of the file?</div></div>
+  <div class="vote">
+    <div class="vopt">(10, 2)</div>
+    <div class="vopt" data-win>(23193, 17)</div>
+    <div class="vopt">(17, 23193)</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">(23193, 17)
+              name  votes      location
+0            Jalsa    775  Banashankari
+1   Spice Elephant    787  Banashankari
+2  San Churro Cafe    918  Banashankari</div>
+    <ul class="b">
+      <li>23,193 rows (restaurant listings) and 17 columns. Rows first, as in NumPy.</li>
+      <li>The first rows are our 10 restaurants: Jalsa, 775 votes. Every class so far used a slice of this file.</li>
+      <li><code>head(3)</code> shows the first 3 rows: a quick look without printing 23,193 of them.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> one line loads the whole city: from here every question runs on real data.</div>
+</section>
+
+<section class="step" data-nav="NumPy vs Pandas" data-tag="Pandas">
+  <h2>The same ideas, in NumPy and in Pandas</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analyst:</b> I learned NumPy. How much of it carries over?</div></div>
+  <ul class="b"><li>Most of it. Each row is an idea you already know. Say the Pandas version, then click to check.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The idea</th><th>NumPy (you know this)</th><th>Pandas (click to see)</th></tr>
+    <tr><td>Make it</td><td><code style="white-space:nowrap">np.array([...])</code></td><td><code style="white-space:nowrap">pd.Series([...])</code>, <code style="white-space:nowrap">pd.DataFrame({...})</code>, <code style="white-space:nowrap">pd.read_csv('file.csv')</code></td></tr>
+    <tr><td>Size</td><td><code style="white-space:nowrap">a.shape</code></td><td><code style="white-space:nowrap">df.shape</code>: <code style="white-space:nowrap">(23193, 17)</code></td></tr>
+    <tr><td>By position</td><td><code style="white-space:nowrap">a[0]</code>, <code style="white-space:nowrap">a[1:4]</code>, <code style="white-space:nowrap">a[r, c]</code></td><td><code style="white-space:nowrap">df.iloc[0]</code>, <code style="white-space:nowrap">df.iloc[1:4]</code>, <code style="white-space:nowrap">df.iloc[r, c]</code></td></tr>
+    <tr><td>By name</td><td>not possible: no names</td><td><code style="white-space:nowrap">df['votes']</code>, <code style="white-space:nowrap">df.loc[0, 'name']</code></td></tr>
+    <tr><td>Filter with a mask</td><td><code style="white-space:nowrap">a[a &gt; 500]</code></td><td><code style="white-space:nowrap">df[df['votes'] &gt; 500]</code></td></tr>
+    <tr><td>Aggregate</td><td><code style="white-space:nowrap">a.mean()</code>, <code style="white-space:nowrap">a.sum(axis=0)</code></td><td><code style="white-space:nowrap">df['votes'].mean()</code>, <code style="white-space:nowrap">df.mean(numeric_only=True)</code></td></tr>
+    <tr><td>Sort</td><td><code style="white-space:nowrap">np.sort(a)</code>, <code style="white-space:nowrap">np.argsort(a)</code></td><td><code style="white-space:nowrap">df.sort_values('votes')</code>: whole rows stay together</td></tr>
+    <tr><td>If-else labels</td><td><code style="white-space:nowrap">np.where(a &gt; 500, 'Popular', 'New')</code></td><td>the same: <code style="white-space:nowrap">np.where(df['votes'] &gt; 500, 'Popular', 'New')</code></td></tr>
+  </table>
+  <ul class="b" data-brk><li>Two new words: <b><code>iloc</code></b> = by <b>position</b> (i for integer), like NumPy. <b><code>loc</code></b> = by <b>label</b>, the names NumPy never had.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 6</span>In NumPy we filter with <code>a[a &gt; 500]</code>. Which is the Pandas way on the Zomato table?</div>
+    
+    <div class="opts">
+      <button class="opt"><code>df.iloc[df &gt; 500]</code></button>
+      <button class="opt"><code>df.loc['votes' &gt; 500]</code></button>
+      <button class="opt" data-ok><code>df[df['votes'] &gt; 500]</code></button>
+      <button class="opt"><code>np.where(df)</code></button>
+    </div>
+    <div class="expl"><b>df[df['votes'] &gt; 500]</b>: the same mask idea as NumPy. <code>df['votes'] &gt; 500</code> makes the mask by column name; <code>df[mask]</code> keeps the rows where it is True: 6,654 listings. The first two options compare text with a number and give a TypeError; <code>np.where(df)</code> gives positions, not a filtered table.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> nothing learned so far is wasted: Pandas is NumPy with names, so the same questions get shorter and clearer.</div>
+</section>
+
+<section class="step" data-nav="Try the table" data-tag="Pandas">
+  <h2>The table on the real file</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> how many listings have more than 500 votes, the average votes, and the top three by votes.</div></div>
+  <pre class="py" data-file="pandas_zomato.py" data-wide>votes = df['votes'].values      # the NumPy array inside
+print(votes[:5])
+print(df.iloc[0, 2], df.loc[0, 'name'])
+print((df['votes'] &gt; 500).sum())
+print(round(df['votes'].mean(), 2))
+top = df.sort_values('votes', ascending=False)
+print(top['name'].head(3).tolist())</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">[775 787 918  88 166]
+Jalsa Jalsa
+6654
+601.07
+['Byg Brewski Brewing Company', 'Byg Brewski Brewing Company', 'Byg Brewski Brewing Company']</div>
+    <ul class="b">
+      <li><code>df['votes'].values</code> is the plain NumPy array inside the column: the same <code>[775 787 918 88 166]</code> as our class data.</li>
+      <li><code>iloc[0, 2]</code> (row 0, column 2 by position) and <code>loc[0, 'name']</code> (by label) both find Jalsa.</li>
+      <li>6,654 of the 23,193 listings have more than 500 votes; the average is 601.07.</li>
+      <li>The top three are the same restaurant three times: the file lists it once per listing type. A cleaning question for next class.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the manager's questions, on the whole city, in one line each.</div>
+</section>
+
+<section class="step" data-nav="DataFrame" data-tag="Pandas">
+  <h2>A DataFrame by hand: five restaurants</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> one table with the name, votes, rating and cost of each restaurant, like a sheet.</div></div>
+  <ul class="b"><li>A dictionary: each key is a column name, each list is that column. The same first five rows of the Zomato file, typed by hand.</li></ul>
+  <pre class="py" data-file="pandas_intro.py" data-wide>df = pd.DataFrame({
+    'name': ['Jalsa', 'Spice Elephant', 'San Churro Cafe',
+             'Addhuri Udupi Bhojana', 'Grand Village'],
+    'votes': [775, 787, 918, 88, 166],
+    'rating': [4.1, 4.1, 3.8, 3.7, 3.8],
+    'cost': [800, 800, 800, 300, 600]})
+print(df)</pre>
+  <div class="ask"><span class="ic">✋</span><div>How many rows and columns will the table have?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>5 rows, 4 columns</div>
+    <div class="vopt">4 rows, 5 columns</div>
+    <div class="vopt">20 rows, 1 column</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">                    name  votes  rating  cost
+0                  Jalsa    775     4.1   800
+1         Spice Elephant    787     4.1   800
+2        San Churro Cafe    918     3.8   800
+3  Addhuri Udupi Bhojana     88     3.7   300
+4          Grand Village    166     3.8   600</div>
+    <ul class="b">
+      <li>5 rows (one per restaurant) and 4 named columns. The left column, 0 to 4, is the index Pandas adds.</li>
+      <li>Unlike a NumPy array, columns can have different types: text for names, numbers for votes.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the manager's sheet, in code: every later question (filter, sort, average) starts from a DataFrame.</div>
+</section>
+
+<section class="step" data-nav="Columns" data-tag="Pandas">
+  <h2>One column is a Series</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> the average votes of these five places, please.</div></div>
+  <pre class="py" data-file="pandas_intro.py" data-wide>print(df.shape)
+print(df['votes'])
+print(df['votes'].mean())</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>df['votes']</code> takes one column. What type is it?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>A Series</div>
+    <div class="vopt">A DataFrame</div>
+    <div class="vopt">A list</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">(5, 4)
+0    775
+1    787
+2    918
+3     88
+4    166
+Name: votes, dtype: int64
+546.8</div>
+    <ul class="b">
+      <li><code>df.shape</code> is <code>(5, 4)</code>, as in NumPy: rows, then columns.</li>
+      <li>One column of a DataFrame is a Series: same index, a name. NumPy-style maths works on it: the average is 546.8.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> one line per question, by column name: <code>df['votes'].mean()</code> reads like the question itself.</div>
+</section>
+
+<section class="step" data-nav="Quiz: Pandas" data-tag="Pandas">
+  <h2>Quick check: Series and DataFrame</h2>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>s = pd.Series([4.1, 3.8], index=['Jalsa', 'Grand Village'])
+print(s['Grand Village'])</pre>
+    <div class="opts">
+      <button class="opt" data-ok><code>3.8</code></button>
+      <button class="opt"><code>4.1</code></button>
+      <button class="opt"><code>Grand Village</code></button>
+      <button class="opt">An error</button>
+    </div>
+    <div class="expl"><b>3.8.</b> The index labels are names, so we ask by name and get the value next to it.
+</div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">A DataFrame with 100 restaurants and 6 columns. What is <code>df.shape</code>?</div>
+    
+    <div class="opts">
+      <button class="opt"><code>(6, 100)</code></button>
+      <button class="opt"><code>(100,)</code></button>
+      <button class="opt" data-ok><code>(100, 6)</code></button>
+      <button class="opt"><code>600</code></button>
+    </div>
+    <div class="expl"><b>(100, 6).</b> Rows first, then columns, as in NumPy.
+</div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> A <b>Series</b> is one labelled column; a <b>DataFrame</b> is a table of them. Ask by name: <code>s['Jalsa']</code>, <code>df['votes']</code>.</div>
+</section>
+
+<section class="step" data-nav="Recap">
+  <h2>Recap</h2>
+  <div class="ask"><span class="ic">✍️</span><div>Two minutes. Three points you would tell a friend who missed today. <span class="timer" data-sec="120"></span></div></div>
+  <button class="rv" data-reveal="next">Compare</button>
+  <div class="reveal">
+    
+    <ul class="b"><li><b>The broadcasting rule:</b> line the shapes up at the right; each pair equal, or one is 1; a 1 stretches; anything else is an error.</li><li><code>np.tile</code> makes real copies; <code>np.vectorize</code> runs your own function on every element (convenient, not fast).</li><li><code>np.split</code> cuts an array into parts, or at positions (train / test). <code>hsplit</code> cuts columns, <code>vsplit</code> rows.</li><li><code>np.vstack</code> adds rows, <code>np.hstack</code> adds columns, <code>np.concatenate</code> either with <code>axis</code>.</li><li>Pandas is NumPy with names and a type per column: <code>iloc</code> by position, <code>loc</code> and <code>df['col']</code> by name; masks, <code>mean</code> and sorting work as in NumPy.</li></ul>
+  </div>
+  <ul class="b" data-brk><li><b>The business questions, answered</b>:</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The question</th><th>Our answer</th></tr>
+    <tr><td>Will a fee list fit the menu?</td><td>Line up the shapes from the right: equal or 1 in every pair. <code>(2, 3)</code> + <code>(3,)</code> fits; <code>(2,)</code> does not.</td></tr>
+    <tr><td>A menu copy per outlet</td><td><code>np.tile(menu, (3, 1))</code>: real rows, one edited.</td></tr>
+    <tr><td>Tag and discount with our rule</td><td><code>np.vectorize</code>: 6 places "High"; ₹720 instead of ₹800 at the 4.1 places.</td></tr>
+    <tr><td>Keep restaurants aside to test</td><td><code>np.split(votes, [8])</code>: 8 to train, 2 to test.</td></tr>
+    <tr><td>New restaurants, a new column</td><td><code>np.vstack</code> adds the row; <code>np.hstack</code> adds the rating column.</td></tr>
+    <tr><td>Data with names</td><td>Pandas: the real file is <code>(23193, 17)</code>; 6,654 listings have more than 500 votes; the average is 601.07.</td></tr>
+  </table>
+  <div class="take">Next class: more Pandas on the Zomato file: <code>head</code>, <code>info</code>, <code>describe</code>, rows with <code>iloc</code> and <code>loc</code>, and the repeated listings.</div>
+</section>
+
+</div></main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>
