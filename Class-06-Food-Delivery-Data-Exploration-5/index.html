@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 6 · Food Delivery Data Exploration and Analysis 5</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<style>
+.ask.biz,.take.biz{border-left-color:var(--amber)!important}
+.biz .who{color:var(--amber)}
+.take.biz::before,.take.blk::before{content:""!important}
+.take.blk{border-left-color:var(--indigo)!important}
+</style><style>
+.mmv{margin:18px auto 4px;max-width:640px;text-align:center;font-size:.95rem;color:var(--text)}
+.mmv-title{font-weight:700;margin-bottom:8px}
+.mmv-presets button,.mmv-ctl button{font:inherit;font-size:.85rem;background:none;border:1.5px solid var(--border,#cbd5e1);border-radius:6px;padding:4px 10px;margin:0 4px;cursor:pointer;color:var(--text)}
+.mmv-presets button.on{border-color:#6366f1;color:#4338ca;font-weight:700}
+.mmv-ctl button.mmv-next{border-color:#10b981;color:#047857;font-weight:700}
+.mmv-grids{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 10px;flex-wrap:wrap}
+.mmv-g{display:grid;gap:4px}
+.mmv-g .lbl{font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.mmv-c{min-width:46px;height:32px;line-height:28px;border:2px solid #94a3b8;border-radius:6px;background:#fff;color:#0f172a;font-family:Menlo,monospace;font-size:.9rem;transition:background .25s,border-color .25s}
+.mmv-c.row{background:#dcfce7;border-color:#10b981}
+.mmv-c.col{background:#fef3c7;border-color:#f59e0b}
+.mmv-c.res{cursor:pointer;color:#94a3b8}
+.mmv-c.res.done{color:#0f172a}
+.mmv-c.res.cur{background:#dcfce7;border-color:#10b981;color:#0f172a;font-weight:700}
+.mmv-op{font-size:1.3rem;font-weight:700}
+.mmv-sum{min-height:2.6em;font-size:1rem;margin:4px 0 10px}
+.mmv-sum .g{color:#047857;font-weight:700} .mmv-sum .y{color:#b45309;font-weight:700}
+</style>
+<style>
+.pq{display:none;font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.dfout{overflow-x:auto;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--bg2,#fff)}
+.dfout table{border-collapse:collapse;font-family:"JetBrains Mono","Fira Code",Menlo,monospace;font-size:.8rem;white-space:nowrap}
+.dfout th,.dfout td{padding:6px 12px;text-align:left;border-bottom:1px solid var(--border);color:var(--text)}
+.dfout thead th{background:var(--bg3);position:sticky;top:0}
+.dfout tbody th{color:var(--muted)}
+.extra{display:none}
+body.review .extra{display:block;margin-top:48px;border-top:2px dashed var(--border);padding-top:24px}
+body.review .extra .xclose{display:none}
+.extra.on{display:block;position:fixed;inset:0;z-index:950;overflow:auto;background:var(--bg);padding:84px max(24px,8vw) 60px}
+.extra .xhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
+.extra .xclose{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer}
+.extra details.xq{margin:14px 0}
+.extra details.xq summary{cursor:pointer;font-weight:700;color:var(--text)}
+.sidenav .xlink{display:flex;gap:8px;align-items:center;width:100%;margin-top:12px;padding:6px;border:1px dashed var(--border);border-radius:7px;background:none;color:var(--text2);font:inherit;line-height:1.3;cursor:pointer;text-align:left}
+.sidenav .xlink:hover{background:var(--bg3)}
+.sidenav .xlink .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--bg3);color:var(--muted);font-weight:800;font-size:.7rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+</style>
+</head>
+<body data-key="aiml3-df-c06" data-class="Class 6" data-title="Food Delivery Data Exploration and Analysis 5" data-course="Data Foundations · AIML Jul-Aug26 Batch 3" data-date="2026-12-02" data-tool-url="https://colab.research.google.com/" data-tool-label="Colab">
+
+<div class="cover" id="cover">
+  <h1><small>Class 6</small>Food Delivery Data Exploration and Analysis 5</h1>
+  <div class="by">Prateek Vijay</div>
+</div>
+
+<main class="main"><div class="wrap">
+
+<section class="step" data-nav="Last class" data-tag="Recap">
+  <h2>Before we start: one question on last class</h2>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">Which of these does Pandas add on top of NumPy?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>Names for columns and labels for rows</button>
+      <button class="opt">Faster maths than NumPy</button>
+      <button class="opt">Arrays with more than two dimensions</button>
+      <button class="opt">A new kind of loop</button>
+    </div>
+    <div class="expl"><b>Names and labels.</b> Also a different type for each column, missing values, and reading files such as CSV. The maths inside is still NumPy: each column is a NumPy array.
+</div>
+  </div>
+</section>
+
+<section class="step" data-nav="Last class and today" data-tag="Today">
+  <h2>Last class, and today</h2>
+  <ul class="b"><li><b>Last class</b>: the questions the business asked. Say the tool, then click the cell to check.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Who asked</th><th>The question</th><th>The tool</th></tr>
+    <tr><td>Pricing</td><td>Will one fee or discount list fit a whole menu table?</td><td>the broadcasting rule</td></tr>
+    <tr><td>New outlets</td><td>A copy of the menu for every outlet</td><td><code>np.tile</code></td></tr>
+    <tr><td>Marketing</td><td>Tag and discount restaurants with our own Python rule</td><td><code>np.vectorize</code></td></tr>
+    <tr><td>The data science team</td><td>Keep some restaurants aside to test a model</td><td><code>np.split</code></td></tr>
+    <tr><td>The manager</td><td>New restaurants joined; a new column arrived</td><td><code>np.vstack</code>, <code>np.hstack</code>, <code>np.concatenate</code></td></tr>
+    <tr><td>The analyst</td><td>Data with names and mixed types: the real Zomato file</td><td>Pandas: why it exists</td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>Today: Pandas, from the start.</b> Same food delivery app. Until now: 10 restaurants in NumPy arrays. Today: the <b>whole city's file</b>. We start small, with data we type ourselves.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Who asks</th><th>The question</th><th>The tool today</th></tr>
+    <tr><td>The analyst</td><td>Names, votes and ratings in one table</td><td>a Series, a DataFrame</td></tr>
+    <tr><td>The manager</td><td>Open the whole city's file and take a first look</td><td><code>read_csv</code>, <code>head</code>, <code>tail</code></td></tr>
+    <tr><td>The support team</td><td>Find a restaurant: by its position, or by its name</td><td><code>iloc</code>, <code>loc</code>, <code>set_index</code></td></tr>
+    <tr><td>The data team</td><td>I changed the table. Did the change stick?</td><td><code>inplace</code></td></tr>
+    <tr><td>The manager</td><td>What is in each column? What is a typical restaurant?</td><td><code>info</code>, <code>describe</code></td></tr>
+    <tr><td>Marketing</td><td>The average rating and the average cost for two, city-wide</td><td>cleaning columns: <code>rename</code>, <code>.str</code>, <code>pd.to_numeric</code></td></tr>
+    <tr><td>The product team</td><td>A "Top rated" flag on every listing</td><td>a True / False column</td></tr>
+    <tr><td>The expansion team</td><td>Which areas have the most listings?</td><td><code>unique</code>, <code>value_counts</code></td></tr>
+  </table>
+  <div class="take">Every tool today answers one of these. At the end, we fill in the answers.</div>
+</section>
+
+<section class="step" data-nav="Why Pandas" data-tag="Series and DataFrame">
+  <h2>Why Pandas? One row of real data breaks NumPy</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analyst:</b> one restaurant, three facts: its name, its votes, its rating. Keep them together.</div></div>
+  <pre class="py" data-file="why_pandas.py" data-wide>row = np.array(['Jalsa', 775, 4.1])
+print(row)
+print(row.dtype)</pre>
+  <div class="ask"><span class="ic">✋</span><div>What happens to the number <code>775</code>?</div></div>
+  <div class="vote">
+    <div class="vopt">It stays a number</div>
+    <div class="vopt" data-win>It becomes the text '775'</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">['Jalsa' '775' '4.1']
+&lt;U32</div>
+    <ul class="b">
+      <li><b>One type only.</b> With a name in the array, everything becomes text (<code>&lt;U32</code>). No average, no sum.</li>
+      <li><b>No names.</b> Which one is the votes? You must remember "position 1".</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Pandas</b> is NumPy plus <b>names</b>: names for the rows, names for the columns, and each column keeps its own type.</li><li>We bring it in with <code>import pandas as pd</code>.</li></ul>
+  <ul class="b" data-brk><li><b>Today's road, in three pictures:</b></li></ul>
+  <div class="diag"><svg viewBox="0 0 760 156" xmlns="http://www.w3.org/2000/svg"><text x="124.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1. NumPy array</text><text x="93.0" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">position</text><rect x="132" y="28" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="162" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">values</text><rect x="54" y="58" width="75" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="91.5" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="132" y="58" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="162" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="54" y="88" width="75" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="91.5" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="132" y="88" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="162" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="54" y="118" width="75" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="91.5" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="132" y="118" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="162" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><text x="214" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="328.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. Series</text><rect x="366" y="28" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="392" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="236" y="58" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="299.5" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jalsa</text><rect x="366" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="392" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="236" y="88" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="299.5" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Spice Elephant</text><rect x="366" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="392" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="236" y="118" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="299.5" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">San Churro Cafe</text><rect x="366" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="392" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><text x="440" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="586.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. DataFrame</text><rect x="592" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="618" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="647" y="28" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="677" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">rating</text><rect x="462" y="58" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="525.5" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jalsa</text><rect x="592" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="647" y="58" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="677" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="462" y="88" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="525.5" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Spice Elephant</text><rect x="592" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="647" y="88" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="677" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="462" y="118" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="525.5" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">San Churro Cafe</text><rect x="592" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="647" y="118" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="677" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text></svg></div>
+  <ol style="margin:.5rem 0 .5rem 1.6rem;padding-left:0"><li><b>NumPy array:</b> only values. You find one by its <b>position</b>: 0, 1, 2.</li><li><b>Series:</b> the same values, and each one gets a <b>name</b> (a label). It is <b>one column</b>.</li><li><b>DataFrame:</b> several Series side by side. It is a <b>table</b>.</li></ol>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a restaurant is a name, numbers and text together. A tool that keeps only one type cannot hold a business table.</div>
+</section>
+
+<section class="step" data-nav="Series" data-tag="Series and DataFrame">
+  <h2>A Series: one column with labels</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A restaurant owner:</b> how many votes does <b>Jalsa</b> have? I do not know its position.</div></div>
+  <ul class="b"><li>A <b>Series</b> is a NumPy array with a <b>label on every value</b>.</li></ul>
+  <pre class="py" data-file="series.py" data-wide>votes = np.array([775, 787, 918])
+names = ['Jalsa', 'Spice Elephant', 'San Churro Cafe']
+
+votes_s = pd.Series(votes, index=names, name='votes')
+print(votes_s)
+print(votes_s['Jalsa'])</pre>
+  <div class="anat" data-brk><div class="a"><code>votes</code><div class="m">the <b>values</b>: our NumPy array (a list works too)</div></div><div class="a"><code>index=names</code><div class="m">the <b>labels</b>: one per value, in the same order. Leave it out and you get 0, 1, 2</div></div><div class="a"><code>name='votes'</code><div class="m">what this column is <b>called</b>. Optional</div></div></div>
+  <div class="ask"><span class="ic">✋</span><div>What does <code>votes_s['Jalsa']</code> print?</div></div>
+  <div class="vote">
+    <div class="vopt">0</div>
+    <div class="vopt" data-win>775</div>
+    <div class="vopt">An error: only numbers work inside [ ]</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">Jalsa              775
+Spice Elephant     787
+San Churro Cafe    918
+Name: votes, dtype: int64
+775</div>
+    <ul class="b">
+      <li>The labels on the left are the <b>index</b>. We ask by label and get the value next to it: 775.</li>
+      <li>Under the values: the Series has a <b>name</b> (<code>votes</code>) and a type (<code>int64</code>), as in NumPy.</li>
+      <li>NumPy maths still works: <code>votes_s.max()</code> is 918.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 680 136" xmlns="http://www.w3.org/2000/svg"><text x="314.0" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">index</text><rect x="379" y="8" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="405" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="249" y="38" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="312.5" y="56.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jalsa</text><rect x="379" y="38" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="405" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="249" y="68" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="312.5" y="86.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Spice Elephant</text><rect x="379" y="68" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="405" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="249" y="98" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="312.5" y="116.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">San Churro Cafe</text><rect x="379" y="98" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="405" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text></svg><div class="cap">A Series has three parts: the index (labels), the values (a NumPy array inside), and a name.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> people ask by name, "how is Jalsa doing?", not by position. Labels let the code read like the question.</div>
+</section>
+
+<section class="step" data-nav="Two Series" data-tag="Series and DataFrame">
+  <h2>Two Series side by side make a DataFrame</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> votes in one list and ratings in another is no use. One sheet, please.</div></div>
+  <ul class="b"><li><code>pd.concat</code> joins, like <code>np.concatenate</code>, with the same <code>axis</code>: <code>axis=1</code> is <b>beside</b>.</li></ul>
+  <pre class="py" data-file="series.py" data-wide>ratings_s = pd.Series([4.1, 4.1, 3.8], index=names, name='rating')
+
+sheet = pd.concat([votes_s, ratings_s], axis=1)
+print(sheet)</pre>
+  <div class="ask"><span class="ic">✋</span><div>Two Series of 3 values, joined with <code>axis=1</code>. What do we get?</div></div>
+  <div class="vote">
+    <div class="vopt">One long column of 6 values</div>
+    <div class="vopt" data-win>A table: 3 rows, 2 columns</div>
+    <div class="vopt">An error: the types differ</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">                 votes  rating
+Jalsa              775     4.1
+Spice Elephant     787     4.1
+San Churro Cafe    918     3.8</div>
+    <ul class="b">
+      <li>A table with two named columns: a <b>DataFrame</b>.</li>
+      <li>Pandas matched the rows <b>by label</b>: Jalsa with Jalsa. Not by position.</li>
+      <li>The votes stayed whole numbers and the ratings stayed decimals: <b>a type per column</b>. In NumPy the votes became <code>775.</code></li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 725 156" xmlns="http://www.w3.org/2000/svg"><text x="102.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">votes_s</text><rect x="140" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="166" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="10" y="58" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="73.5" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jalsa</text><rect x="140" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="166" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="10" y="88" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="73.5" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Spice Elephant</text><rect x="140" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="166" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="10" y="118" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="73.5" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">San Churro Cafe</text><rect x="140" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="166" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><text x="214" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="332.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ratings_s</text><rect x="366" y="28" width="60" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="396" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">rating</text><rect x="236" y="58" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="299.5" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jalsa</text><rect x="366" y="58" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="396" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="236" y="88" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="299.5" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Spice Elephant</text><rect x="366" y="88" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="396" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="236" y="118" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="299.5" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">San Churro Cafe</text><rect x="366" y="118" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="396" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><text x="448" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="594.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">sheet: a DataFrame</text><rect x="600" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="626" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="655" y="28" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="685" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">rating</text><rect x="470" y="58" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="533.5" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jalsa</text><rect x="600" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="626" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="655" y="58" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="685" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="470" y="88" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="533.5" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Spice Elephant</text><rect x="600" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="626" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="655" y="88" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="685" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="470" y="118" width="127" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="533.5" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">San Churro Cafe</text><rect x="600" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="626" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="655" y="118" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="685" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text></svg><div class="cap">One labelled column is a Series. Several of them, side by side, are a DataFrame.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> every fact about a restaurant sits in one row, and each fact keeps its own type. That is the manager's sheet.</div>
+</section>
+
+<section class="step" data-nav="DataFrame" data-tag="Series and DataFrame">
+  <h2>A DataFrame from a dictionary</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> five restaurants: name, votes, rating and cost for two, typed in quickly.</div></div>
+  <ul class="b"><li>The usual way to type a small table: a <b>dictionary</b>. Each <b>key</b> is a column name; each <b>list</b> is that column.</li></ul>
+  <pre class="py" data-file="dataframe.py" data-wide>small = pd.DataFrame({
+    'name': ['Jalsa', 'Spice Elephant', 'San Churro Cafe',
+             'Addhuri Udupi Bhojana', 'Grand Village'],
+    'votes': [775, 787, 918, 88, 166],
+    'rating': [4.1, 4.1, 3.8, 3.7, 3.8],
+    'cost': [800, 800, 800, 300, 600]})
+print(small)</pre>
+  <div class="ask"><span class="ic">✋</span><div>How many rows and columns will the table have?</div></div>
+  <div class="vote">
+    <div class="vopt">4 rows, 5 columns</div>
+    <div class="vopt">20 rows, 1 column</div>
+    <div class="vopt" data-win>5 rows, 4 columns</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">                    name  votes  rating  cost
+0                  Jalsa    775     4.1   800
+1         Spice Elephant    787     4.1   800
+2        San Churro Cafe    918     3.8   800
+3  Addhuri Udupi Bhojana     88     3.7   300
+4          Grand Village    166     3.8   600</div>
+    <ul class="b">
+      <li>5 rows, one per restaurant, and 4 named columns.</li>
+      <li>We gave no labels, so Pandas numbered the rows itself: the index is <code>0</code> to <code>4</code>.</li>
+      <li>Text, whole numbers and decimals in one table: something NumPy could not do.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> this is the sheet the manager asked for, in code. Every later question (filter, sort, average) starts from a DataFrame.</div>
+</section>
+
+<section class="step" data-nav="One column" data-tag="Series and DataFrame">
+  <h2>One column of a DataFrame is a Series</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> the average votes of these five places.</div></div>
+  <ul class="b"><li><code>small['votes']</code>: the column name inside square brackets takes that one column out.</li></ul>
+  <pre class="py" data-file="dataframe.py" data-wide>print(small.shape)
+print(small['votes'])
+print(small['votes'].mean())</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>small['votes']</code> is one column. What is it?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>A Series</div>
+    <div class="vopt">A DataFrame</div>
+    <div class="vopt">A Python list</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">(5, 4)
+0    775
+1    787
+2    918
+3     88
+4    166
+Name: votes, dtype: int64
+546.8</div>
+    <ul class="b">
+      <li><code>small.shape</code> is <code>(5, 4)</code>: rows first, then columns, as in NumPy.</li>
+      <li>One column is a <b>Series</b>: the same index 0 to 4, and its name is the column name.</li>
+      <li>So the maths you know works on it: the average is 546.8.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 680 196" xmlns="http://www.w3.org/2000/svg"><rect x="183" y="8" width="172" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="269" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">name</text><rect x="358" y="8" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="384" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="413" y="8" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="443" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">rating</text><rect x="476" y="8" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="498.5" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">cost</text><rect x="158" y="38" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="169.0" y="56.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="183" y="38" width="172" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="269" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Jalsa</text><rect x="358" y="38" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="384" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="413" y="38" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="443" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="476" y="38" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="498.5" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="158" y="68" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="169.0" y="86.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="183" y="68" width="172" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="269" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Spice Elephant</text><rect x="358" y="68" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="384" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="413" y="68" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="443" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="476" y="68" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="498.5" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="158" y="98" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="169.0" y="116.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="183" y="98" width="172" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="269" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">San Churro Cafe</text><rect x="358" y="98" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="384" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="413" y="98" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="443" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="476" y="98" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="498.5" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="158" y="128" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="169.0" y="146.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="183" y="128" width="172" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="269" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Addhuri Udupi Bhojana</text><rect x="358" y="128" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="384" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">88</text><rect x="413" y="128" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="443" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.7</text><rect x="476" y="128" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="498.5" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="158" y="158" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="169.0" y="176.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">4</text><rect x="183" y="158" width="172" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="269" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Grand Village</text><rect x="358" y="158" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="384" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">166</text><rect x="413" y="158" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="443" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="476" y="158" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="498.5" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">600</text></svg><div class="cap">small['votes'] takes the green column out: a Series.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> <code>small['votes'].mean()</code> reads like the question itself. No "column 1" to remember.</div>
+</section>
+
+<section class="step" data-nav="Quiz: Series" data-tag="Series and DataFrame">
+  <h2>Quick check: Series and DataFrame</h2>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 1</span>What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>s = pd.Series([4.1, 3.8], index=['Jalsa', 'Grand Village'])
+print(s['Grand Village'])</pre>
+    <div class="opts">
+      <button class="opt"><code>Grand Village</code></button>
+      <button class="opt" data-ok><code>3.8</code></button>
+      <button class="opt"><code>4.1</code></button>
+      <button class="opt">An error</button>
+    </div>
+    <div class="expl"><b>3.8.</b> The index holds names, so we ask by name and get the value next to it.
+<div class="diag"><svg viewBox="0 0 680 106" xmlns="http://www.w3.org/2000/svg"><rect x="360" y="8" width="75" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="397.5" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">(values)</text><rect x="245" y="38" width="112" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="301.0" y="56.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jalsa</text><rect x="360" y="38" width="75" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="397.5" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="245" y="68" width="112" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="301.0" y="86.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Grand Village</text><rect x="360" y="68" width="75" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="397.5" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text></svg></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = pd.DataFrame({'dish': ['Dosa', 'Idli', 'Vada'],
+                  'price': [80, 40, 30]})
+print(t.shape)</pre>
+    <div class="opts">
+      <button class="opt"><code>(2, 3)</code></button>
+      <button class="opt"><code>(3,)</code></button>
+      <button class="opt"><code>6</code></button>
+      <button class="opt" data-ok><code>(3, 2)</code></button>
+    </div>
+    <div class="expl"><b>(3, 2).</b> Each list has 3 values: 3 rows. Two keys: 2 columns. Rows first.
+</div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> A <b>Series</b> is one labelled column. A <b>DataFrame</b> is a table of them, each with its own type. Ask by name: <code>s['Jalsa']</code>, <code>small['votes']</code>.</div>
+</section>
+
+<section class="step" data-nav="The real file" data-tag="The real file">
+  <h2>The real file: every Zomato listing in Bangalore</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> five rows are a toy. Open the whole city.</div></div>
+  <ul class="b"><li>Real data comes in files. In Colab, this cell downloads our file and unpacks it. Lines that start with <code>!</code> are commands for Colab, not Python.</li></ul>
+  <pre class="py" data-file="colab cell" data-plain data-wide>url = "https://d2beiqkhq929f0.cloudfront.net/public_assets/"
+url += "assets/000/100/375/original/zomato_dataset.zip"
+!wget -q $url
+!unzip -o -q zomato_dataset.zip</pre>
+  <ul class="b" data-brk><li>It leaves <code>zomato_dataset.csv</code> in Colab (about 485 MB). A <b>CSV</b> is a table saved as text: one line per row, commas between the columns.</li><li><code>pd.read_csv</code> reads it into a DataFrame. (For Excel files there is <code>pd.read_excel</code>.)</li></ul>
+  <pre class="py" data-file="zomato.py" data-wide>df = pd.read_csv('zomato_dataset.csv')
+print(df.shape)</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>df.shape</code> prints two numbers. Which one is the number of listings?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>The first: rows come first</div>
+    <div class="vopt">The second</div>
+    <div class="vopt">Their product</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">(23193, 17)</div>
+    <ul class="b">
+      <li><b>23,193 rows</b>, one per restaurant listing, and <b>17 columns</b>. Rows first, as in NumPy.</li>
+      <li>Our 10 practice restaurants were the first 10 rows of this file.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> one line loads the whole city. From here every question runs on real data, not on a sample of 10.</div>
+</section>
+
+<section class="step" data-nav="head and tail" data-tag="The real file">
+  <h2>A first look: head and tail</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> show me what is in the file. Not all 23,193 rows.</div></div>
+  <ul class="b"><li><code>df.head()</code> shows the first 5 rows; <code>df.head(3)</code> the first 3. <code>df.tail()</code> shows the last rows.</li><li>In Colab, a table on the <b>last line of a cell</b> is drawn as a neat table, without <code>print</code>.</li></ul>
+  <pre class="py" data-file="zomato.py" data-wide>df.head(3)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li>17 columns: scroll the table sideways. The ones we will use: <code>name</code>, <code>rate</code>, <code>votes</code>, <code>location</code>, <code>approx_cost(for two people)</code>.</li>
+      <li>Look closely: <code>rate</code> is <code>4.1/5</code> and the cost is <code>'800.0'</code>, with quote marks. <b>Text, not numbers.</b> We clean both today.</li>
+    </ul>
+    <div class="dfout"><table class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>url</th>
+      <th>address</th>
+      <th>name</th>
+      <th>online_order</th>
+      <th>book_table</th>
+      <th>rate</th>
+      <th>votes</th>
+      <th>phone</th>
+      <th>location</th>
+      <th>rest_type</th>
+      <th>dish_liked</th>
+      <th>cuisines</th>
+      <th>approx_cost(for two people)</th>
+      <th>reviews_list</th>
+      <th>menu_item</th>
+      <th>listed_in(type)</th>
+      <th>listed_in(city)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>https://www.zomato.com/...</td>
+      <td>942, 21st Main Road, 2n...</td>
+      <td>Jalsa</td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>4.1/5</td>
+      <td>775</td>
+      <td>080 42297555 +91 974377...</td>
+      <td>Banashankari</td>
+      <td>Casual Dining</td>
+      <td>Pasta, Lunch Buffet, Ma...</td>
+      <td>North Indian, Mughlai, ...</td>
+      <td>'800.0'</td>
+      <td>[('Rated 4.0', 'RATED  ...</td>
+      <td>[]</td>
+      <td>Buffet</td>
+      <td>Banashankari</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>https://www.zomato.com/...</td>
+      <td>2nd Floor, 80 Feet Road...</td>
+      <td>Spice Elephant</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>4.1/5</td>
+      <td>787</td>
+      <td>080 41714161</td>
+      <td>Banashankari</td>
+      <td>Casual Dining</td>
+      <td>Momos, Lunch Buffet, Ch...</td>
+      <td>Chinese, North Indian, ...</td>
+      <td>'800.0'</td>
+      <td>[('Rated 4.0', 'RATED  ...</td>
+      <td>[]</td>
+      <td>Buffet</td>
+      <td>Banashankari</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>https://www.zomato.com/...</td>
+      <td>1112, Next to KIMS Medi...</td>
+      <td>San Churro Cafe</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>3.8/5</td>
+      <td>918</td>
+      <td>+91 9663487993</td>
+      <td>Banashankari</td>
+      <td>Cafe, Casual Dining</td>
+      <td>Churros, Cannelloni, Mi...</td>
+      <td>Cafe, Mexican, Italian</td>
+      <td>'800.0'</td>
+      <td>[('Rated 3.0', "RATED  ...</td>
+      <td>[]</td>
+      <td>Buffet</td>
+      <td>Banashankari</td>
+    </tr>
+  </tbody>
+</table></div>
+  </div>
+  <pre class="py" data-file="zomato.py" data-wide>df.tail(2)</pre>
+  <div class="ask"><span class="ic">✋</span><div>The last row of the file: what is its index?</div></div>
+  <div class="vote">
+    <div class="vopt">23193</div>
+    <div class="vopt" data-win>23192</div>
+    <div class="vopt">-1</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li>Counting starts at 0, so the last of 23,193 rows is <b>23192</b>.</li>
+      <li><code>tail</code> is a quick check that the file loaded to the end.</li>
+    </ul>
+    <div class="dfout"><table class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>url</th>
+      <th>address</th>
+      <th>name</th>
+      <th>online_order</th>
+      <th>book_table</th>
+      <th>rate</th>
+      <th>votes</th>
+      <th>phone</th>
+      <th>location</th>
+      <th>rest_type</th>
+      <th>dish_liked</th>
+      <th>cuisines</th>
+      <th>approx_cost(for two people)</th>
+      <th>reviews_list</th>
+      <th>menu_item</th>
+      <th>listed_in(type)</th>
+      <th>listed_in(city)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>23191</th>
+      <td>https://www.zomato.com/...</td>
+      <td>139/C1, Next To GR Tech...</td>
+      <td>Bhagini</td>
+      <td>No</td>
+      <td>No</td>
+      <td>2.5 /5</td>
+      <td>81</td>
+      <td>080 65951222</td>
+      <td>Whitefield</td>
+      <td>Casual Dining, Bar</td>
+      <td>Biryani, Andhra Meal</td>
+      <td>Andhra, South Indian, C...</td>
+      <td>'800.0'</td>
+      <td>[('Rated 4.0', 'RATED  ...</td>
+      <td>[]</td>
+      <td>Pubs and bars</td>
+      <td>Whitefield</td>
+    </tr>
+    <tr>
+      <th>23192</th>
+      <td>https://www.zomato.com/...</td>
+      <td>Sheraton Grand Bengalur...</td>
+      <td>Chime - Sheraton Grand ...</td>
+      <td>No</td>
+      <td>Yes</td>
+      <td>4.3 /5</td>
+      <td>236</td>
+      <td>080 49652769</td>
+      <td>ITPL Main Road, Whitefield</td>
+      <td>Bar</td>
+      <td>Cocktails, Pizza, Butte...</td>
+      <td>Finger Food</td>
+      <td>'2500.0'</td>
+      <td>[('Rated 4.0', 'RATED  ...</td>
+      <td>[]</td>
+      <td>Pubs and bars</td>
+      <td>Whitefield</td>
+    </tr>
+  </tbody>
+</table></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> on a big file, printing everything is slow and unreadable. Five rows are enough to see the columns and spot dirty values.</div>
+</section>
+
+<section class="step" data-nav="NumPy vs Pandas" data-tag="The real file">
+  <h2>The same ideas, in NumPy and in Pandas</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analyst:</b> I spent five classes on NumPy. How much of it carries over?</div></div>
+  <ul class="b"><li>Most of it. Each row is an idea you already know. Say the Pandas version, then click to check.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The idea</th><th>NumPy (you know this)</th><th>Pandas (click to see)</th></tr>
+    <tr><td>Make it</td><td><code style="white-space:nowrap">np.array([...])</code></td><td><code style="white-space:nowrap">pd.Series([...])</code>, <code style="white-space:nowrap">pd.DataFrame({...})</code>, <code style="white-space:nowrap">pd.read_csv('file.csv')</code></td></tr>
+    <tr><td>Size</td><td><code style="white-space:nowrap">a.shape</code></td><td><code style="white-space:nowrap">df.shape</code>: <code style="white-space:nowrap">(23193, 17)</code></td></tr>
+    <tr><td>By position</td><td><code style="white-space:nowrap">a[0]</code>, <code style="white-space:nowrap">a[1:4]</code></td><td><code style="white-space:nowrap">df.iloc[0]</code>, <code style="white-space:nowrap">df.iloc[1:4]</code></td></tr>
+    <tr><td>By name</td><td>not possible: no names</td><td><code style="white-space:nowrap">df['votes']</code>, <code style="white-space:nowrap">df.loc['Jalsa']</code></td></tr>
+    <tr><td>Filter with a mask</td><td><code style="white-space:nowrap">a[a &gt; 500]</code></td><td><code style="white-space:nowrap">df[df['votes'] &gt; 500]</code></td></tr>
+    <tr><td>Aggregate</td><td><code style="white-space:nowrap">a.mean()</code>, <code style="white-space:nowrap">a.max()</code></td><td><code style="white-space:nowrap">df['votes'].mean()</code>, <code style="white-space:nowrap">df['votes'].max()</code></td></tr>
+  </table>
+  <ul class="b" data-brk><li>Two new words, and the next four steps are about them: <b><code>iloc</code></b> = by <b>position</b> (i for integer), like NumPy. <b><code>loc</code></b> = by <b>label</b>, the names NumPy never had.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 2</span>In NumPy we filter with <code>a[a &gt; 500]</code>. Which is the Pandas way to keep the listings with more than 500 votes?</div>
+    
+    <div class="opts">
+      <button class="opt"><code>df.iloc[df &gt; 500]</code></button>
+      <button class="opt"><code>df.loc['votes' &gt; 500]</code></button>
+      <button class="opt"><code>np.where(df)</code></button>
+      <button class="opt" data-ok><code>df[df['votes'] &gt; 500]</code></button>
+    </div>
+    <div class="expl"><b>df[df['votes'] &gt; 500].</b> The same mask idea: <code>df['votes'] &gt; 500</code> makes True / False by column name; <code>df[mask]</code> keeps the rows where it is True: 6,654 listings.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> nothing learned so far is wasted. Pandas is NumPy with names, so the same questions get shorter and clearer.</div>
+</section>
+
+<section class="step" data-nav="iloc" data-tag="Rows: iloc and loc">
+  <h2><code>iloc</code>: rows by position</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The support team:</b> a customer complains about "the first restaurant in your list". Pull up that row.</div></div>
+  <ul class="b"><li><code>.iloc[...]</code> picks rows by <b>position</b>, exactly like NumPy: counting starts at 0, and a slice leaves out its end.</li><li>We go back to the small table first.</li></ul>
+  <pre class="py" data-file="rows.py" data-wide>print(small.iloc[0])
+print(small.iloc[1:4])</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>small.iloc[1:4]</code>: which rows come out?</div></div>
+  <div class="vote">
+    <div class="vopt">Rows 1, 2, 3, 4</div>
+    <div class="vopt" data-win>Rows 1, 2, 3</div>
+    <div class="vopt">Rows 0, 1, 2, 3</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">name      Jalsa
+votes       775
+rating      4.1
+cost        800
+Name: 0, dtype: object
+                    name  votes  rating  cost
+1         Spice Elephant    787     4.1   800
+2        San Churro Cafe    918     3.8   800
+3  Addhuri Udupi Bhojana     88     3.7   300</div>
+    <ul class="b">
+      <li><code>iloc[0]</code>: <b>one row</b>. It comes out as a Series, standing up: the column names became its labels.</li>
+      <li><code>iloc[1:4]</code>: rows 1, 2, 3. The end is left out, as in NumPy. Several rows stay a DataFrame.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 680 196" xmlns="http://www.w3.org/2000/svg"><text x="156" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">pos</text><rect x="199" y="8" width="172" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="285" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">name</text><rect x="374" y="8" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="400" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="429" y="8" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="459" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">rating</text><rect x="492" y="8" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="514.5" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">cost</text><text x="156" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">0</text><rect x="174" y="38" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="185.0" y="56.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="199" y="38" width="172" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="285" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Jalsa</text><rect x="374" y="38" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="400" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="429" y="38" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="459" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="492" y="38" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="514.5" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><text x="156" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">1</text><rect x="174" y="68" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="185.0" y="86.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="199" y="68" width="172" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="285" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Spice Elephant</text><rect x="374" y="68" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="400" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="429" y="68" width="60" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="459" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="492" y="68" width="45" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="514.5" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><text x="156" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">2</text><rect x="174" y="98" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="185.0" y="116.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="199" y="98" width="172" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="285" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">San Churro Cafe</text><rect x="374" y="98" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="400" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="429" y="98" width="60" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="459" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="492" y="98" width="45" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="514.5" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><text x="156" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">3</text><rect x="174" y="128" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="185.0" y="146.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="199" y="128" width="172" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="285" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Addhuri Udupi Bhojana</text><rect x="374" y="128" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="400" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">88</text><rect x="429" y="128" width="60" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="459" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.7</text><rect x="492" y="128" width="45" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="514.5" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><text x="156" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">4</text><rect x="174" y="158" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="185.0" y="176.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">4</text><rect x="199" y="158" width="172" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="285" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Grand Village</text><rect x="374" y="158" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="400" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">166</text><rect x="429" y="158" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="459" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="492" y="158" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="514.5" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">600</text></svg><div class="cap">pos = the position, counted from 0. iloc[1:4] takes the green rows.</div></div>
+  <ul class="b" data-brk><li>The same on the real file, with a step: <code>df.iloc[1:9:3]</code> takes rows 1, 4 and 7 (Spice Elephant, Grand Village, Penthouse Cafe): every third listing, for a quick sample.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 3</span>What does <code>df.iloc[0]</code> give back?</div>
+    
+    <div class="opts">
+      <button class="opt">A DataFrame with one row</button>
+      <button class="opt" data-ok>A Series: the first row</button>
+      <button class="opt">A NumPy array of the values</button>
+      <button class="opt">The first column</button>
+    </div>
+    <div class="expl"><b>A Series: the first row.</b> One row is one-dimensional, so it comes back as a Series. Its labels are the column names (<code>name</code>, <code>votes</code>, ...) and its values are that row's entries. <code>df.iloc[0:1]</code>, a slice, keeps it a DataFrame.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "the first", "the last five", "every third": questions about <b>order</b> are answered by position.</div>
+</section>
+
+<section class="step" data-nav="set_index" data-tag="Rows: iloc and loc">
+  <h2><code>set_index</code>: make the names the row labels</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The support team:</b> nobody says "restaurant number 3". We look restaurants up by name.</div></div>
+  <ul class="b"><li>Right now the row labels are 0, 1, 2, ... <code>set_index('name')</code> makes the <b>name column the index</b>.</li></ul>
+  <pre class="py" data-file="rows.py" data-wide>small_named = small.set_index('name')
+print(small_named)
+print(small_named.shape)</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>small</code> had 4 columns. How many does <code>small_named</code> have?</div></div>
+  <div class="vote">
+    <div class="vopt">4</div>
+    <div class="vopt">5</div>
+    <div class="vopt" data-win>3</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">                       votes  rating  cost
+name                                      
+Jalsa                    775     4.1   800
+Spice Elephant           787     4.1   800
+San Churro Cafe          918     3.8   800
+Addhuri Udupi Bhojana     88     3.7   300
+Grand Village            166     3.8   600
+(5, 3)</div>
+    <ul class="b">
+      <li><b>3.</b> <code>name</code> is no longer a column: it moved to the left and became the row labels.</li>
+      <li><code>small</code> itself did not change: <code>set_index</code> gave back a <b>new</b> table. Remember this for the <code>inplace</code> step.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 765 216" xmlns="http://www.w3.org/2000/svg"><text x="193.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">small</text><rect x="35" y="28" width="172" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="121" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">name</text><rect x="210" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="236" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="265" y="28" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="295" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">rating</text><rect x="328" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="350.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">cost</text><rect x="10" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="21.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="35" y="58" width="172" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="121" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Jalsa</text><rect x="210" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="236" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="265" y="58" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="295" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="328" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="350.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="10" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="21.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="35" y="88" width="172" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="121" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Spice Elephant</text><rect x="210" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="236" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="265" y="88" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="295" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="328" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="350.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="10" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="21.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="35" y="118" width="172" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="121" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">San Churro Cafe</text><rect x="210" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="236" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="265" y="118" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="295" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="328" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="350.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="10" y="148" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="21.0" y="166.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="35" y="148" width="172" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="121" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Addhuri Udupi Bhojana</text><rect x="210" y="148" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="236" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">88</text><rect x="265" y="148" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="295" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.7</text><rect x="328" y="148" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="350.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="10" y="178" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="21.0" y="196.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">4</text><rect x="35" y="178" width="172" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="121" y="196" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Grand Village</text><rect x="210" y="178" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="236" y="196" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">166</text><rect x="265" y="178" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="295" y="196" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="328" y="178" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="350.5" y="196" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">600</text><text x="395" y="115.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="587.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">small_named</text><text x="504.5" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">name</text><rect x="592" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="618" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="647" y="28" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="677" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">rating</text><rect x="710" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="732.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">cost</text><rect x="417" y="58" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="503.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jalsa</text><rect x="592" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="647" y="58" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="677" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="710" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="732.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="417" y="88" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="503.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Spice Elephant</text><rect x="592" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="647" y="88" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="677" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="710" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="732.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="417" y="118" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="503.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">San Churro Cafe</text><rect x="592" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="647" y="118" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="677" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="710" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="732.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="417" y="148" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="503.0" y="166.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Addhuri Udupi Bhojana</text><rect x="592" y="148" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">88</text><rect x="647" y="148" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="677" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.7</text><rect x="710" y="148" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="732.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="417" y="178" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="503.0" y="196.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Grand Village</text><rect x="592" y="178" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618" y="196" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">166</text><rect x="647" y="178" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="677" y="196" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="710" y="178" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="732.5" y="196" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">600</text></svg><div class="cap">The name column (amber) moves out of the table and becomes the index.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> with names as labels, a lookup reads like the request: "show me Jalsa".</div>
+</section>
+
+<section class="step" data-nav="loc" data-tag="Rows: iloc and loc">
+  <h2><code>loc</code>: rows by label</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The support team:</b> the owner of Jalsa is on the phone. Show me Jalsa's row.</div></div>
+  <ul class="b"><li><code>.loc[...]</code> picks rows by the <b>label you see in the index</b>. A list of labels picks several.</li></ul>
+  <pre class="py" data-file="rows.py" data-wide>print(small_named.loc['Jalsa'])
+print(small_named.loc[['Jalsa', 'Grand Village']])</pre>
+  <div class="ask"><span class="ic">✋</span><div>The second line has two pairs of brackets. How many rows come out?</div></div>
+  <div class="vote">
+    <div class="vopt">1</div>
+    <div class="vopt" data-win>2</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">votes     775.0
+rating      4.1
+cost      800.0
+Name: Jalsa, dtype: float64
+               votes  rating  cost
+name                              
+Jalsa            775     4.1   800
+Grand Village    166     3.8   600</div>
+    <ul class="b">
+      <li><code>loc['Jalsa']</code>: one row, as a Series. (775 shows as <code>775.0</code>: this row holds only numbers, and a Series has one type.)</li>
+      <li>A <b>list</b> of labels gives those rows, as a DataFrame: the outer brackets belong to <code>loc</code>, the inner ones are the list.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 680 196" xmlns="http://www.w3.org/2000/svg"><text x="258.5" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">name</text><rect x="346" y="8" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="372" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="401" y="8" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="431" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">rating</text><rect x="464" y="8" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="486.5" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">cost</text><rect x="171" y="38" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="257.0" y="56.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jalsa</text><rect x="346" y="38" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="372" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="401" y="38" width="60" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="431" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="464" y="38" width="45" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="486.5" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="171" y="68" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="257.0" y="86.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Spice Elephant</text><rect x="346" y="68" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="372" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="401" y="68" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="431" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="464" y="68" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="486.5" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="171" y="98" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="257.0" y="116.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">San Churro Cafe</text><rect x="346" y="98" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="372" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="401" y="98" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="431" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="464" y="98" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="486.5" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><rect x="171" y="128" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="257.0" y="146.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Addhuri Udupi Bhojana</text><rect x="346" y="128" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="372" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">88</text><rect x="401" y="128" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="431" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.7</text><rect x="464" y="128" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="486.5" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="171" y="158" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="257.0" y="176.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Grand Village</text><rect x="346" y="158" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="372" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">166</text><rect x="401" y="158" width="60" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="431" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="464" y="158" width="45" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="486.5" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">600</text></svg><div class="cap">loc finds rows by the labels in the index: Jalsa and Grand Village.</div></div>
+  <pre class="py" data-file="zomato.py" data-wide>df_explicit = df.set_index('name')
+print(df_explicit.loc['Jalsa'].shape)</pre>
+  <div class="ask"><span class="ic">✋</span><div>On the real file. How many rows does <code>loc['Jalsa']</code> find?</div></div>
+  <div class="vote">
+    <div class="vopt">1</div>
+    <div class="vopt" data-win>11</div>
+    <div class="vopt">An error: a label must be unique</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">(11, 16)</div>
+    <ul class="b">
+      <li><b>11 rows.</b> Labels may repeat, and <code>loc</code> returns every match.</li>
+      <li>Why 11? The file has one row per <b>listing</b>: the same Jalsa appears under Buffet, Delivery and Dine-out, and it has a second outlet in Marathahalli.</li>
+      <li>So "one row = one restaurant" is <b>not</b> true in this file. Keep that in mind before counting anything.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a name is how the business talks. And the surprise matters: counting rows would count Jalsa 11 times.</div>
+</section>
+
+<section class="step" data-nav="Position or label" data-tag="Rows: iloc and loc">
+  <h2>Position or label? <code>iloc</code> never changes</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A new analyst:</b> after we made the names the labels, does "the first row" still work?</div></div>
+  <pre class="py" data-file="rows.py" data-wide>print(small_named.iloc[0]['votes'])
+print(small_named.loc[0])</pre>
+  <div class="ask"><span class="ic">✋</span><div>The labels are names now. Which line fails?</div></div>
+  <div class="vote">
+    <div class="vopt">The first: iloc[0]</div>
+    <div class="vopt" data-win>The second: loc[0]</div>
+    <div class="vopt">Both work</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">775.0
+KeyError: 0</div>
+    <ul class="b">
+      <li><code>iloc[0]</code> works: the first row is still the first row, whatever its label.</li>
+      <li><code>loc[0]</code> fails with a <b>KeyError</b>: there is no row <b>labelled</b> 0 any more. The labels are names.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 680 196" xmlns="http://www.w3.org/2000/svg"><text x="168" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">pos</text><text x="273.5" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">name</text><rect x="361" y="8" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="387" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">votes</text><rect x="416" y="8" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="446" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">rating</text><rect x="479" y="8" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="501.5" y="26" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">cost</text><text x="168" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">0</text><rect x="186" y="38" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="272.0" y="56.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Jalsa</text><rect x="361" y="38" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="387" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">775</text><rect x="416" y="38" width="60" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="446" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="479" y="38" width="45" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="501.5" y="56" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><text x="168" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">1</text><rect x="186" y="68" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="272.0" y="86.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Spice Elephant</text><rect x="361" y="68" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">787</text><rect x="416" y="68" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="446" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4.1</text><rect x="479" y="68" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="501.5" y="86" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><text x="168" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">2</text><rect x="186" y="98" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="272.0" y="116.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">San Churro Cafe</text><rect x="361" y="98" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">918</text><rect x="416" y="98" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="446" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="479" y="98" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="501.5" y="116" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">800</text><text x="168" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">3</text><rect x="186" y="128" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="272.0" y="146.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Addhuri Udupi Bhojana</text><rect x="361" y="128" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">88</text><rect x="416" y="128" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="446" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.7</text><rect x="479" y="128" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="501.5" y="146" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><text x="168" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">4</text><rect x="186" y="158" width="172" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="272.0" y="176.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Grand Village</text><rect x="361" y="158" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">166</text><rect x="416" y="158" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="446" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3.8</text><rect x="479" y="158" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="501.5" y="176" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">600</text></svg><div class="cap">Every row has two addresses. Its position (grey, left) never changes: iloc. Its label (the index) is whatever we set: loc.</div></div>
+  <table class="tbl">
+    <tr><th></th><th><code>iloc</code></th><th><code>loc</code></th></tr>
+    <tr><td>Finds a row by</td><td>its <b>position</b>: 0, 1, 2, ...</td><td>its <b>label</b> in the index</td></tr>
+    <tr><td>After <code>set_index('name')</code></td><td>works as before</td><td>needs a name: <code>loc['Jalsa']</code></td></tr>
+    <tr><td>Think of</td><td>seat number in a hall</td><td>the name on the ticket</td></tr>
+  </table>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">A DataFrame <code>menu</code> has the dish names as its index: Dosa, Idli, Vada (in that order). Which line gives the <b>Vada</b> row?</div>
+    
+    <div class="opts">
+      <button class="opt"><code>menu.iloc['Vada']</code></button>
+      <button class="opt" data-ok><code>menu.loc['Vada']</code></button>
+      <button class="opt"><code>menu.loc[2]</code></button>
+      <button class="opt"><code>menu.iloc[3]</code></button>
+    </div>
+    <div class="expl"><b>menu.loc['Vada']</b>: by label. By position it would be <code>menu.iloc[2]</code>: the third row is position 2, and there is no position 3. <code>iloc</code> takes only positions, <code>loc</code> only labels.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> mixing the two up is the most common Pandas mistake, in code and in interviews. Position: <code>iloc</code>. Label: <code>loc</code>.</div>
+</section>
+
+<section class="step" data-nav="inplace" data-tag="Rows: iloc and loc">
+  <h2><code>reset_index</code> and <code>inplace</code>: did my change stick?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The data team:</b> I put the names back as a normal column. Why does my table look the same as before?</div></div>
+  <ul class="b"><li><code>reset_index()</code> undoes <code>set_index</code>: the labels go back to 0, 1, 2, ... and <code>name</code> is a column again.</li><li>But most Pandas methods <b>give back a new table</b> and leave the old one alone.</li></ul>
+  <pre class="py" data-file="rows.py" data-wide>small_named.reset_index()
+print(small_named.shape)
+
+small_named.reset_index(inplace=True)
+print(small_named.shape)</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>small_named</code> has shape <code>(5, 3)</code>. After the first line, what does the first <code>print</code> show?</div></div>
+  <div class="vote">
+    <div class="vopt">(5, 4): name is a column again</div>
+    <div class="vopt" data-win>(5, 3): nothing changed</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">(5, 3)
+(5, 4)</div>
+    <ul class="b">
+      <li><b>(5, 3).</b> The first line made a new table and nobody kept it. <code>small_named</code> is untouched.</li>
+      <li><code>inplace=True</code> changes the table <b>itself</b>: now it is <code>(5, 4)</code>.</li>
+    </ul>
+    
+  </div>
+  <div class="anat" data-brk><div class="a"><code>t = t.reset_index()</code><div class="m">keep the new table under the same name: the usual way</div></div><div class="a"><code>t.reset_index(inplace=True)</code><div class="m">change t itself; the line gives back nothing</div></div><div class="a"><code>t.reset_index()</code><div class="m">on its own: the change is lost</div></div></div>
+  <ul class="b"><li><code>reset_index(drop=True)</code> throws the old labels away instead of making them a column.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 4</span>What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = pd.DataFrame({'dish': ['Dosa', 'Idli'],
+                  'price': [80, 40]})
+t.set_index('dish')
+print(t.shape)</pre>
+    <div class="opts">
+      <button class="opt"><code>(2, 1)</code></button>
+      <button class="opt"><code>(1, 2)</code></button>
+      <button class="opt" data-ok><code>(2, 2)</code></button>
+      <button class="opt">An error</button>
+    </div>
+    <div class="expl"><b>(2, 2).</b> <code>t.set_index('dish')</code> made a new table, and the line did not keep it. <code>t</code> still has both columns. To keep the change: <code>t = t.set_index('dish')</code>, or add <code>inplace=True</code>.
+</div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> <code>iloc</code>: by position, like NumPy. <code>loc</code>: by label. <code>set_index</code> chooses the labels. A change sticks only if you <b>assign it back</b> or use <code>inplace=True</code>.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a cleaning step that silently did not happen gives wrong numbers later, with no error. Always check: did I keep the result?</div>
+</section>
+
+<section class="step" data-nav="info" data-tag="Columns">
+  <h2><code>info()</code>: what is in each column?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> before any average: which of the 17 columns are numbers?</div></div>
+  <ul class="b"><li><code>df.info()</code> lists every column: its name, how many values are filled in, and its type.</li></ul>
+  <pre class="py" data-file="zomato.py" data-wide>df.info()</pre>
+  <div class="ask"><span class="ic">✋</span><div>17 columns. How many of them hold numbers?</div></div>
+  <div class="vote">
+    <div class="vopt">All 17</div>
+    <div class="vopt">About half</div>
+    <div class="vopt" data-win>Only 1</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 23193 entries, 0 to 23192
+Data columns (total 17 columns):
+ #   Column                       Non-Null Count  Dtype 
+---  ------                       --------------  ----- 
+ 0   url                          23193 non-null  object
+ 1   address                      23193 non-null  object
+ 2   name                         23193 non-null  object
+ 3   online_order                 23193 non-null  object
+ 4   book_table                   23193 non-null  object
+ 5   rate                         23193 non-null  object
+ 6   votes                        23193 non-null  int64 
+ 7   phone                        23193 non-null  object
+ 8   location                     23193 non-null  object
+ 9   rest_type                    23193 non-null  object
+ 10  dish_liked                   23193 non-null  object
+ 11  cuisines                     23193 non-null  object
+ 12  approx_cost(for two people)  23193 non-null  object
+ 13  reviews_list                 23193 non-null  object
+ 14  menu_item                    23193 non-null  object
+ 15  listed_in(type)              23193 non-null  object
+ 16  listed_in(city)              23193 non-null  object
+dtypes: int64(1), object(16)
+memory usage: 3.0+ MB</div>
+    <ul class="b">
+      <li><b>Only <code>votes</code></b> is a number (<code>int64</code>). The other 16 say <code>object</code>, which here means <b>text</b>.</li>
+      <li>So the rating (<code>rate</code>) and the cost are text. No average is possible yet.</li>
+      <li><b>Non-Null Count</b> is 23,193 everywhere: no empty cells in this file.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li>In Colab, text columns show as <code>object</code>. Newer versions of Pandas show <code>str</code>. Same meaning.</li></ul>
+  <div class="take biz"><b class="who">Why the business needs this:</b> one command tells you which columns are ready for maths and which need cleaning first. Run it on every new file.</div>
+</section>
+
+<section class="step" data-nav="describe" data-tag="Columns">
+  <h2><code>describe()</code>: a summary of the numbers</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> how many votes does a typical restaurant get?</div></div>
+  <ul class="b"><li><code>df.describe()</code> gives the count, average, spread, smallest, largest and the quarter marks of every <b>numeric</b> column.</li></ul>
+  <pre class="py" data-file="zomato.py" data-wide>print(df.describe())</pre>
+  <div class="ask"><span class="ic">✋</span><div>The file has 17 columns. How many columns will the summary have?</div></div>
+  <div class="vote">
+    <div class="vopt">17</div>
+    <div class="vopt" data-win>1</div>
+    <div class="vopt">2: votes and rate</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">              votes
+count  23193.000000
+mean     601.074462
+std     1114.854301
+min        0.000000
+25%      101.000000
+50%      221.000000
+75%      586.000000
+max    16832.000000</div>
+    <ul class="b">
+      <li>Only <code>votes</code>: it is the only numeric column. <code>rate</code> and the cost are text, so they are left out.</li>
+      <li><b>50%</b> is the middle value (the median): half of the listings have 221 votes or fewer.</li>
+      <li>The average is 601, far above the middle. A few very popular places (the largest has 16,832 votes) pull the average up.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "a typical restaurant has about 220 votes", not 601. When the average and the middle are far apart, a few giants are in the data. And two columns the business cares about are missing here: the next steps fix that.</div>
+</section>
+
+<section class="step" data-nav="Take columns" data-tag="Columns">
+  <h2>Taking columns out: one, or several</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Marketing:</b> I need only the name and the rating, not all 17 columns.</div></div>
+  <ul class="b"><li>Read each line <b>from the inside out</b>, one small piece at a time.</li></ul>
+  <pre class="py" data-file="columns.py" data-wide>print(df['rate'].head(3))
+print(df[['name', 'rate']].head(3))</pre>
+  <div class="anat" data-brk><div class="a"><code>df['rate']</code><div class="m"><b>1.</b> from the table, take the column named <code>rate</code></div></div><div class="a"><code>.head(3)</code><div class="m"><b>2.</b> of that column, keep only the first 3 rows</div></div><div class="a"><code>print(...)</code><div class="m"><b>3.</b> show it</div></div></div>
+  <div class="anat" data-brk><div class="a"><code>['name', 'rate']</code><div class="m"><b>1.</b> a <b>list</b> of two column names</div></div><div class="a"><code>df[ ... ]</code><div class="m"><b>2.</b> from the table, take those two columns</div></div><div class="a"><code>.head(3)</code><div class="m"><b>3.</b> keep the first 3 rows</div></div></div>
+  <div class="ask"><span class="ic">✋</span><div>One pair of brackets, then two pairs. What comes out?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>A Series, then a DataFrame</div>
+    <div class="vopt">A DataFrame both times</div>
+    <div class="vopt">A Series both times</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">0    4.1/5
+1    4.1/5
+2    3.8/5
+Name: rate, dtype: object
+              name   rate
+0            Jalsa  4.1/5
+1   Spice Elephant  4.1/5
+2  San Churro Cafe  3.8/5</div>
+    <ul class="b">
+      <li>One name gives a <b>Series</b>. A list of names gives a <b>DataFrame</b>, even if the list has one name.</li>
+      <li>The ratings look like <code>4.1/5</code>: text.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li>A shortcut: <code>df.rate</code> (dot) is the same as <code>df['rate']</code>. It fails for names with spaces or brackets, like <code>approx_cost(for two people)</code>. <b>Square brackets always work.</b></li></ul>
+  <div class="take biz"><b class="who">Why the business needs this:</b> reports and models need a few columns, not all of them. Picking columns by name keeps the code readable.</div>
+</section>
+
+<section class="step" data-nav="rename" data-tag="Columns">
+  <h2><code>rename</code>: names you can type</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analyst:</b> who wants to type <code>approx_cost(for two people)</code> twenty times?</div></div>
+  <ul class="b"><li><code>df.rename(columns={old: new})</code> takes a dictionary: <b>old name : new name</b>. Columns you do not mention keep their names.</li></ul>
+  <pre class="py" data-file="columns.py" data-wide>df = df.rename(columns={
+    'approx_cost(for two people)': 'cost_for_two',
+    'votes': 'Total_Votes',
+    'rate': 'Ratings'})
+print(df[['name', 'Ratings', 'cost_for_two']].head(2))</pre>
+  <div class="ask"><span class="ic">✋</span><div>The line starts with <code>df = </code>. Why?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>rename gives back a new table; we keep it</div>
+    <div class="vopt">It is only a habit</div>
+    <div class="vopt">rename cannot work without it</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">             name Ratings cost_for_two
+0           Jalsa   4.1/5      '800.0'
+1  Spice Elephant   4.1/5      '800.0'</div>
+    <ul class="b">
+      <li>Three columns have clear names now. The data is unchanged: the cost still has its quote marks.</li>
+      <li><code>rename</code> gives back a new table, like <code>set_index</code>. <code>df = ...</code> keeps it.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 5</span>Which line renames column <code>"A"</code> to <code>"B"</code> in a DataFrame <code>df</code>?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok><code>df.rename(columns={"A": "B"})</code></button>
+      <button class="opt"><code>df.changeTo("A", "B")</code></button>
+      <button class="opt"><code>df.columns("A"="B")</code></button>
+      <button class="opt"><code>df.rename("A", "B")</code></button>
+    </div>
+    <div class="expl"><b>df.rename(columns={"A": "B"}).</b> A dictionary, old name first. And to keep the result: <code>df = df.rename(...)</code>.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> short, clear names mean fewer typing mistakes, and code a teammate can read.</div>
+</section>
+
+<section class="step" data-nav="A new column" data-tag="Columns">
+  <h2>A new column: the rating without <code>/5</code></h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Marketing:</b> what is the average rating in the city? The ratings say "4.1/5".</div></div>
+  <ul class="b"><li>For one Python string you know the slice: <code>'4.1/5'[:-2]</code> drops the last two characters.</li><li><code>.str</code> does a string job on <b>every row</b> of a text column, with no loop.</li><li>Assigning to a column name that does not exist yet <b>creates</b> the column.</li></ul>
+  <div class="diag" data-brk><svg viewBox="0 0 640 94" xmlns="http://www.w3.org/2000/svg"><rect x="205" y="28" width="42" height="36" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="226" y="50.5" text-anchor="middle" font-size="15" font-family="Menlo,monospace" fill="#0f172a">4</text><text x="226" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">0</text><text x="226" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">-5</text><rect x="251" y="28" width="42" height="36" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="272" y="50.5" text-anchor="middle" font-size="15" font-family="Menlo,monospace" fill="#0f172a">.</text><text x="272" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">1</text><text x="272" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">-4</text><rect x="297" y="28" width="42" height="36" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="318" y="50.5" text-anchor="middle" font-size="15" font-family="Menlo,monospace" fill="#0f172a">1</text><text x="318" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">2</text><text x="318" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">-3</text><rect x="343" y="28" width="42" height="36" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="364" y="50.5" text-anchor="middle" font-size="15" font-family="Menlo,monospace" fill="#0f172a">/</text><text x="364" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">3</text><text x="364" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">-2</text><rect x="389" y="28" width="42" height="36" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="410" y="50.5" text-anchor="middle" font-size="15" font-family="Menlo,monospace" fill="#0f172a">5</text><text x="410" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">4</text><text x="410" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">-1</text></svg><div class="cap">'4.1/5'[:-2] keeps everything before the last two characters: '4.1'.</div></div>
+  <pre class="py" data-file="columns.py" data-wide>df['only_rating'] = df['Ratings'].str[:-2]
+print(df[['name', 'Ratings', 'only_rating']].head(3))
+print(df.shape)</pre>
+  <div class="ask"><span class="ic">✋</span><div>The table had 17 columns. And now?</div></div>
+  <div class="vote">
+    <div class="vopt">17: Ratings was replaced</div>
+    <div class="vopt" data-win>18: a new column at the end</div>
+    <div class="vopt">16</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">              name Ratings only_rating
+0            Jalsa   4.1/5         4.1
+1   Spice Elephant   4.1/5         4.1
+2  San Churro Cafe   3.8/5         3.8
+(23193, 18)</div>
+    <ul class="b">
+      <li>A new column, <code>only_rating</code>, added at the end: 18 columns. <code>Ratings</code> is still there.</li>
+      <li>It looks like a number now. But it is still <b>text</b>: <code>'4.1'</code>.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the same pattern builds most new columns: take a column, do one job on every row, save it under a new name.</div>
+</section>
+
+<section class="step" data-nav="Text to numbers" data-tag="Columns">
+  <h2>Text to numbers: one bad value stops everything</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Marketing:</b> still waiting for that average rating.</div></div>
+  <ul class="b"><li>In NumPy we converted with <code>astype(float)</code>. A Pandas column has it too.</li></ul>
+  <pre class="py" data-file="columns.py" data-wide>df['only_rating'].astype(float)</pre>
+  <div class="ask"><span class="ic">✋</span><div>23,193 ratings. Will they all convert?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes</div>
+    <div class="vopt" data-win>No: an error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out"><span class="err">ValueError: could not convert string to float: 'N'</span></div>
+    <ul class="b">
+      <li><b>ValueError.</b> Some value is the text <code>'N'</code>. Where from? 147 new listings have the rating <code>NEW</code>; our slice cut it down to <code>N</code>.</li>
+      <li>One bad value in 23,193 stops the whole conversion, as in Class 2.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><code>pd.to_numeric(column, errors='coerce')</code>: convert what you can; where you cannot, put <b>NaN</b> ("not a number": an empty cell).</li></ul>
+  <pre class="py" data-file="columns.py" data-wide>df['only_rating'] = pd.to_numeric(df['only_rating'],
+                                  errors='coerce')
+print(df['only_rating'].head(3))
+print(df['only_rating'].mean().round(2))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">0    4.1
+1    4.1
+2    3.8
+Name: only_rating, dtype: float64
+3.9</div>
+    <ul class="b">
+      <li>The type is <code>float64</code> now: real numbers.</li>
+      <li>The 147 <code>NEW</code> listings became NaN, and <code>mean()</code> skips them. <b>The average rating in the city is 3.9.</b></li>
+    </ul>
+    
+  </div>
+  <div class="diag"><svg viewBox="0 0 580 94" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="8" width="230" height="34" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="131" y="29.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">'4.1'</text><text x="260" y="30" text-anchor="start" font-size="13" fill="#047857">becomes the number 4.1</text><rect x="16" y="50" width="230" height="34" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="131" y="71.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">'N'</text><text x="260" y="72" text-anchor="start" font-size="13" fill="#b91c1c">cannot convert: becomes NaN, skipped by mean()</text></svg><div class="cap">errors='coerce': good values convert, bad values become empty. No crash.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> real files always hold a few broken values. "Convert what you can, mark the rest as missing" keeps the analysis moving, and <code>NEW</code> restaurants rightly have no rating yet.</div>
+</section>
+
+<section class="step" data-nav="Clean the cost" data-tag="Columns">
+  <h2>Your turn: clean the cost for two</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The manager:</b> and the average cost for two, in the whole city? In Class 2 we got ₹625 for 10 restaurants.</div></div>
+  <ul class="b"><li>The cost is text with quote marks inside: <code>'800.0'</code>. In Class 2 we used <code>np.char.strip</code>. On a Pandas column it is <code>.str.strip("'")</code>.</li></ul>
+  <div class="ask"><span class="ic">✍️</span><div>Three lines: strip the quote marks, convert to numbers, then make a new column with the cost for <b>one</b> person. Try it before we run it.</div></div>
+  <pre class="py" data-file="columns.py" data-wide>cost = df['cost_for_two'].str.strip("'")
+df['cost_for_two'] = pd.to_numeric(cost, errors='coerce')
+df['cost_for_one'] = df['cost_for_two'] / 2
+print(df[['name', 'cost_for_two', 'cost_for_one']].head(3))
+print(df['cost_for_two'].mean().round(2))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">              name  cost_for_two  cost_for_one
+0            Jalsa         800.0         400.0
+1   Spice Elephant         800.0         400.0
+2  San Churro Cafe         800.0         400.0
+755.9</div>
+    <ul class="b">
+      <li>Strip, then convert: the same two steps as Class 2, now on 23,193 rows.</li>
+      <li><code>df['cost_for_two'] / 2</code>: maths on a whole column, element by element, as in NumPy. The result is saved as a new column.</li>
+      <li><b>The average cost for two is about ₹756</b> (the middle value is ₹600).</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> with the cost as a number, the app can sort by price, filter "under ₹500" and show a cost per person. As text, none of that works.</div>
+</section>
+
+<section class="step" data-nav="True or False" data-tag="Columns">
+  <h2>A True / False column: "Top rated"</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The product team:</b> put a "Top rated" badge on every listing rated above 4.</div></div>
+  <ul class="b"><li>A comparison on a column gives True or False for every row: the <b>mask</b> you know from NumPy. Save it as a column.</li></ul>
+  <pre class="py" data-file="columns.py" data-wide>df['is_good'] = df['only_rating'] &gt; 4
+print(df[['name', 'only_rating', 'is_good']].head(3))
+print(df['is_good'].sum())</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>df['is_good'].sum()</code>: what does adding up True and False give?</div></div>
+  <div class="vote">
+    <div class="vopt">An error: you cannot add them</div>
+    <div class="vopt" data-win>The number of True values</div>
+    <div class="vopt">The total of the ratings</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">              name  only_rating  is_good
+0            Jalsa          4.1     True
+1   Spice Elephant          4.1     True
+2  San Churro Cafe          3.8    False
+8889</div>
+    <ul class="b">
+      <li>True counts as 1 and False as 0, so the sum counts the True values.</li>
+      <li><b>8,889 listings</b> are rated above 4: about 38% of the file.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li>For example, a "Rated 4.0+" filter or a "Top rated" badge on a food app is a column like this one behind the screen.</li></ul>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a yes / no column turns a rule into something the app can filter, count and show as a badge.</div>
+</section>
+
+<section class="step" data-nav="Quiz: columns" data-tag="Columns">
+  <h2>Quick check: columns</h2>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt"><span class="pq">Quiz 6</span>What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>s = pd.Series(['10', '20', 'abc'])
+print(pd.to_numeric(s, errors='coerce').sum())</pre>
+    <div class="opts">
+      <button class="opt"><code>30</code></button>
+      <button class="opt">An error: <code>'abc'</code> is not a number</button>
+      <button class="opt"><code>1020abc</code></button>
+      <button class="opt" data-ok><code>30.0</code></button>
+    </div>
+    <div class="expl"><b>30.0.</b> <code>errors='coerce'</code> turns <code>'abc'</code> into NaN instead of stopping. <code>sum()</code> skips NaN: 10 + 20. It prints <code>30.0</code> because a column with NaN in it is a float column.
+</div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = pd.DataFrame({'price': ['Rs 80', 'Rs 40']})
+t['clean'] = t['price'].str[3:]
+print(t.shape, t['clean'][0])</pre>
+    <div class="opts">
+      <button class="opt" data-ok><code>(2, 2) 80</code></button>
+      <button class="opt"><code>(2, 1) 80</code></button>
+      <button class="opt"><code>(2, 2) Rs</code></button>
+      <button class="opt">An error</button>
+    </div>
+    <div class="expl"><b>(2, 2) 80.</b> Assigning to a new name adds a column: 2 columns now. <code>.str[3:]</code> slices every string from position 3: <code>'Rs 80'</code> becomes <code>'80'</code> (still text).
+</div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> Look first (<code>info</code>, <code>describe</code>). Then, per column: take it out, rename it, clean the text (<code>.str</code>), convert (<code>pd.to_numeric</code>), and build new columns from it.</div>
+</section>
+
+<section class="step" data-nav="unique" data-tag="Counting values">
+  <h2><code>unique</code> and <code>nunique</code>: which areas do we serve?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The expansion team:</b> in how many areas of Bangalore do we have listings? Which ones?</div></div>
+  <ul class="b"><li>The <code>location</code> column has 23,193 values, but the same area repeats many times.</li><li><code>.unique()</code> gives each value <b>once</b>. <code>.nunique()</code> gives <b>how many</b> different values there are.</li></ul>
+  <pre class="py" data-file="counting.py" data-wide>print(df['location'].unique()[:4])
+print(df['location'].nunique())</pre>
+  <div class="ask"><span class="ic">✋</span><div>23,193 listings. How many different areas, do you think?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>About 90</div>
+    <div class="vopt">About 2,000</div>
+    <div class="vopt">23,193</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">['Banashankari' 'Basavanagudi' 'Jayanagar' 'Kumaraswamy Layout']
+88</div>
+    <ul class="b">
+      <li><code>unique()</code> gives a NumPy array of the different areas; we print the first 4 with a slice.</li>
+      <li><b>88 areas.</b> <code>describe()</code> could not tell us this: it only summarises numbers.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "where do we operate?" is a question about different values, not about rows.</div>
+</section>
+
+<section class="step" data-nav="value_counts" data-tag="Counting values">
+  <h2><code>value_counts</code>: how many listings in each area?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The expansion team:</b> where should the next delivery hub go? Show me the busiest areas.</div></div>
+  <ul class="b"><li><code>.value_counts()</code> counts how many times each value appears, <b>largest first</b>. The result is a Series: the areas are its labels.</li></ul>
+  <pre class="py" data-file="counting.py" data-wide>print(df['location'].value_counts().head(5))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">location
+Koramangala 5th Block    1783
+BTM                      1456
+Indiranagar              1350
+HSR                      1162
+Jayanagar                1037
+Name: count, dtype: int64</div>
+    <ul class="b">
+      <li>Koramangala 5th Block has the most listings: 1,783. Then BTM, Indiranagar, HSR and Jayanagar.</li>
+      <li>Remember Jalsa: these are <b>listings</b>, not restaurants. One restaurant can be counted several times. Removing the repeats is next class.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 700 204" xmlns="http://www.w3.org/2000/svg"><text x="196" y="30" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Koramangala 5th Block</text><rect x="206" y="10" width="400" height="28" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="614" y="29" text-anchor="start" font-size="13" fill="#0f172a">1,783</text><text x="196" y="68" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">BTM</text><rect x="206" y="48" width="327" height="28" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="541" y="67" text-anchor="start" font-size="13" fill="#0f172a">1,456</text><text x="196" y="106" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Indiranagar</text><rect x="206" y="86" width="303" height="28" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="517" y="105" text-anchor="start" font-size="13" fill="#0f172a">1,350</text><text x="196" y="144" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">HSR</text><rect x="206" y="124" width="261" height="28" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="475" y="143" text-anchor="start" font-size="13" fill="#0f172a">1,162</text><text x="196" y="182" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">Jayanagar</text><rect x="206" y="162" width="233" height="28" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="447" y="181" text-anchor="start" font-size="13" fill="#0f172a">1,037</text></svg><div class="cap">Listings per area, top five. One line of code, and the picture a manager wants.</div></div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 7</span>What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>s = pd.Series(['BTM', 'HSR', 'BTM', 'BTM', 'HSR'])
+print(s.value_counts()['BTM'], s.nunique())</pre>
+    <div class="opts">
+      <button class="opt"><code>2 3</code></button>
+      <button class="opt"><code>3 5</code></button>
+      <button class="opt" data-ok><code>3 2</code></button>
+      <button class="opt"><code>5 2</code></button>
+    </div>
+    <div class="expl"><b>3 2.</b> <code>value_counts()</code> counts each value: BTM appears 3 times. <code>nunique()</code> counts the different values: BTM and HSR, 2.
+</div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> <code>unique()</code>: the different values. <code>nunique()</code>: how many. <code>value_counts()</code>: how often each one appears, largest first.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> where demand is concentrated decides where riders, hubs and offers go.</div>
+</section>
+
+<section class="step" data-nav="Recap">
+  <h2>Recap</h2>
+  <div class="ask"><span class="ic">✍️</span><div>Two minutes. Three points you would tell a friend who missed today. <span class="timer" data-sec="120"></span></div></div>
+  <button class="rv" data-reveal="next">Compare</button>
+  <div class="reveal">
+    
+    <ul class="b"><li>A <b>Series</b> is one labelled column; a <b>DataFrame</b> is a table of them, with a type per column.</li><li><code>pd.read_csv</code> loads a file; <code>head</code>, <code>tail</code>, <code>info</code>, <code>describe</code> give the first look.</li><li><code>iloc</code>: rows by position. <code>loc</code>: rows by label. <code>set_index</code> chooses the labels.</li><li>A change sticks only if you assign it back or use <code>inplace=True</code>.</li><li>Columns: <code>df['col']</code>, <code>rename</code>, <code>.str</code> to clean text, <code>pd.to_numeric(..., errors='coerce')</code> to convert, and new columns by assignment.</li><li><code>unique</code>, <code>nunique</code>, <code>value_counts</code> count the different values.</li></ul>
+  </div>
+  <ul class="b" data-brk><li><b>The business questions, answered</b>:</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The question</th><th>Our answer</th></tr>
+    <tr><td>Names, votes and ratings in one table</td><td>A DataFrame: each column keeps its own type.</td></tr>
+    <tr><td>How big is the city's file?</td><td>23,193 listings, 17 columns.</td></tr>
+    <tr><td>Find Jalsa</td><td><code>loc['Jalsa']</code> finds 11 rows: the file has one row per listing, not per restaurant.</td></tr>
+    <tr><td>A typical restaurant's votes</td><td>About 220 (the middle value). The average, 601, is pulled up by a few giants.</td></tr>
+    <tr><td>The average rating</td><td>3.9, after cleaning <code>4.1/5</code> and setting 147 <code>NEW</code> listings aside.</td></tr>
+    <tr><td>The average cost for two</td><td>About ₹756 (middle value ₹600).</td></tr>
+    <tr><td>"Top rated" listings</td><td>8,889 are rated above 4: about 38%.</td></tr>
+    <tr><td>The busiest areas</td><td>88 areas; Koramangala 5th Block leads with 1,783 listings.</td></tr>
+  </table>
+  <div class="take">Next class: rows and columns together with <code>iloc</code> and <code>loc</code>, changing values, the repeated listings (duplicates), and sorting.</div>
+</section>
+
+<section class="extra" id="x-concat">
+  <div class="xhead"><h2>Extra: <code>np.concatenate</code>, in simple words</h2><button type="button" class="xclose">Close ✕</button></div>
+  <ul class="b"><li><b><code>np.concatenate</code> glues arrays together into one bigger array.</b> You say where the second one goes: <code>axis=0</code> = <b>below</b> (more rows), <code>axis=1</code> = <b>beside</b> (more columns).</li></ul><pre class="py" data-file="concatenate.py" data-wide>mon = np.array([10, 20])
+tue = np.array([30, 40])
+print(np.concatenate((mon, tue)))          # 1. end to end
+
+a = np.array([[1, 2],
+              [3, 4]])
+c = np.array([[7, 8]])
+b = np.array([[5],
+              [6]])
+print(np.concatenate((a, c), axis=0))      # 2. below
+print(np.concatenate((a, b), axis=1))      # 3. beside</pre><div class="out">[10 20 30 40]
+[[1 2]
+ [3 4]
+ [7 8]]
+[[1 2 5]
+ [3 4 6]]</div><ul class="b"><li><b>1. End to end.</b> Two plain rows of numbers become one longer row: Monday's orders, then Tuesday's.</li><li><b>2. Below</b> (<code>axis=0</code>): <code>c</code> becomes a new row at the bottom. The columns must match: 2 and 2.</li><li><b>3. Beside</b> (<code>axis=1</code>): <code>b</code> becomes a new column on the right. The rows must match: 2 and 2.</li></ul><div class="diag"><svg viewBox="0 0 640 74" xmlns="http://www.w3.org/2000/svg"><text x="128.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">mon</text><rect x="80" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="103" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="130" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20</text><text x="199" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="270.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">tue</text><rect x="222" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="245" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="272" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="295" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><text x="341" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="462.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">end to end</text><rect x="364" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="414" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20</text><rect x="464" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="487" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="514" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="537" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text></svg><div class="cap">1. Two rows of numbers, glued end to end.</div></div><div class="diag"><svg viewBox="0 0 640 142" xmlns="http://www.w3.org/2000/svg"><text x="178.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">a (2, 2)</text><rect x="130" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="180" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="130" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="180" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><text x="249" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="320.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">c (1, 2)</text><rect x="272" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="295" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">7</text><rect x="322" y="34" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="345" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">8</text><text x="391" y="84" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="462.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">axis=0 (3, 2)</text><rect x="414" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="464" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="487" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="414" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="464" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="487" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><rect x="414" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="437" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">7</text><rect x="464" y="102" width="46" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="487" y="121.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">8</text></svg><div class="cap">2. axis=0: c goes below a. One more row.</div></div><div class="diag"><svg viewBox="0 0 640 108" xmlns="http://www.w3.org/2000/svg"><text x="178.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">a (2, 2)</text><rect x="130" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="180" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="130" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="153" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="180" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="203" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><text x="249" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="295.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">b (2, 1)</text><rect x="272" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="295" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="272" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="295" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">6</text><text x="341" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="437.0" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">axis=1 (2, 3)</text><rect x="364" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="414" y="34" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="464" y="34" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="487" y="53.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="364" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="387" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="414" y="68" width="46" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><rect x="464" y="68" width="46" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="487" y="87.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">6</text></svg><div class="cap">3. axis=1: b goes beside a. One more column.</div></div><ul class="b"><li><b>When is it useful?</b> When data arrives <b>in pieces</b> and you need it in one place:</li><li>each day's orders come as a separate array, and the manager wants the whole week: glue them <b>end to end</b>;</li><li>new restaurants sign up: add their rows <b>below</b> the table;</li><li>another team sends the ratings: add them as a column <b>beside</b> the table.</li></ul><div class="take">The sides that touch must match: <b>below</b> needs the same number of columns, <b>beside</b> the same number of rows.</div><details class="xq"><summary>A question to ask: what does <code>np.concatenate((a, b), axis=0)</code> give, with the same <code>a</code> and <code>b</code>?</summary><div class="take"><b>An error.</b> Below needs the same number of columns: <code>a</code> has 2 and <code>b</code> has 1. With <code>axis=1</code> it fits, because both have 2 rows.</div></details>
+</section>
+</div></main>
+<script src="../assets/lesson.js"></script>
+<script>
+(function () {
+  var x = document.getElementById('x-concat'), nav = document.querySelector('.sidenav');
+  if (!x || !nav) return;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'xlink';
+  b.innerHTML = '<span class="n">+</span><span class="t">Extra: np.concatenate (only if asked)</span>';
+  nav.appendChild(b);
+  function set(on) { x.classList.toggle('on', on); if (on) x.scrollTop = 0; }
+  b.addEventListener('click', function () { set(true); });
+  x.querySelector('.xclose').addEventListener('click', function () { set(false); });
+  window.addEventListener('keydown', function (e) {
+    if (!x.classList.contains('on')) return;
+    if (e.key === 'Escape') set(false);
+    e.stopImmediatePropagation();
+  }, true);
+})();
+</script>
+</body>
+</html>
