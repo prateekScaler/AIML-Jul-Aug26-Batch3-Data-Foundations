@@ -14,11 +14,12 @@ Every class has an interactive class page, full notes, runnable code and a noteb
 | 4 | Food Delivery Data Exploration and Analysis 3 | [Open the class page](https://prateekscaler.github.io/AIML-Jul-Aug26-Batch3-Data-Foundations/Class-04-Food-Delivery-Data-Exploration-3/) · [notes](Class-04-Food-Delivery-Data-Exploration-3/README.md) · [practice](Class-04-Food-Delivery-Data-Exploration-3/PRACTICE.md) · [code](Class-04-Food-Delivery-Data-Exploration-3/code/) · [notebook](https://colab.research.google.com/github/prateekScaler/AIML-Jul-Aug26-Batch3-Data-Foundations/blob/main/Class-04-Food-Delivery-Data-Exploration-3/Data-Foundations-Class-04-Food-Delivery-Data-Exploration-3.ipynb) |
 | 5 | Food Delivery Data Exploration and Analysis 4 | [Open the class page](https://prateekscaler.github.io/AIML-Jul-Aug26-Batch3-Data-Foundations/Class-05-Food-Delivery-Data-Exploration-4/) · [notes](Class-05-Food-Delivery-Data-Exploration-4/README.md) · [practice](Class-05-Food-Delivery-Data-Exploration-4/PRACTICE.md) · [code](Class-05-Food-Delivery-Data-Exploration-4/code/) · [notebook](https://colab.research.google.com/github/prateekScaler/AIML-Jul-Aug26-Batch3-Data-Foundations/blob/main/Class-05-Food-Delivery-Data-Exploration-4/Data-Foundations-Class-05-Food-Delivery-Data-Exploration-4.ipynb) |
 | 6 | Food Delivery Data Exploration and Analysis 5 | [Open the class page](https://prateekscaler.github.io/AIML-Jul-Aug26-Batch3-Data-Foundations/Class-06-Food-Delivery-Data-Exploration-5/) · [notes](Class-06-Food-Delivery-Data-Exploration-5/README.md) · [practice](Class-06-Food-Delivery-Data-Exploration-5/PRACTICE.md) · [code](Class-06-Food-Delivery-Data-Exploration-5/code/) · [notebook](https://colab.research.google.com/github/prateekScaler/AIML-Jul-Aug26-Batch3-Data-Foundations/blob/main/Class-06-Food-Delivery-Data-Exploration-5/Data-Foundations-Class-06-Food-Delivery-Data-Exploration-5.ipynb) |
-| 7 | Amazon Sales Data Analysis 1 | coming up |
-| 8 | Amazon Sales Data Analysis 2 | coming up |
-| 9 | Amazon Sales Data Analysis 3 | coming up |
-| 10 | Amazon Sales Data Analysis 4 | coming up |
-| 11 | Analyzing Sachin Tendulkar's ODI Career | coming up |
+| 7 | Food Delivery Data Exploration and Analysis 6 | [Open the class page](https://prateekscaler.github.io/AIML-Jul-Aug26-Batch3-Data-Foundations/Class-07-Food-Delivery-Data-Exploration-6/) · [notes](Class-07-Food-Delivery-Data-Exploration-6/README.md) · [practice](Class-07-Food-Delivery-Data-Exploration-6/PRACTICE.md) · [code](Class-07-Food-Delivery-Data-Exploration-6/code/) · [notebook](https://colab.research.google.com/github/prateekScaler/AIML-Jul-Aug26-Batch3-Data-Foundations/blob/main/Class-07-Food-Delivery-Data-Exploration-6/Data-Foundations-Class-07-Food-Delivery-Data-Exploration-6.ipynb) |
+| 8 | Amazon Sales Data Analysis 1 | coming up |
+| 9 | Amazon Sales Data Analysis 2 | coming up |
+| 10 | Amazon Sales Data Analysis 3 | coming up |
+| 11 | Amazon Sales Data Analysis 4 | coming up |
+| 12 | Analyzing Sachin Tendulkar's ODI Career | coming up |
 
 ## What we have covered so far
 
@@ -30,5 +31,6 @@ Every class has an interactive class page, full notes, runnable code and a noteb
 | 4 | Sorting: `np.sort` and `np.argsort`; element-wise maths (`*`, `+`) on arrays; matrix multiplication (`@`, `np.dot`, `np.matmul`) and its shape rule; broadcasting |
 | 5 | The broadcasting rule (line up from the right; equal, or 1); `np.tile`; `np.vectorize`; splitting (`np.split`, `np.hsplit`, `np.vsplit`); stacking (`np.vstack`, `np.hstack`, `np.concatenate`); an introduction to Pandas: why it exists and where the name comes from |
 | 6 | Pandas from the start: a Series (values with labels); two Series side by side (`pd.concat`); a DataFrame from a dictionary; one column is a Series; reading a file with `pd.read_csv`; `head` and `tail`; NumPy and Pandas side by side; rows by position (`iloc`) and by label (`loc`); `set_index`, `reset_index` and `inplace`; `info` and `describe`; taking columns out; `rename` |
+| 7 | On the class page: finishing the columns (a new column with `.str`, text to numbers with `pd.to_numeric`, a True / False column); counting values (`unique`, `nunique`, `value_counts`); `iloc` and `loc` with a row and a column; changing one value, and many rows with a condition; `pd.concat` for rows and for columns; duplicates (`duplicated`, `drop_duplicates`); totals and averages (`sum`, `count`, `mean`, `.agg`); `sort_values` |
 
-Each class page and its notes hold the full material for that class, including parts planned for the class that were not reached. The rest of the Class 6 page (new columns, turning text into numbers, counting values) is taught in Class 7.
+Each class page and its notes hold the full material for that class, including parts planned for the class that were not reached. Class 7 starts with the part of the Class 6 page that Class 6 did not reach (new columns, turning text into numbers, counting values).
