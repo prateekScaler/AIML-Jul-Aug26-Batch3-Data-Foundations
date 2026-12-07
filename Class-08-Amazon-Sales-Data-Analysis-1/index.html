@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 8 · Amazon Sales Data Analysis 1</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<style>
+.ask.biz,.take.biz{border-left-color:var(--amber)!important}
+.biz .who{color:var(--amber)}
+.take.biz::before,.take.blk::before{content:""!important}
+.take.blk{border-left-color:var(--indigo)!important}
+</style><style>
+.mmv{margin:18px auto 4px;max-width:640px;text-align:center;font-size:.95rem;color:var(--text)}
+.mmv-title{font-weight:700;margin-bottom:8px}
+.mmv-presets button,.mmv-ctl button{font:inherit;font-size:.85rem;background:none;border:1.5px solid var(--border,#cbd5e1);border-radius:6px;padding:4px 10px;margin:0 4px;cursor:pointer;color:var(--text)}
+.mmv-presets button.on{border-color:#6366f1;color:#4338ca;font-weight:700}
+.mmv-ctl button.mmv-next{border-color:#10b981;color:#047857;font-weight:700}
+.mmv-grids{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 10px;flex-wrap:wrap}
+.mmv-g{display:grid;gap:4px}
+.mmv-g .lbl{font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.mmv-c{min-width:46px;height:32px;line-height:28px;border:2px solid #94a3b8;border-radius:6px;background:#fff;color:#0f172a;font-family:Menlo,monospace;font-size:.9rem;transition:background .25s,border-color .25s}
+.mmv-c.row{background:#dcfce7;border-color:#10b981}
+.mmv-c.col{background:#fef3c7;border-color:#f59e0b}
+.mmv-c.res{cursor:pointer;color:#94a3b8}
+.mmv-c.res.done{color:#0f172a}
+.mmv-c.res.cur{background:#dcfce7;border-color:#10b981;color:#0f172a;font-weight:700}
+.mmv-op{font-size:1.3rem;font-weight:700}
+.mmv-sum{min-height:2.6em;font-size:1rem;margin:4px 0 10px}
+.mmv-sum .g{color:#047857;font-weight:700} .mmv-sum .y{color:#b45309;font-weight:700}
+</style>
+<style>
+.pq{display:none;font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.dfout{overflow-x:auto;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--bg2,#fff)}
+.dfout table{border-collapse:collapse;font-family:"JetBrains Mono","Fira Code",Menlo,monospace;font-size:.8rem;white-space:nowrap}
+.dfout th,.dfout td{padding:6px 12px;text-align:left;border-bottom:1px solid var(--border);color:var(--text)}
+.dfout thead th{background:var(--bg3);position:sticky;top:0}
+.dfout tbody th{color:var(--muted)}
+.extra{display:none}
+body.review .extra{display:block;margin-top:48px;border-top:2px dashed var(--border);padding-top:24px}
+body.review .extra .xclose{display:none}
+.extra.on{display:block;position:fixed;inset:0;z-index:950;overflow:auto;background:var(--bg);padding:84px max(24px,8vw) 60px}
+.extra .xhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
+.extra .xclose{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer}
+.extra details.xq{margin:14px 0}
+.extra details.xq summary{cursor:pointer;font-weight:700;color:var(--text)}
+.sidenav .xlink{display:flex;gap:8px;align-items:center;width:100%;margin-top:12px;padding:6px;border:1px dashed var(--border);border-radius:7px;background:none;color:var(--text2);font:inherit;line-height:1.3;cursor:pointer;text-align:left}
+.sidenav .xlink:hover{background:var(--bg3)}
+.sidenav .xlink .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--bg3);color:var(--muted);font-weight:800;font-size:.7rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+</style>
+</head>
+<body data-key="aiml3-df-c08" data-class="Class 8" data-title="Amazon Sales Data Analysis 1" data-course="Data Foundations · AIML Jul-Aug26 Batch 3" data-date="2026-12-07" data-tool-url="https://colab.research.google.com/" data-tool-label="Colab">
+
+<div class="cover" id="cover">
+  <h1><small>Class 8</small>Amazon Sales Data Analysis 1</h1>
+  <div class="by">Prateek Vijay</div>
+</div>
+
+<main class="main"><div class="wrap">
+
+<section class="step" data-nav="Last class" data-tag="Recap">
+  <h2>Before we start: questions on last class</h2>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = pd.DataFrame({'item': ['Pen', 'Bag', 'Cap'],
+                  'stock': [0, 12, 3]})
+t['status'] = 'ok'
+t.loc[t['stock'] &lt; 5, 'status'] = 'low'
+print((t['status'] == 'low').sum())</pre>
+    <div class="opts">
+      <button class="opt"><code>0</code></button>
+      <button class="opt"><code>1</code></button>
+      <button class="opt" data-ok><code>2</code></button>
+      <button class="opt"><code>3</code></button>
+    </div>
+    <div class="expl"><b>2.</b> Every row starts as <code>ok</code>. Then, <b>where</b> the stock is below 5, the status is <b>set</b> to <code>low</code>: Pen (0) and Cap (3). Two rows.
+<div class="diag"><svg viewBox="0 0 520 156" xmlns="http://www.w3.org/2000/svg"><text x="145.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">before</text><rect x="75" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="97.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">item</text><rect x="123" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="149" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">stock</text><rect x="178" y="28" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="208" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">status</text><rect x="50" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="61.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="75" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="97.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="123" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="149" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">0</text><rect x="178" y="58" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="208" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">ok</text><rect x="50" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="61.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="75" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="97.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Bag</text><rect x="123" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="149" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">12</text><rect x="178" y="88" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="208" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">ok</text><rect x="50" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="61.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="75" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="97.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cap</text><rect x="123" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="149" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="178" y="118" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="208" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">ok</text><text x="260" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="377.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">after the loc line</text><rect x="307" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="329.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">item</text><rect x="355" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="381" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">stock</text><rect x="410" y="28" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="440" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">status</text><rect x="282" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="293.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="307" y="58" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="329.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="355" y="58" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="381" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">0</text><rect x="410" y="58" width="60" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="440" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">low</text><rect x="282" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="293.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="307" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="329.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Bag</text><rect x="355" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="381" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">12</text><rect x="410" y="88" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="440" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">ok</text><rect x="282" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="293.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="307" y="118" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="329.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cap</text><rect x="355" y="118" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="381" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="410" y="118" width="60" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="440" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">low</text></svg><div class="cap">Amber: the rows where the condition is True.</div></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = pd.DataFrame({'item': ['Pen', 'Bag', 'Pen', 'Pen'],
+                  'city': ['Pune', 'Pune', 'Delhi', 'Pune']})
+print(len(t.drop_duplicates()),
+      len(t.drop_duplicates(subset=['item'])))</pre>
+    <div class="opts">
+      <button class="opt"><code>4 2</code></button>
+      <button class="opt" data-ok><code>3 2</code></button>
+      <button class="opt"><code>3 3</code></button>
+      <button class="opt"><code>2 2</code></button>
+    </div>
+    <div class="expl"><b>3 2.</b> Only the last row repeats an earlier row in every column (Pen, Pune): 3 rows are left. Looking only at <code>item</code>, every later Pen is a repeat: 2 rows are left, one Pen and one Bag.
+<div class="diag"><svg viewBox="0 0 520 186" xmlns="http://www.w3.org/2000/svg"><text x="177.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">every column</text><rect x="138" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="160.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">item</text><rect x="186" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="212" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">city</text><rect x="113" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="124.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="138" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="160.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="186" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="212" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="113" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="124.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="138" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="160.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Bag</text><rect x="186" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="212" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="113" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="124.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="138" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="160.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="186" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="212" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Delhi</text><rect x="113" y="148" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="124.0" y="166.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="138" y="148" width="45" height="27" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="160.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="186" y="148" width="52" height="27" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="212" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><text x="260" y="100.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">|</text><text x="346.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">subset=['item']</text><rect x="307" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="329.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">item</text><rect x="355" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="381" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">city</text><rect x="282" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="293.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="307" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="329.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="355" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="381" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="282" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="293.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="307" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="329.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Bag</text><rect x="355" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="381" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="282" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="293.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="307" y="118" width="45" height="27" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="329.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="355" y="118" width="52" height="27" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="381" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Delhi</text><rect x="282" y="148" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="293.0" y="166.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="307" y="148" width="45" height="27" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="329.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="355" y="148" width="52" height="27" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="381" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text></svg><div class="cap">Red: the rows that are removed.</div></div></div>
+  </div>
+</section>
+
+<section class="step" data-nav="Last class: sum, sort" data-tag="Recap">
+  <h2>Last class: summaries and sorting</h2>
+  <ul class="b"><li>Four short questions. First the <b>summary functions</b>, then <b>sort_values</b>.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">One price is missing. What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = pd.DataFrame({'item': ['Pen', 'Bag', 'Cap', 'Mug'],
+                  'price': [100, 500, 300, None]})
+print(t['price'].count(), t['price'].mean())</pre>
+    <div class="opts">
+      <button class="opt"><code>4 225.0</code></button>
+      <button class="opt"><code>4 300.0</code></button>
+      <button class="opt"><code>3 225.0</code></button>
+      <button class="opt" data-ok><code>3 300.0</code></button>
+    </div>
+    <div class="expl"><b>3 300.0.</b> <code>count()</code> counts only the <b>filled</b> cells: 3. <code>mean()</code> adds the filled cells (900) and divides by <b>3</b>, not by 4. The empty cell is left out of both.
+<div class="diag"><svg viewBox="0 0 520 186" xmlns="http://www.w3.org/2000/svg"><text x="156.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">t</text><rect x="117" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="139.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">item</text><rect x="165" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="191" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">price</text><rect x="92" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="103.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="117" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="139.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="165" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="191" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">100</text><rect x="92" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="103.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="117" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="139.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Bag</text><rect x="165" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="191" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">500</text><rect x="92" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="103.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="117" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="139.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cap</text><rect x="165" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="191" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="92" y="148" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="103.0" y="166.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="117" y="148" width="45" height="27" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="139.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Mug</text><rect x="165" y="148" width="52" height="27" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="191" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">NaN</text><text x="239" y="100.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="346.0" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">what Pandas works out</text><rect x="316" y="43" width="112" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="372" y="61" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">price</text><rect x="261" y="73" width="52" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="287.0" y="91.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">count</text><rect x="316" y="73" width="112" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="372" y="91" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="261" y="103" width="52" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="287.0" y="121.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">sum</text><rect x="316" y="103" width="112" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="372" y="121" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">900</text><rect x="261" y="133" width="52" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="287.0" y="151.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">mean</text><rect x="316" y="133" width="112" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="372" y="151" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">900 / 3 = 300</text></svg><div class="cap">Red: the empty cell. It is not counted and not added.</div></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">The manager wants the total, the average and the largest value of both columns, in one line. Which line?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = pd.DataFrame({'item': ['Pen', 'Bag', 'Cap'],
+                  'price': [100, 500, 300],
+                  'sold': [5, 2, 9]})
+nums = t[['price', 'sold']]</pre>
+    <div class="opts">
+      <button class="opt"><code>nums.sum().mean().max()</code></button>
+      <button class="opt" data-ok><code>nums.agg(['sum', 'mean', 'max'])</code></button>
+      <button class="opt"><code>nums.sort_values(by='price')</code></button>
+      <button class="opt"><code>nums.count()</code></button>
+    </div>
+    <div class="expl"><b><code>.agg([...])</code></b> takes a <b>list of function names</b> and gives one row per function, one column per column. The first line is a chain: each function works on the answer before it, so only one number is left (458.0). <code>sort_values</code> orders rows, it does not summarise. <code>count()</code> only says how many cells are filled.
+<div class="diag"><svg viewBox="0 0 560 156" xmlns="http://www.w3.org/2000/svg"><text x="186.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">t</text><rect x="123" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="145.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">item</text><rect x="171" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="197" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">price</text><rect x="226" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="248.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">sold</text><rect x="98" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="109.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="123" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="145.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="171" y="58" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="197" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">100</text><rect x="226" y="58" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="248.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="98" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="109.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="123" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="145.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Bag</text><rect x="171" y="88" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="197" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">500</text><rect x="226" y="88" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="248.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="98" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="109.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="123" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="145.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cap</text><rect x="171" y="118" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="197" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="226" y="118" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="248.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">9</text><text x="292" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="389.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">nums.agg(['sum', 'mean', 'max'])</text><rect x="362" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="388" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">price</text><rect x="417" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="439.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">sold</text><rect x="314" y="58" width="45" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="336.5" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">sum</text><rect x="362" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="388" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">900</text><rect x="417" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="439.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">16</text><rect x="314" y="88" width="45" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="336.5" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">mean</text><rect x="362" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="388" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="417" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="439.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5.33</text><rect x="314" y="118" width="45" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="336.5" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">max</text><rect x="362" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="388" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">500</text><rect x="417" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="439.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">9</text></svg><div class="cap">One row for each function in the list.</div></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">The product team wants the costliest item on top. What goes in the blank?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = pd.DataFrame({'item': ['Pen', 'Bag', 'Cap'],
+                  'price': [100, 500, 300]})
+top = t.sort_values(by='price', ____)</pre>
+    <div class="opts">
+      <button class="opt"><code>ascending=True</code></button>
+      <button class="opt"><code>reverse=True</code></button>
+      <button class="opt" data-ok><code>ascending=False</code></button>
+      <button class="opt"><code>descending=True</code></button>
+    </div>
+    <div class="expl"><b><code>ascending=False</code></b> means largest first. <code>ascending=True</code> is what you get anyway: smallest first. <code>reverse=True</code> belongs to Python lists, and <code>descending</code> does not exist here: both give a <code>TypeError</code>.
+<div class="diag"><svg viewBox="0 0 520 156" xmlns="http://www.w3.org/2000/svg"><text x="177.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">t</text><rect x="138" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="160.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">item</text><rect x="186" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="212" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">price</text><rect x="113" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="124.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="138" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="160.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="186" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="212" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">100</text><rect x="113" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="124.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="138" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="160.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Bag</text><rect x="186" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="212" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">500</text><rect x="113" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="124.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="138" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="160.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cap</text><rect x="186" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="212" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><text x="260" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="346.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">top: largest first</text><rect x="307" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="329.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">item</text><rect x="355" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="381" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">price</text><rect x="282" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="293.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="307" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="329.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Bag</text><rect x="355" y="58" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="381" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">500</text><rect x="282" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="293.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="307" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="329.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cap</text><rect x="355" y="88" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="381" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="282" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="293.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="307" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="329.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="355" y="118" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="381" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">100</text></svg><div class="cap">Whole rows move. Each row keeps its label (0, 1, 2).</div></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">Two columns to sort by. What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>t = pd.DataFrame({'item': ['Pen', 'Bag', 'Cap', 'Mug'],
+                  'price': [300, 600, 300, 20],
+                  'sold': [9, 2, 5, 7]})
+top = t.sort_values(by=['price', 'sold'],
+                    ascending=[False, False])
+print(top['item'].iloc[1])</pre>
+    <div class="opts">
+      <button class="opt" data-ok><code>Pen</code></button>
+      <button class="opt"><code>Bag</code></button>
+      <button class="opt"><code>Cap</code></button>
+      <button class="opt"><code>Mug</code></button>
+    </div>
+    <div class="expl"><b>Pen.</b> First by <code>price</code>, largest first: Bag (600) is on top. Pen and Cap <b>tie</b> at 300, so the second column decides: <code>sold</code>, largest first, puts Pen (9) above Cap (5). <code>iloc[1]</code> is the second row: Pen.
+<div class="diag"><svg viewBox="0 0 560 186" xmlns="http://www.w3.org/2000/svg"><text x="173.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">before</text><rect x="110" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="132.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">item</text><rect x="158" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="184" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">price</text><rect x="213" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="235.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">sold</text><rect x="85" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="96.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="110" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="132.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="158" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="184" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="213" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="235.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">9</text><rect x="85" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="96.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="110" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="132.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Bag</text><rect x="158" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="184" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">600</text><rect x="213" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="235.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="85" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="96.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="110" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="132.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cap</text><rect x="158" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="184" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="213" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="235.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="85" y="148" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="96.0" y="166.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="110" y="148" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="132.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Mug</text><rect x="158" y="148" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="184" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20</text><rect x="213" y="148" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="235.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">7</text><text x="280" y="100.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="390.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">top</text><rect x="327" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="349.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">item</text><rect x="375" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="401" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">price</text><rect x="430" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="452.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">sold</text><rect x="302" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="313.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="327" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="349.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Bag</text><rect x="375" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="401" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">600</text><rect x="430" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="452.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="302" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="313.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="327" y="88" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="349.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pen</text><rect x="375" y="88" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="401" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="430" y="88" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="452.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">9</text><rect x="302" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="313.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="327" y="118" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="349.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cap</text><rect x="375" y="118" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="401" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">300</text><rect x="430" y="118" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="452.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="302" y="148" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="313.0" y="166.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="327" y="148" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="349.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Mug</text><rect x="375" y="148" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="401" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20</text><rect x="430" y="148" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="452.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">7</text></svg><div class="cap">Amber: the tie on price. The second column, sold, breaks it.</div></div></div>
+  </div>
+</section>
+
+<section class="step" data-nav="Last class: tools" data-tag="Recap">
+  <h2>Last class: which tool answered each question?</h2>
+  <ul class="b"><li>The food delivery case is finished. Say the tool, then click the cell to check.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Who asked</th><th>The question</th><th>The tool</th></tr>
+    <tr><td>The manager</td><td>How many restaurants do we really have?</td><td><code>drop_duplicates</code> with <code>subset</code></td></tr>
+    <tr><td>The support team</td><td>One cell of the table: this restaurant, this fact</td><td><code>iloc[row, column]</code>, <code>loc[row, column]</code></td></tr>
+    <tr><td>The product team</td><td>The top restaurants, most votes first</td><td><code>sort_values</code></td></tr>
+    <tr><td>The quality team</td><td>Flag every listing rated below 3</td><td>a condition inside <code>loc</code></td></tr>
+    <tr><td>The manager</td><td>Totals and averages for the weekly review</td><td><code>sum</code>, <code>count</code>, <code>mean</code>, <code>.agg</code></td></tr>
+    <tr><td>Marketing</td><td>The average rating and cost, when the columns are text</td><td><code>.str</code>, <code>pd.to_numeric</code></td></tr>
+    <tr><td>The manager</td><td>New restaurants joined: add their rows</td><td><code>pd.concat</code></td></tr>
+  </table>
+</section>
+
+<section class="step" data-nav="A new case" data-tag="Today">
+  <h2>A new case: Amazon sales data</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Amazon's category managers:</b> we sell lakhs of products. Which categories give big discounts, and does a discount go with a better rating?</div></div>
+  <ul class="b"><li>From today we are the <b>data team of an online store</b>. The same Pandas, a new business.</li><li>The data comes in <b>two files</b>: one about <b>orders</b>, one about <b>products</b>. That is how real companies keep data: each kind of thing in its own table.</li></ul>
+  <ul class="b" data-brk><li><b>Today</b>: by the end of the class we should be able to answer these. Guess what each team asks, then click the cell.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Who asks</th><th>The question</th></tr>
+    <tr><td>The analytics team</td><td>Orders are in one file, product details in another. Put them in one table</td></tr>
+    <tr><td>Category managers</td><td>Keep every order, even when a product detail is missing</td></tr>
+    <tr><td>The pricing team</td><td>Prices are text like <code>₹1,099</code>. Make them numbers</td></tr>
+    <tr><td>The pricing team</td><td>What discount does each product give, in percent?</td></tr>
+    <tr><td>Category managers</td><td>Which categories give the biggest discounts?</td></tr>
+    <tr><td>Category managers</td><td>How many products stand behind each average?</td></tr>
+    <tr><td>The customer experience team</td><td>Which categories are rated 4 or above on average?</td></tr>
+  </table>
+  <div class="take">At the end of the class we come back to this list and fill in the tool and the answer for each one.</div>
+</section>
+
+<section class="step" data-nav="Two files" data-tag="The data">
+  <h2>The data: two files</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analytics team:</b> here is last year's data. Orders in one file, the product catalogue in another.</div></div>
+  <ul class="b"><li>In Colab, this cell downloads the data and unpacks it into two CSV files. Lines that start with <code>!</code> are commands for Colab, not Python.</li></ul>
+  <pre class="py" data-file="colab cell" data-plain data-wide>url = "https://d2beiqkhq929f0.cloudfront.net/public_assets/"
+url += "assets/000/101/214/original/amazon_data4.zip"
+!wget -q $url
+!unzip -o -q amazon_data4.zip</pre>
+  <pre class="py" data-file="amazon.py" data-wide>import pandas as pd
+
+orders = pd.read_csv('orders.csv')
+products = pd.read_csv('products.csv')
+print(orders.shape, products.shape)</pre>
+  <div class="ask"><span class="ic">✋</span><div>Your turn: run it in Colab. Which line does it print?</div></div>
+  <div class="vote">
+    <div class="vopt"><code>(1351, 7) (1351, 10)</code></div>
+    <div class="vopt"><code>(1465, 10) (1465, 7)</code></div>
+    <div class="vopt" data-win><code>(1465, 7) (1465, 10)</code></div>
+    <div class="vopt"><code>(1465, 7) (1351, 10)</code></div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">(1465, 7) (1465, 10)</div>
+    <ul class="b">
+      <li><code>.shape</code> is <b>(rows, columns)</b>. <code>orders</code>: 1,465 rows and 7 columns. <code>products</code>: 1,465 rows and 10 columns.</li>
+      <li>Small files this time. The ideas today are new; the data stays easy to check.</li>
+    </ul>
+    
+  </div>
+  <pre class="py" data-file="amazon.py" data-wide>print(orders[['product_id', 'order_timestamp']].head(3))
+print(products[['product_id', 'category',
+                'actual_price', 'rating']].head(3))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">   product_id                order_timestamp
+0  B07JW9H4J1  2023-01-01 00:00:00.000000000
+1  B098NS6PVG  2023-01-01 05:58:01.967213114
+2  B096MSW6CT  2023-01-01 11:56:03.934426229
+   product_id               category actual_price  rating
+0  B07JW9H4J1  Computers&amp;Accessories       ₹1,099     4.2
+1  B098NS6PVG  Computers&amp;Accessories         ₹349     4.0
+2  B096MSW6CT  Computers&amp;Accessories       ₹1,899     3.9</div>
+    <ul class="b">
+      <li><code>orders</code> says <b>what was ordered and when</b>. It has no price and no category.</li>
+      <li><code>products</code> says <b>what each product is</b>: its category, price and rating.</li>
+      <li><b>Both have <code>product_id</code>.</b> That shared column is how we will connect them.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> an order alone cannot answer "which category sells with big discounts?". The answer needs facts from both files.</div>
+</section>
+
+<section class="step" data-nav="First look" data-tag="The data">
+  <h2>A first look at the product file</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analytics team:</b> before any number: is the catalogue clean?</div></div>
+  <ul class="b"><li>The first command on any new table: <code>info()</code>. It shows the type of each column and how many cells are filled.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>products.info()</pre>
+  <div class="ask"><span class="ic">✋</span><div>The prices are <code>actual_price</code> and <code>discounted_price</code>. Are they numbers?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes: float64</div>
+    <div class="vopt" data-win>No: object, which means text</div>
+    <div class="vopt">One of each</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 1465 entries, 0 to 1464
+Data columns (total 10 columns):
+ #   Column            Non-Null Count  Dtype  
+---  ------            --------------  -----  
+ 0   product_id        1465 non-null   object 
+ 1   product_name      1465 non-null   object 
+ 2   category          1455 non-null   object 
+ 3   discounted_price  1453 non-null   object 
+ 4   actual_price      1457 non-null   object 
+ 5   rating            1449 non-null   float64
+ 6   rating_count      1463 non-null   float64
+ 7   about_product     1465 non-null   object 
+ 8   img_link          1465 non-null   object 
+ 9   product_link      1465 non-null   object 
+dtypes: float64(2), object(8)
+memory usage: 114.6+ KB</div>
+    <ul class="b">
+      <li>The two prices are <code>object</code>: <b>text</b>, like <code>₹1,099</code>. We clean them today.</li>
+      <li><code>rating</code> and <code>rating_count</code> are already numbers.</li>
+      <li>A few cells are empty: <code>category</code> has 1,455 filled out of 1,465, so 10 products have no category.</li>
+    </ul>
+    
+  </div>
+  <div class="ai"><b>AI moment:</b> ask Gemini in Colab to look at the table with you. Then check what it says against <code>info()</code>.<div class="pr">"Here is the output of products.info() and products.head(). List 3 problems in this data that I should fix before analysing it."</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> five seconds with <code>info()</code> saves an hour: we now know which columns need cleaning and where data is missing.</div>
+</section>
+
+<section class="step" data-nav="merge" data-tag="Merging">
+  <h2><code>pd.merge</code>: join two tables on a shared column</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analytics team:</b> for each order, show me the product's name.</div></div>
+  <ul class="b"><li>Two small tables first. <code>o</code>: three orders. <code>p</code>: three products. Look at the <code>product_id</code> column of each.</li></ul>
+  <div class="diag"><svg viewBox="0 0 560 156" xmlns="http://www.w3.org/2000/svg"><text x="175.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">o: orders</text><rect x="121" y="28" width="90" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="166" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">product_id</text><rect x="214" y="28" width="37" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="232.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">qty</text><rect x="96" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="107.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="121" y="58" width="90" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="166" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="214" y="58" width="37" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="232.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="96" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="107.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="121" y="88" width="90" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="166" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P2</text><rect x="214" y="88" width="37" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="232.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="96" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="107.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="121" y="118" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="166" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P3</text><rect x="214" y="118" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="232.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><text x="272" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">?</text><text x="380.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">p: products</text><rect x="319" y="28" width="90" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="364" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">product_id</text><rect x="412" y="28" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="438" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">name</text><rect x="294" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="305.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="319" y="58" width="90" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="364" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="412" y="58" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="438" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cable</text><rect x="294" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="305.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="319" y="88" width="90" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="364" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P2</text><rect x="412" y="88" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="438" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Mouse</text><rect x="294" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="305.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="319" y="118" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="364" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P4</text><rect x="412" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="438" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Lamp</text></svg><div class="cap">Green: the product_id is in both tables (P1, P2). P3 is only in the orders. P4 is only in the products.</div></div>
+  <pre class="py" data-file="merge.py" data-wide>o = pd.DataFrame({'product_id': ['P1', 'P2', 'P3'],
+                  'qty': [2, 1, 5]})
+p = pd.DataFrame({'product_id': ['P1', 'P2', 'P4'],
+                  'name': ['Cable', 'Mouse', 'Lamp']})</pre>
+  <ul class="b" data-brk><li><b>First idea</b>: <code>pd.concat</code> with <code>axis=1</code>, from last class. It puts the tables side by side.</li></ul>
+  <pre class="py" data-file="merge.py" data-wide>print(pd.concat([o, p], axis=1))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Read row 2 of the result. Is it right?</div></div>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">  product_id  qty product_id   name
+0         P1    2         P1  Cable
+1         P2    1         P2  Mouse
+2         P3    5         P4   Lamp</div>
+    <ul class="b">
+      <li>Rows 0 and 1 look right, but only <b>by luck</b>: the ids happen to be in the same order.</li>
+      <li><b>Row 2 is wrong</b>: the order is for <b>P3</b>, and the name beside it is the Lamp, which is <b>P4</b>.</li>
+      <li><code>concat</code> joins <b>by position</b>: row 2 with row 2. It never looks at the id.</li>
+      <li><b>No error, no warning.</b> A wrong table that looks right: on 1,465 rows nobody would notice.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><code>pd.merge</code> matches rows <b>by the value in a shared column</b>, the <b>key</b>.</li></ul>
+  <div class="anat"><div class="a"><code>pd.merge(o, p, ...)</code><div class="m">the left table, then the right table</div></div><div class="a"><code>on='product_id'</code><div class="m">the key: the column both tables share</div></div><div class="a"><code>how='inner'</code><div class="m">which rows to keep: only keys found in both</div></div></div>
+  <pre class="py" data-file="merge.py" data-wide>print(pd.merge(o, p, on='product_id', how='inner'))</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>how='inner'</code> keeps only the keys found in <b>both</b> tables. How many rows?</div></div>
+  <div class="vote">
+    <div class="vopt">3</div>
+    <div class="vopt" data-win>2</div>
+    <div class="vopt">4</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">  product_id  qty   name
+0         P1    2  Cable
+1         P2    1  Mouse</div>
+    <ul class="b">
+      <li>Two rows: P1 and P2. Each order now has its product name beside it.</li>
+      <li>P3 (no product) and P4 (no order) are left out.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 520 232" xmlns="http://www.w3.org/2000/svg"><text x="260.0" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">how='inner'</text><text x="191.5" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">o (left)</text><text x="328.5" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">p (right)</text><circle cx="216" cy="122" r="70" fill="#f8fafc"/><circle cx="304" cy="122" r="70" fill="#f8fafc"/><defs><clipPath id="vn2"><circle cx="216" cy="122" r="70"/></clipPath></defs><circle cx="304" cy="122" r="70" fill="#bbf7d0" clip-path="url(#vn2)"/><circle cx="216" cy="122" r="70" fill="none" stroke="#475569" stroke-width="2"/><circle cx="304" cy="122" r="70" fill="none" stroke="#475569" stroke-width="2"/><text x="187" y="127" text-anchor="middle" font-size="13" fill="#94a3b8">P3</text><text x="260" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">P1</text><text x="260" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">P2</text><text x="333" y="127" text-anchor="middle" font-size="13" fill="#94a3b8">P4</text><text x="260.0" y="214" text-anchor="middle" font-size="13" fill="#334155">2 rows</text></svg><div class="cap">Each circle holds the product ids of one table. Green: the ids that are kept. Inner keeps only the middle.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> facts live in different tables. A merge brings the product's details to each order, matched by its id, never by luck of position.</div>
+</section>
+
+<section class="step" data-nav="Left join" data-tag="Merging">
+  <h2>A left join: keep every row of the left table</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> do not lose an order just because its product is missing from the catalogue.</div></div>
+  <ul class="b"><li><code>how='left'</code>: keep <b>every row of the left table</b> (<code>o</code>). Add the product details where the key is found.</li></ul>
+  <pre class="py" data-file="merge.py" data-wide>print(pd.merge(o, p, on='product_id', how='left'))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Order P3 has no product in <code>p</code>. What happens to it?</div></div>
+  <div class="vote">
+    <div class="vopt">It is left out</div>
+    <div class="vopt" data-win>It stays, with NaN for the name</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">  product_id  qty   name
+0         P1    2  Cable
+1         P2    1  Mouse
+2         P3    5    NaN</div>
+    <ul class="b">
+      <li>All 3 orders stay. P3 has no match, so its <code>name</code> is <b>NaN</b>: an empty cell.</li>
+      <li>P4 is still left out: it is only in the right table.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 520 232" xmlns="http://www.w3.org/2000/svg"><text x="260.0" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">how='left'</text><text x="191.5" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">o (left)</text><text x="328.5" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">p (right)</text><circle cx="216" cy="122" r="70" fill="#bbf7d0"/><circle cx="304" cy="122" r="70" fill="#f8fafc"/><defs><clipPath id="vn4"><circle cx="216" cy="122" r="70"/></clipPath></defs><circle cx="304" cy="122" r="70" fill="#bbf7d0" clip-path="url(#vn4)"/><circle cx="216" cy="122" r="70" fill="none" stroke="#475569" stroke-width="2"/><circle cx="304" cy="122" r="70" fill="none" stroke="#475569" stroke-width="2"/><text x="187" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">P3</text><text x="260" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">P1</text><text x="260" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">P2</text><text x="333" y="127" text-anchor="middle" font-size="13" fill="#94a3b8">P4</text><text x="260.0" y="214" text-anchor="middle" font-size="13" fill="#334155">3 rows</text></svg><div class="cap">Left keeps the whole left circle: P3 stays, even with no match. P4 is outside it.</div></div>
+  <div class="diag" data-brk><svg viewBox="0 0 760 156" xmlns="http://www.w3.org/2000/svg"><text x="147.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">o (left)</text><rect x="93" y="28" width="90" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="138" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">product_id</text><rect x="186" y="28" width="37" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="204.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">qty</text><rect x="68" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="79.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="93" y="58" width="90" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="138" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="186" y="58" width="37" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="204.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="68" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="79.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="93" y="88" width="90" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="138" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P2</text><rect x="186" y="88" width="37" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="204.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="68" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="79.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="93" y="118" width="90" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="138" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P3</text><rect x="186" y="118" width="37" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="204.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><text x="246" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="354.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">p (right)</text><rect x="293" y="28" width="90" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="338" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">product_id</text><rect x="386" y="28" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="412" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">name</text><rect x="268" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="279.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="293" y="58" width="90" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="338" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="386" y="58" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="412" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cable</text><rect x="268" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="279.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="293" y="88" width="90" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="338" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P2</text><rect x="386" y="88" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="412" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Mouse</text><rect x="268" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="279.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="293" y="118" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="338" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P4</text><rect x="386" y="118" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="412" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Lamp</text><text x="460" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="588.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">how='left'</text><rect x="507" y="28" width="90" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="552" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">product_id</text><rect x="600" y="28" width="37" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="618.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">qty</text><rect x="640" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="666" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">name</text><rect x="482" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="493.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="507" y="58" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="552" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="600" y="58" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="640" y="58" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="666" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cable</text><rect x="482" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="493.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="507" y="88" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="552" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P2</text><rect x="600" y="88" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="640" y="88" width="52" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="666" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Mouse</text><rect x="482" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="493.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="507" y="118" width="90" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="552" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P3</text><rect x="600" y="118" width="37" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="618.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="640" y="118" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="666" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">NaN</text></svg><div class="cap">Every left row is kept. Amber: the row with no match gets NaN.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> an order is money already earned. If its product record is missing, we want to see that gap, not silently drop the order.</div>
+</section>
+
+<section class="step" data-nav="The four joins" data-tag="Merging">
+  <h2>Outer, right, and the four joins together</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analytics team:</b> show me everything: orders without a product, and products nobody ordered.</div></div>
+  <pre class="py" data-file="merge.py" data-wide>print(pd.merge(o, p, on='product_id', how='outer'))</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>how='outer'</code> keeps every key from <b>either</b> table. How many rows?</div></div>
+  <div class="vote">
+    <div class="vopt">2</div>
+    <div class="vopt">3</div>
+    <div class="vopt" data-win>4</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">  product_id  qty   name
+0         P1  2.0  Cable
+1         P2  1.0  Mouse
+2         P3  5.0    NaN
+3         P4  NaN   Lamp</div>
+    <ul class="b">
+      <li>4 rows: P1, P2, P3 and P4. Where a side has no match, its columns are NaN.</li>
+      <li><code>qty</code> now shows <code>2.0</code>: a column that holds NaN becomes a float column.</li>
+    </ul>
+    
+  </div>
+  <table class="tbl" data-cells>
+    <tr><th><code>how=</code></th><th>Which keys are kept</th><th>On our small tables</th></tr>
+    <tr><td><code>'inner'</code></td><td>only keys in <b>both</b> tables</td><td>P1, P2: 2 rows</td></tr>
+    <tr><td><code>'left'</code></td><td><b>every</b> key of the left table</td><td>P1, P2, P3: 3 rows</td></tr>
+    <tr><td><code>'right'</code></td><td><b>every</b> key of the right table</td><td>P1, P2, P4: 3 rows</td></tr>
+    <tr><td><code>'outer'</code></td><td>every key of <b>either</b> table</td><td>P1, P2, P3, P4: 4 rows</td></tr>
+  </table>
+  <div class="diag" data-brk><svg viewBox="0 0 808 188" xmlns="http://www.w3.org/2000/svg"><text x="98.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">how='inner'</text><text x="51.2" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">o (left)</text><text x="144.8" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">p (right)</text><circle cx="68" cy="100" r="48" fill="#f8fafc"/><circle cx="128" cy="100" r="48" fill="#f8fafc"/><defs><clipPath id="vn9"><circle cx="68" cy="100" r="48"/></clipPath></defs><circle cx="128" cy="100" r="48" fill="#bbf7d0" clip-path="url(#vn9)"/><circle cx="68" cy="100" r="48" fill="none" stroke="#475569" stroke-width="2"/><circle cx="128" cy="100" r="48" fill="none" stroke="#475569" stroke-width="2"/><text x="48" y="105" text-anchor="middle" font-size="12" fill="#94a3b8">P3</text><text x="98" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P1</text><text x="98" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P2</text><text x="148" y="105" text-anchor="middle" font-size="12" fill="#94a3b8">P4</text><text x="98.0" y="170" text-anchor="middle" font-size="12" fill="#334155">2 rows</text><text x="302.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">how='left'</text><text x="255.2" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">o (left)</text><text x="348.8" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">p (right)</text><circle cx="272" cy="100" r="48" fill="#bbf7d0"/><circle cx="332" cy="100" r="48" fill="#f8fafc"/><defs><clipPath id="vn10"><circle cx="272" cy="100" r="48"/></clipPath></defs><circle cx="332" cy="100" r="48" fill="#bbf7d0" clip-path="url(#vn10)"/><circle cx="272" cy="100" r="48" fill="none" stroke="#475569" stroke-width="2"/><circle cx="332" cy="100" r="48" fill="none" stroke="#475569" stroke-width="2"/><text x="252" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P3</text><text x="302" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P1</text><text x="302" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P2</text><text x="352" y="105" text-anchor="middle" font-size="12" fill="#94a3b8">P4</text><text x="302.0" y="170" text-anchor="middle" font-size="12" fill="#334155">3 rows</text><text x="506.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">how='right'</text><text x="459.2" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">o (left)</text><text x="552.8" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">p (right)</text><circle cx="476" cy="100" r="48" fill="#f8fafc"/><circle cx="536" cy="100" r="48" fill="#bbf7d0"/><defs><clipPath id="vn11"><circle cx="476" cy="100" r="48"/></clipPath></defs><circle cx="536" cy="100" r="48" fill="#bbf7d0" clip-path="url(#vn11)"/><circle cx="476" cy="100" r="48" fill="none" stroke="#475569" stroke-width="2"/><circle cx="536" cy="100" r="48" fill="none" stroke="#475569" stroke-width="2"/><text x="456" y="105" text-anchor="middle" font-size="12" fill="#94a3b8">P3</text><text x="506" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P1</text><text x="506" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P2</text><text x="556" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P4</text><text x="506.0" y="170" text-anchor="middle" font-size="12" fill="#334155">3 rows</text><text x="710.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">how='outer'</text><text x="663.2" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">o (left)</text><text x="756.8" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">p (right)</text><circle cx="680" cy="100" r="48" fill="#bbf7d0"/><circle cx="740" cy="100" r="48" fill="#bbf7d0"/><defs><clipPath id="vn12"><circle cx="680" cy="100" r="48"/></clipPath></defs><circle cx="740" cy="100" r="48" fill="#bbf7d0" clip-path="url(#vn12)"/><circle cx="680" cy="100" r="48" fill="none" stroke="#475569" stroke-width="2"/><circle cx="740" cy="100" r="48" fill="none" stroke="#475569" stroke-width="2"/><text x="660" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P3</text><text x="710" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P1</text><text x="710" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P2</text><text x="760" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">P4</text><text x="710.0" y="170" text-anchor="middle" font-size="12" fill="#334155">4 rows</text></svg><div class="cap">The four joins as pictures. Green: the ids that are kept.</div></div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 1</span>What does <code>how="outer"</code> do in <code>pd.merge()</code>?</div>
+    
+    <div class="opts">
+      <button class="opt">Returns only the rows that match in both tables</button>
+      <button class="opt">Returns all rows of the left table only</button>
+      <button class="opt" data-ok>Returns all rows from both tables, with NaN where there is no match</button>
+      <button class="opt">Returns only the rows that do not match</button>
+    </div>
+    <div class="expl"><b>All rows from both tables.</b> Where a row has no match on the other side, the other side's columns are NaN.
+<div class="diag"><svg viewBox="0 0 520 232" xmlns="http://www.w3.org/2000/svg"><text x="260.0" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">how='outer'</text><text x="191.5" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">o (left)</text><text x="328.5" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">p (right)</text><circle cx="216" cy="122" r="70" fill="#bbf7d0"/><circle cx="304" cy="122" r="70" fill="#bbf7d0"/><defs><clipPath id="vn14"><circle cx="216" cy="122" r="70"/></clipPath></defs><circle cx="304" cy="122" r="70" fill="#bbf7d0" clip-path="url(#vn14)"/><circle cx="216" cy="122" r="70" fill="none" stroke="#475569" stroke-width="2"/><circle cx="304" cy="122" r="70" fill="none" stroke="#475569" stroke-width="2"/><text x="187" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">P3</text><text x="260" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">P1</text><text x="260" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">P2</text><text x="333" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">P4</text><text x="260.0" y="214" text-anchor="middle" font-size="13" fill="#334155">4 rows</text></svg><div class="cap">Outer keeps both circles, all of them.</div></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>a = pd.DataFrame({'id': [1, 2, 3],
+                  'x': ['a', 'b', 'c']})
+b = pd.DataFrame({'id': [2, 3, 4],
+                  'y': ['p', 'q', 'r']})
+m = pd.merge(a, b, on='id', how='left')
+print(len(m), m['y'].count())</pre>
+    <div class="opts">
+      <button class="opt"><code>2 2</code></button>
+      <button class="opt" data-ok><code>3 2</code></button>
+      <button class="opt"><code>3 3</code></button>
+      <button class="opt"><code>4 2</code></button>
+    </div>
+    <div class="expl"><b>3 2.</b> A left join keeps all 3 rows of <code>a</code>. Ids 2 and 3 find a match; id 1 does not, so its <code>y</code> is NaN. <code>count()</code> skips the empty cell: 2.
+<div class="diag"><svg viewBox="0 0 620 156" xmlns="http://www.w3.org/2000/svg"><text x="167.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">a (left)</text><rect x="151" y="28" width="30" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="166" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">id</text><rect x="184" y="28" width="22" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="195" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">x</text><rect x="126" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="137.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="151" y="58" width="30" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="166" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="184" y="58" width="22" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="195" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">a</text><rect x="126" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="137.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="151" y="88" width="30" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="166" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="184" y="88" width="22" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="195" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">b</text><rect x="126" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="137.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="151" y="118" width="30" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="166" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="184" y="118" width="22" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="195" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">c</text><text x="228" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="291.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">b (right)</text><rect x="275" y="28" width="30" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="290" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">id</text><rect x="308" y="28" width="22" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="319" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">y</text><rect x="250" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="261.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="275" y="58" width="30" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="290" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="308" y="58" width="22" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="319" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">p</text><rect x="250" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="261.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="275" y="88" width="30" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="290" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="308" y="88" width="22" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="319" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">q</text><rect x="250" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="261.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="275" y="118" width="30" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="290" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><rect x="308" y="118" width="22" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="319" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">r</text><text x="352" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="435.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">how='left'</text><rect x="399" y="28" width="30" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="414" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">id</text><rect x="432" y="28" width="22" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="443" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">x</text><rect x="457" y="28" width="37" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="475.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">y</text><rect x="374" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="385.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="399" y="58" width="30" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="414" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="432" y="58" width="22" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="443" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">a</text><rect x="457" y="58" width="37" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="475.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">NaN</text><rect x="374" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="385.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="399" y="88" width="30" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="414" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="432" y="88" width="22" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="443" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">b</text><rect x="457" y="88" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="475.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">p</text><rect x="374" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="385.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="399" y="118" width="30" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="414" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="432" y="118" width="22" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="443" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">c</text><rect x="457" y="118" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="475.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">q</text></svg><div class="cap">Green: ids found in both. Amber: kept, but with NaN.</div></div></div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> <code>pd.merge(left, right, on=key, how=...)</code> matches rows by a key. <code>inner</code>: both. <code>left</code> / <code>right</code>: all of one side. <code>outer</code>: everything. No match means NaN.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> choosing the join is choosing which rows you are willing to lose. Decide that before you merge.</div>
+</section>
+
+<section class="step" data-nav="Our join" data-tag="Merging">
+  <h2>Which join for our case? A left join</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> one table: every order, with its product's category, price and rating.</div></div>
+  <ul class="b"><li>Our left table is <code>orders</code>: we want <b>every order</b>. The right table, <code>products</code>, adds the details. So: <code>how='left'</code>.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>df = pd.merge(orders, products, on='product_id', how='left')
+print(df.shape)
+print(df[['product_id', 'category', 'actual_price']].head(3))</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>orders</code> has 7 columns and <code>products</code> has 10. How many columns will <code>df</code> have?</div></div>
+  <div class="vote">
+    <div class="vopt">17</div>
+    <div class="vopt" data-win>16</div>
+    <div class="vopt">10</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">(1737, 16)
+   product_id               category actual_price
+0  B07JW9H4J1  Computers&amp;Accessories       ₹1,099
+1  B07JW9H4J1  Computers&amp;Accessories       ₹1,099
+2  B07JW9H4J1  Computers&amp;Accessories       ₹1,099</div>
+    <ul class="b">
+      <li><b>16 columns</b>: 7 + 10, but the key <code>product_id</code> appears only once.</li>
+      <li>Each order row now carries its category and price. This table, <code>df</code>, is what we analyse for the rest of the class.</li>
+      <li>Look at the rows: <b>1,737</b>, not 1,465. The next step explains why.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li>If the key has a <b>different name</b> in each table, name both: <code>left_on</code> and <code>right_on</code>. The join type is still <code>how</code>.</li></ul>
+  <pre class="py" data-file="example" data-wide># if products called its key 'id'
+pd.merge(orders, products,
+         left_on='product_id', right_on='id',
+         how='left')</pre>
+  <ul class="b"><li><b>No <code>how</code> in the line?</b> Then Pandas uses <code>how='inner'</code>. That is the default.</li><li>Always write <code>how</code>. Then nobody has to guess which rows were dropped.</li></ul>
+  <div class="take biz"><b class="who">Why the business needs this:</b> from now on one table answers the questions: which categories, at what price, with what rating.</div>
+</section>
+
+<section class="step" data-nav="Why 1,737" data-tag="Merging">
+  <h2>Why 1,737 rows? A key that repeats</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A careful analyst:</b> we had 1,465 orders. Why does the merged table have 1,737 rows?</div></div>
+  <ul class="b"><li>A merge pairs each order row with <b>every</b> product row that has the <b>same key</b>.</li><li><b>Each line below is one pair. One pair is one row of the result.</b></li></ul>
+  <div class="diag"><svg viewBox="0 0 836 156" xmlns="http://www.w3.org/2000/svg"><text x="136.0" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1 × 1</text><text x="47.0" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">orders</text><text x="202.0" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">products</text><line x1="84" y1="65" x2="142" y2="65" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><rect x="10" y="50.0" width="74" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="47" y="69.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · 2</text><rect x="142" y="50.0" width="120" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="202" y="69.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · Cable</text><text x="136.0" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1 row</text><text x="418.0" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2 × 1</text><text x="329.0" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">orders</text><text x="484.0" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">products</text><line x1="366" y1="65" x2="424" y2="84" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><line x1="366" y1="103" x2="424" y2="84" stroke="#d97706" stroke-width="3" stroke-linecap="round"/><rect x="292" y="50.0" width="74" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="329" y="69.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · 2</text><rect x="292" y="88.0" width="74" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="329" y="107.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · 3</text><rect x="424" y="69.0" width="120" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="484" y="88.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · Cable</text><text x="418.0" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2 rows</text><text x="700.0" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1 × 2</text><text x="611.0" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">orders</text><text x="766.0" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">products</text><line x1="648" y1="84" x2="706" y2="65" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><line x1="648" y1="84" x2="706" y2="103" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><rect x="574" y="69.0" width="74" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="611" y="88.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · 2</text><rect x="706" y="50.0" width="120" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="766" y="69.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · Cable</text><rect x="706" y="88.0" width="120" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="766" y="107.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · Cable 1m</text><text x="700.0" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2 rows</text></svg><div class="cap">Left: one order, one product. Middle: P1 ordered twice. Right: P1 listed twice in the catalogue, by mistake.</div></div>
+  <ul class="b" data-brk><li>Left and middle are fine: <b>one row per order</b>.</li><li>Right is the problem: <b>one order became two rows</b>, because the catalogue has P1 twice.</li></ul>
+  <ul class="b" data-brk><li>Now both: P1 is ordered twice <b>and</b> listed twice.</li></ul>
+  <pre class="py" data-file="merge.py" data-wide>o2 = pd.DataFrame({'product_id': ['P1', 'P1'],
+                   'qty': [2, 3]})
+p2 = pd.DataFrame({'product_id': ['P1', 'P1'],
+                   'name': ['Cable', 'Cable 1m']})
+print(pd.merge(o2, p2, on='product_id', how='left'))</pre>
+  <div class="ask"><span class="ic">✋</span><div>2 order rows for P1 and 2 product rows for P1. How many rows after the merge?</div></div>
+  <div class="vote">
+    <div class="vopt">2</div>
+    <div class="vopt">3</div>
+    <div class="vopt" data-win>4</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">  product_id  qty      name
+0         P1    2     Cable
+1         P1    2  Cable 1m
+2         P1    3     Cable
+3         P1    3  Cable 1m</div>
+    <ul class="b">
+      <li><b>4 rows</b>: 2 × 2. Each of the 2 orders is paired with <b>both</b> product rows.</li>
+      <li>We had 2 orders. The table now says 4.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 520 156" xmlns="http://www.w3.org/2000/svg"><text x="260.0" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">2 × 2</text><text x="171.0" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">orders</text><text x="326.0" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">products</text><line x1="208" y1="65" x2="266" y2="65" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><line x1="208" y1="65" x2="266" y2="103" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><line x1="208" y1="103" x2="266" y2="65" stroke="#d97706" stroke-width="3" stroke-linecap="round"/><line x1="208" y1="103" x2="266" y2="103" stroke="#d97706" stroke-width="3" stroke-linecap="round"/><rect x="134" y="50.0" width="74" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="171" y="69.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · 2</text><rect x="134" y="88.0" width="74" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="171" y="107.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · 3</text><rect x="266" y="50.0" width="120" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="326" y="69.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · Cable</text><rect x="266" y="88.0" width="120" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="326" y="107.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1 · Cable 1m</text><text x="260.0" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">4 lines = 4 rows</text></svg><div class="cap">Green lines: the first order meets both product rows. Amber lines: the second order does the same.</div></div>
+  <div class="diag" data-brk><svg viewBox="0 0 760 186" xmlns="http://www.w3.org/2000/svg"><text x="125.0" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">o2</text><rect x="71" y="58" width="90" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="116" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">product_id</text><rect x="164" y="58" width="37" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="182.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">qty</text><rect x="46" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="57.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="71" y="88" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="116" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="164" y="88" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="182.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="46" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="57.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="71" y="118" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="116" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="164" y="118" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="182.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><text x="222" y="100.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text><text x="342.0" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">p2</text><rect x="269" y="58" width="90" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="314" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">product_id</text><rect x="362" y="58" width="75" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="399.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">name</text><rect x="244" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="255.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="269" y="88" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="314" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="362" y="88" width="75" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="399.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cable</text><rect x="244" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="255.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="269" y="118" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="314" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="362" y="118" width="75" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="399.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cable 1m</text><text x="460" y="100.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">=</text><text x="600.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">the merge: 4 rows</text><rect x="507" y="28" width="90" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="552" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">product_id</text><rect x="600" y="28" width="37" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="618.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">qty</text><rect x="640" y="28" width="75" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="677.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">name</text><rect x="482" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="493.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="507" y="58" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="552" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="600" y="58" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="640" y="58" width="75" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="677.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cable</text><rect x="482" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="493.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="507" y="88" width="90" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="552" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="600" y="88" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="618.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="640" y="88" width="75" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="677.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cable 1m</text><rect x="482" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="493.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="507" y="118" width="90" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="552" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="600" y="118" width="37" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="618.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="640" y="118" width="75" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="677.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cable</text><rect x="482" y="148" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="493.0" y="166.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="507" y="148" width="90" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="552" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">P1</text><rect x="600" y="148" width="37" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="618.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="640" y="148" width="75" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="677.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Cable 1m</text></svg><div class="cap">White rows: from the order with qty 2. Amber rows: from the order with qty 3. Each order appears twice.</div></div>
+  <ul class="b" data-brk><li><b>The rule</b>: an id that appears <b>a</b> times on the left and <b>b</b> times on the right gives <b>a × b</b> rows.</li></ul>
+  <ul class="b" data-brk><li>Now our files. <code>duplicated()</code> is from last class: True for a value that repeats an earlier one.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>print(orders['product_id'].duplicated().sum())
+print(products['product_id'].duplicated().sum())</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">114
+114</div>
+    <ul class="b">
+      <li>114 rows of <code>orders</code> and 114 rows of <code>products</code> repeat an earlier <code>product_id</code>.</li>
+      <li>So some ids are in <b>both</b> files more than once. Those are the ids that multiply.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>How 1,465 becomes 1,737.</b> Say the number of rows, then click the cell.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>A product id appears</th><th>How many ids</th><th>Rows after the merge</th></tr>
+    <tr><td>once in each file</td><td>1,259</td><td>1 × 1 = 1 row each: <b>1,259</b></td></tr>
+    <tr><td>twice in each file</td><td>70</td><td>2 × 2 = 4 rows each: <b>280</b></td></tr>
+    <tr><td>three times in each file</td><td>22</td><td>3 × 3 = 9 rows each: <b>198</b></td></tr>
+    <tr><td><b>in all</b></td><td>1,351 ids</td><td>1,259 + 280 + 198 = <b>1,737</b></td></tr>
+  </table>
+  <div class="take">We keep <code>df</code> as it is today. The habit to keep: <b>before a merge, check the key for repeats</b> with <code>duplicated()</code>.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a merge that quietly adds rows inflates every count and total after it. One line before the merge catches it.</div>
+</section>
+
+<section class="step" data-nav="apply" data-tag="apply">
+  <h2><code>.apply</code>: run your own function on every value</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Marketing:</b> the review titles must be in capital letters for a banner.</div></div>
+  <ul class="b"><li><b>Recall NumPy</b>: a function with <code>if</code> works on <b>one</b> number. <code>np.vectorize</code> ran it on <b>every element</b> of an array.</li><li><b>Pandas has this built in</b>: <code>.apply</code>. Same function, no wrapping.</li></ul>
+  <pre class="py" data-file="apply.py" data-wide>import numpy as np
+
+def tag(r):
+    if r &gt;= 4:
+        return 'good'
+    return 'ok'
+
+arr = np.array([4.5, 3.2, 4.0])
+print(np.vectorize(tag)(arr))    # NumPy
+
+s = pd.Series([4.5, 3.2, 4.0])
+print(s.apply(tag))              # Pandas</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">['good' 'ok' 'good']
+0    good
+1      ok
+2    good
+dtype: object</div>
+    <ul class="b">
+      <li>The <b>same function</b>, the same answers. One value in, one value out, for every value.</li>
+      <li>With an array we first wrapped the function: <code>np.vectorize(tag)</code>. With a Series we just ask: <code>s.apply(tag)</code>.</li>
+      <li>The same warning holds: <b>convenient, not fast</b>. It is still one call per value.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li>So the plan: Pandas has many ready tools. When none fits, write a small Python function for <b>one value</b>, and let <code>.apply</code> run it on <b>every value</b>.</li></ul>
+  <div class="anat"><div class="a"><code>def shout(t):</code><div class="m">our function: it takes one value</div></div><div class="a"><code>return t.upper()</code><div class="m">and gives back one value</div></div><div class="a"><code>titles.apply(shout)</code><div class="m">run shout on each value of the column. No brackets after shout: we hand over the function itself</div></div></div>
+  <pre class="py" data-file="apply.py" data-wide>titles = pd.Series(['good', 'value for money', 'bad'])
+
+def shout(t):
+    return t.upper()
+
+print(titles.apply(shout))</pre>
+  <div class="ask"><span class="ic">✋</span><div>The Series has 3 values. How many times does Pandas call <code>shout</code>?</div></div>
+  <div class="vote">
+    <div class="vopt">Once, with the whole column</div>
+    <div class="vopt" data-win>3 times, once per value</div>
+    <div class="vopt">It depends on the text</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">0               GOOD
+1    VALUE FOR MONEY
+2                BAD
+dtype: object</div>
+    <ul class="b">
+      <li>Three calls: <code>shout('good')</code>, <code>shout('value for money')</code>, <code>shout('bad')</code>. The three answers come back as a new Series.</li>
+      <li>The original <code>titles</code> is not changed.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li>A short way to write a one-line function is <code>lambda</code>: <code>titles.apply(lambda t: t.upper())</code> does the same. "<code>lambda t:</code>" means "a function that takes <code>t</code> and gives back...".</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>s = pd.Series([2, 5, 10])
+
+def double(x):
+    return x * 2
+
+print(s.apply(double).sum())</pre>
+    <div class="opts">
+      <button class="opt" data-ok><code>34</code></button>
+      <button class="opt"><code>17</code></button>
+      <button class="opt"><code>[4, 10, 20]</code></button>
+      <button class="opt">An error</button>
+    </div>
+    <div class="expl"><b>34.</b> <code>double</code> runs on each value: 2, 5, 10 become 4, 10, 20. Then <code>.sum()</code> adds them: 34.
+<div class="diag"><svg viewBox="0 0 460 156" xmlns="http://www.w3.org/2000/svg"><text x="163.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">s</text><rect x="141" y="28" width="67" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="174.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">(value)</text><rect x="116" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="127.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="141" y="58" width="67" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="174.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="116" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="127.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="141" y="88" width="67" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="174.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="116" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="127.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="141" y="118" width="67" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="174.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><text x="230" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="299.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">s.apply(double)</text><rect x="277" y="28" width="67" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="310.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">(value)</text><rect x="252" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="263.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="277" y="58" width="67" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="310.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><rect x="252" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="263.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="277" y="88" width="67" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="310.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="252" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="263.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="277" y="118" width="67" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="310.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20</text></svg><div class="cap">The function runs once on every value.</div></div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> every business has its own rules: a price format, a label, a score. <code>.apply</code> runs any rule you can write in Python on a whole column.</div>
+</section>
+
+<section class="step" data-nav="Clean the prices" data-tag="apply">
+  <h2>Clean the prices with <code>.apply</code></h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> what is the average price of what we sell? The prices are text: <code>₹1,099</code>.</div></div>
+  <ul class="b"><li><b>Last class's way</b>: cut the text with <code>.str[...]</code>, then <code>pd.to_numeric(..., errors='coerce')</code>. Try it here.</li></ul>
+  <div class="anat"><div class="a"><code>p.str[1:]</code><div class="m">a slice on every text: from position 1 to the end. It drops the ₹</div></div><div class="a"><code>pd.to_numeric(cut, errors='coerce')</code><div class="m">text to numbers; what cannot convert becomes NaN</div></div></div>
+  <pre class="py" data-file="apply.py" data-wide>p = products['actual_price']
+cut = p.str[1:]            # drop the first character
+nums = pd.to_numeric(cut, errors='coerce')
+print(cut.head(3))
+print(nums.head(3))
+print(p.count(), nums.count())</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>₹1,099</code> loses its ₹ and becomes <code>1,099</code>. What does <code>pd.to_numeric</code> make of it?</div></div>
+  <div class="vote">
+    <div class="vopt"><code>1099.0</code></div>
+    <div class="vopt"><code>1.099</code></div>
+    <div class="vopt" data-win><code>NaN</code></div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">0    1,099
+1      349
+2    1,899
+Name: actual_price, dtype: object
+0      NaN
+1    349.0
+2      NaN
+Name: actual_price, dtype: float64
+1457 529</div>
+    <ul class="b">
+      <li><b>NaN.</b> The comma is still there, so <code>1,099</code> is not a number. <code>errors='coerce'</code> turns it into NaN <b>without a word</b>.</li>
+      <li><b>1,457 prices went in. Only 529 numbers came out.</b> Every price of ₹1,000 or more is lost: 928 of them.</li>
+      <li><b>The flaw</b>: a slice cuts by <b>position</b>. The ₹ is always first. The comma is in the middle, at a different place each time.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li>We need a rule that says <b>what</b> to remove, not <b>where</b>. That is a small Python function for <b>one</b> price. Then <code>.apply</code> runs it on the column.</li></ul>
+  <div class="anat"><div class="a"><code>str(price)</code><div class="m">make sure it is text</div></div><div class="a"><code>.replace('₹', '')</code><div class="m">remove the rupee sign</div></div><div class="a"><code>.replace(',', '')</code><div class="m">remove the comma</div></div><div class="a"><code>float(price)</code><div class="m">turn the text '1099' into the number 1099.0</div></div></div>
+  <pre class="py" data-file="apply.py" data-wide>def to_number(price):
+    price = str(price).replace('₹', '').replace(',', '')
+    return float(price)
+
+print(to_number('₹1,099'))</pre>
+  <div class="ask"><span class="ic">✋</span><div>What does <code>to_number('₹1,099')</code> give back?</div></div>
+  <div class="vote">
+    <div class="vopt">The text '1099'</div>
+    <div class="vopt" data-win>The number 1099.0</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">1099.0</div>
+    <ul class="b">
+      <li><code>'₹1,099'</code> → <code>'1,099'</code> → <code>'1099'</code> → <code>1099.0</code>. A number.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 560 156" xmlns="http://www.w3.org/2000/svg"><text x="194.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">before: text</text><rect x="153" y="28" width="105" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="205.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">actual_price</text><rect x="128" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="139.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="153" y="58" width="105" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="205.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">₹1,099</text><rect x="128" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="139.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="153" y="88" width="105" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="205.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">₹349</text><rect x="128" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="139.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="153" y="118" width="105" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="205.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">₹1,899</text><text x="280" y="85.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="368.5" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">after .apply(to_number)</text><rect x="327" y="28" width="105" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="379.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">actual_price</text><rect x="302" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="313.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="327" y="58" width="105" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="379.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1099.0</text><rect x="302" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="313.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="327" y="88" width="105" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="379.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">349.0</text><rect x="302" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="313.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="327" y="118" width="105" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="379.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1899.0</text></svg><div class="cap">The function runs once on every cell of the column.</div></div>
+  <pre class="py" data-file="amazon.py" data-wide>df['actual_price'] = df['actual_price'].apply(to_number)
+df['discounted_price'] = df['discounted_price'].apply(to_number)
+print(df[['actual_price', 'discounted_price']].head(3))
+print(df['actual_price'].mean().round(1))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">   actual_price  discounted_price
+0        1099.0             399.0
+1        1099.0             399.0
+2        1099.0             399.0
+4961.6</div>
+    <ul class="b">
+      <li>Both price columns are numbers now. We assign the result back to the same column name to keep it.</li>
+      <li>The average actual price is about ₹4,962.</li>
+      <li>Run this cell <b>once</b>. The prices are numbers after it; running it again changes nothing, but restart from the merge if you see an error.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> as text, a price cannot be averaged, sorted or compared. One small function and one <code>.apply</code> make the whole column usable.</div>
+</section>
+
+<section class="step" data-nav="Reading axis" data-tag="apply">
+  <h2><code>axis</code>: which way do we travel?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> one number for each product, made from two of its columns. Which way must Pandas go through the table?</div></div>
+  <ul class="b"><li><b><code>axis</code> is a direction of travel.</b> It does not mean "rows" or "columns".</li><li><code>axis=0</code>: travel <b>down</b> ↓, from row to row.</li><li><code>axis=1</code>: travel <b>across</b> →, from column to column.</li></ul>
+  <pre class="py" data-file="axis.py" data-wide>t = pd.DataFrame({'mon': [1, 2], 'tue': [10, 20]})
+print(t.sum(axis=0))
+print(t.sum(axis=1))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Two shops, two days of sales. Which line gives one total <b>per shop</b> (per row)?</div></div>
+  <div class="vote">
+    <div class="vopt"><code>t.sum(axis=0)</code></div>
+    <div class="vopt" data-win><code>t.sum(axis=1)</code></div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">mon     3
+tue    30
+dtype: int64
+0    11
+1    22
+dtype: int64</div>
+    <ul class="b">
+      <li><code>axis=0</code>: down each column. One total per <b>column</b>: mon 3, tue 30.</li>
+      <li><code>axis=1</code>: across each row. One total per <b>row</b>: 11 and 22.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 680 214" xmlns="http://www.w3.org/2000/svg"><text x="170" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">axis=0: travel down ↓</text><rect x="90" y="36" width="62" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="121" y="55.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">mon</text><rect x="156" y="36" width="62" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="187" y="55.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">tue</text><rect x="60" y="70" width="26" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="73.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="90" y="70" width="62" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="121" y="89.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="156" y="70" width="62" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="187" y="89.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="60" y="104" width="26" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="73.0" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="90" y="104" width="62" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="121" y="123.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="156" y="104" width="62" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="187" y="123.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">20</text><line x1="121.0" y1="72" x2="121.0" y2="142" stroke="#16a34a" stroke-width="5" stroke-opacity=".45" stroke-linecap="round"/><polygon points="114.0,141 128.0,141 121.0,150" fill="#16a34a" fill-opacity=".8"/><rect x="90" y="152" width="62" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="121" y="171.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">3</text><line x1="187.0" y1="72" x2="187.0" y2="142" stroke="#16a34a" stroke-width="5" stroke-opacity=".45" stroke-linecap="round"/><polygon points="180.0,141 194.0,141 187.0,150" fill="#16a34a" fill-opacity=".8"/><rect x="156" y="152" width="62" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="187" y="171.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">30</text><text x="170" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">one answer per column</text><text x="510" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">axis=1: travel across →</text><rect x="430" y="36" width="62" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="461" y="55.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">mon</text><rect x="496" y="36" width="62" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="527" y="55.5" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">tue</text><rect x="400" y="70" width="26" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="413.0" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="430" y="70" width="62" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="461" y="89.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="496" y="70" width="62" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="527" y="89.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="400" y="104" width="26" height="30" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="413.0" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="430" y="104" width="62" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="461" y="123.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="496" y="104" width="62" height="30" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="527" y="123.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">20</text><line x1="432" y1="85.0" x2="578" y2="85.0" stroke="#16a34a" stroke-width="5" stroke-opacity=".45" stroke-linecap="round"/><polygon points="577,78.0 577,92.0 586,85.0" fill="#16a34a" fill-opacity=".8"/><rect x="588" y="70" width="62" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="619" y="89.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">11</text><line x1="432" y1="119.0" x2="578" y2="119.0" stroke="#16a34a" stroke-width="5" stroke-opacity=".45" stroke-linecap="round"/><polygon points="577,112.0 577,126.0 586,119.0" fill="#16a34a" fill-opacity=".8"/><rect x="588" y="104" width="62" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="619" y="123.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">22</text><text x="510" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">one answer per row</text></svg><div class="cap">Green arrows: the way Pandas travels. Green boxes: the answers.</div></div>
+  <ul class="b" data-brk><li><b>The catch</b>: with <code>axis=1</code> the travel is <b>along the columns</b>, but the answers come <b>one per row</b>.</li><li>So do not ask "rows or columns?". Ask: <b>"down or across?"</b></li></ul>
+  <ul class="b" data-brk><li><b>Read it the same way everywhere.</b> Say what you get, then click the cell.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The code</th><th>Travel</th><th>What you get</th></tr>
+    <tr><td><code>t.sum(axis=0)</code></td><td>down ↓ each column</td><td>one total per column</td></tr>
+    <tr><td><code>t.sum(axis=1)</code></td><td>across → each row</td><td>one total per row</td></tr>
+    <tr><td><code>pd.concat([a, b], axis=0)</code></td><td>down ↓</td><td><code>b</code> goes below <code>a</code>: more rows</td></tr>
+    <tr><td><code>pd.concat([a, b], axis=1)</code></td><td>across →</td><td><code>b</code> goes beside <code>a</code>: more columns</td></tr>
+    <tr><td><code>t.apply(f, axis=1)</code></td><td>across →</td><td><code>f</code> gets one row at a time: one answer per row</td></tr>
+  </table>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a discount uses two columns of the same product. That is a trip <b>across</b> one row: <code>axis=1</code>.</div>
+</section>
+
+<section class="step" data-nav="apply on rows" data-tag="apply">
+  <h2><code>.apply</code> with <code>axis=1</code>: a function that needs the whole row</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> how many percent off is each product? That needs two columns: the actual price and the discounted price.</div></div>
+  <ul class="b"><li>A discount needs <b>two values from the same row</b>. So the function takes a whole <b>row</b>.</li><li><code>axis=1</code>: travel <b>across</b> →. <code>.apply</code> hands the function <b>one row at a time</b>.</li></ul>
+  <div class="anat"><div class="a"><code>def discount_percent(row):</code><div class="m">row is one row of the table (a Series)</div></div><div class="a"><code>row['actual_price']</code><div class="m">take one value from that row, by column name</div></div><div class="a"><code>tiny.apply(..., axis=1)</code><div class="m">axis=1: across. The function is called once for each row</div></div></div>
+  <pre class="py" data-file="apply.py" data-wide>tiny = pd.DataFrame({'actual_price': [1000.0, 500.0],
+                     'discounted_price': [800.0, 250.0]})
+
+def discount_percent(row):
+    saved = row['actual_price'] - row['discounted_price']
+    return saved / row['actual_price'] * 100
+
+print(tiny.apply(discount_percent, axis=1))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Row 0: actual price 1000, discounted price 800. What discount, in percent?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>20.0</div>
+    <div class="vopt">80.0</div>
+    <div class="vopt">200.0</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">0    20.0
+1    50.0
+dtype: float64</div>
+    <ul class="b">
+      <li>Row 0: saved 200 out of 1000: 20%. Row 1: saved 250 out of 500: 50%.</li>
+      <li>One answer per row, as a Series.</li>
+    </ul>
+    
+  </div>
+  <pre class="py" data-file="amazon.py" data-wide>df['calculated_discount'] = df.apply(discount_percent, axis=1)
+print(df[['actual_price', 'discounted_price',
+          'calculated_discount']].head(3))
+print(df['calculated_discount'].mean().round(1))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">   actual_price  discounted_price  calculated_discount
+0        1099.0             399.0            63.694268
+1        1099.0             399.0            63.694268
+2        1099.0             399.0            63.694268
+49.6</div>
+    <ul class="b">
+      <li>The first product: ₹1,099 down to ₹399. That is about 63.7% off.</li>
+      <li>Across all rows the average discount is <b>49.6%</b>: on this store a "normal" price is half the printed one.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 2</span>Which is the most accurate description of <code>.apply()</code> with <code>axis=1</code>?</div>
+    
+    <div class="opts">
+      <button class="opt">It runs the function once on the whole table</button>
+      <button class="opt" data-ok>It calls the function once per row, passing the whole row as a Series</button>
+      <button class="opt">It calls the function once per column</button>
+      <button class="opt">It changes the table in place and gives back nothing</button>
+    </div>
+    <div class="expl"><b>Once per row, with the row as a Series.</b> Inside the function, <code>row['actual_price']</code> picks a value by column name. Without <code>axis=1</code>, <code>.apply</code> on a table goes column by column.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> many business numbers combine several facts about one item: price and cost, votes and rating. A row function computes them for every item.</div>
+</section>
+
+<section class="step" data-nav="Show me 3 ways" data-tag="apply">
+  <h2>AI moment: "show me 3 ways"</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A curious analyst:</b> the row-by-row version works. Is there a simpler or faster way?</div></div>
+  <div class="ai"><b>AI moment:</b> in Pandas there is almost always more than one way. Ask for alternatives, then <b>run them and compare</b> the results yourself.<div class="pr">"I calculated a discount percentage with df.apply(discount_percent, axis=1). Show me 3 other ways to get the same result in Pandas. For each, one line on when to prefer it."</div></div>
+  <ul class="b" data-brk><li>One answer it will give is the <b>column maths</b> you already know from NumPy:</li></ul>
+  <pre class="py" data-file="apply.py" data-wide>fast = ((df['actual_price'] - df['discounted_price'])
+        / df['actual_price'] * 100)
+print(fast.head(3))
+print(fast.mean().round(1))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Same columns, no function, no <code>axis=1</code>. Will the numbers be the same?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>Yes, the same</div>
+    <div class="vopt">No, slightly different</div>
+    <div class="vopt">An error</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">0    63.694268
+1    63.694268
+2    63.694268
+dtype: float64
+49.6</div>
+    <ul class="b">
+      <li>The same: 63.694268 for the first rows, 49.6 on average.</li>
+      <li>Maths on whole columns is <b>shorter and much faster</b> than a row function. Prefer it when the rule is plain arithmetic.</li>
+      <li>Keep <code>.apply</code> for rules that need Python: <code>if</code> / <code>else</code>, text handling, several steps.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> an assistant can list options in seconds. Deciding which one is right, by running and comparing, stays your job.</div>
+</section>
+
+<section class="step" data-nav="apply on columns" data-tag="apply">
+  <h2><code>.apply</code> on whole columns, with several functions</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The customer experience team:</b> the best rating, and the smallest number of ratings, in one small table.</div></div>
+  <ul class="b"><li>Without <code>axis=1</code>, <code>.apply</code> on a table hands each <b>whole column</b> to the function. Give it a list of functions and it runs each one on each column.</li></ul>
+  <pre class="py" data-file="apply.py" data-wide>def max_rating(series):
+    return series.max()
+
+def min_rating_count(series):
+    return series.min()
+
+cols = products[['rating', 'rating_count']]
+print(cols.apply([max_rating, min_rating_count]))</pre>
+  <div class="ask"><span class="ic">✋</span><div>2 columns and 2 functions. How big is the result?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>2 rows, 2 columns</div>
+    <div class="vopt">1 number</div>
+    <div class="vopt">1,465 rows</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">                  rating  rating_count
+max_rating           5.0      426973.0
+min_rating_count     2.0           2.0</div>
+    <ul class="b">
+      <li>One row per function, one column per column: a 2 by 2 table.</li>
+      <li>Read a cell: the row <code>max_rating</code> under <code>rating</code> is the best rating, 5.0. The row <code>min_rating_count</code> under <code>rating_count</code> is the fewest ratings, 2.</li>
+      <li>It is the same idea as <code>.agg(['max', 'min'])</code> from last class, with our own functions.</li>
+    </ul>
+    
+  </div>
+  <div class="take blk"><b>Block recap:</b> <code>.apply(f)</code> on a column: <code>f</code> gets one value at a time. On a table with <code>axis=1</code>: one row at a time. On a table without it: one column at a time.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> when a ready summary does not exist, your own function can be the summary.</div>
+</section>
+
+<section class="step" data-nav="groupby" data-tag="groupby">
+  <h2><code>groupby</code>: split, apply, combine</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> not one total for the whole store. One total <b>per category</b>.</div></div>
+  <ul class="b"><li><code>groupby</code> does three things, in this order:</li></ul>
+  <ol style="margin:.5rem 0 .5rem 1.6rem;padding-left:0"><li><b>Split</b>: put the rows with the same key together, in groups.</li><li><b>Apply</b>: work out one answer for each group (a sum, an average, a count).</li><li><b>Combine</b>: put the answers in one small table, one row per group.</li></ol>
+  <pre class="py" data-file="groupby.py" data-wide>t = pd.DataFrame({'key': ['A', 'B', 'C', 'A', 'B', 'C'],
+                  'value': [1, 2, 3, 4, 5, 6]})
+
+print(t.groupby('key')['value'].sum())</pre>
+  <div class="ask"><span class="ic">✋</span><div>The A rows hold 1 and 4. What is the sum for A?</div></div>
+  <div class="vote">
+    <div class="vopt">4</div>
+    <div class="vopt" data-win>5</div>
+    <div class="vopt">21</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">key
+A    5
+B    7
+C    9
+Name: value, dtype: int64</div>
+    <ul class="b">
+      <li>A: 1 + 4 = 5. B: 2 + 5 = 7. C: 3 + 6 = 9.</li>
+      <li>The keys A, B, C became the labels of the result: one row per group.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg"><text x="105" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1. the table</text><rect x="30" y="34" width="74" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="67" y="52" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">key</text><rect x="108" y="34" width="74" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="145" y="52" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">value</text><rect x="30" y="64" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="82" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">A</text><rect x="108" y="64" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="82" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1</text><rect x="30" y="94" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="67" y="112" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">B</text><rect x="108" y="94" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="145" y="112" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2</text><rect x="30" y="124" width="74" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="67" y="142" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">C</text><rect x="108" y="124" width="74" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="145" y="142" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">3</text><rect x="30" y="154" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="172" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">A</text><rect x="108" y="154" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="172" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">4</text><rect x="30" y="184" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="67" y="202" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">B</text><rect x="108" y="184" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="145" y="202" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">5</text><rect x="30" y="214" width="74" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="67" y="232" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">C</text><rect x="108" y="214" width="74" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="145" y="232" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">6</text><text x="345" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. split into groups</text><text x="580" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. sum of each group</text><rect x="250" y="34" width="190" height="60" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="264" y="69.0" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">A:</text><text x="360" y="69.0" text-anchor="middle" font-size="13" fill="#0f172a">1,  4</text><text x="465" y="70.0" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">→</text><rect x="500" y="49.0" width="160" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="580" y="68.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">A   5</text><rect x="250" y="104" width="190" height="60" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="264" y="139.0" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">B:</text><text x="360" y="139.0" text-anchor="middle" font-size="13" fill="#0f172a">2,  5</text><text x="465" y="140.0" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">→</text><rect x="500" y="119.0" width="160" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="580" y="138.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">B   7</text><rect x="250" y="174" width="190" height="60" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="264" y="209.0" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">C:</text><text x="360" y="209.0" text-anchor="middle" font-size="13" fill="#0f172a">3,  6</text><text x="465" y="210.0" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">→</text><rect x="500" y="189.0" width="160" height="30" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="580" y="208.5" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">C   9</text></svg><div class="cap">Same colour, same group. Each group gives one answer.</div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a manager never asks about "all rows". The questions are per category, per city, per month. That is a groupby.</div>
+</section>
+
+<section class="step" data-nav="Read a groupby" data-tag="groupby">
+  <h2>Reading a groupby line, piece by piece</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> the average discount of each category, on five products.</div></div>
+  <ul class="b"><li>Read the line from left to right: it is the three steps.</li></ul>
+  <div class="anat"><div class="a"><code>s.groupby('category')</code><div class="m">1. split: one group per category</div></div><div class="a"><code>['discount']</code><div class="m">2. from each group, take this column</div></div><div class="a"><code>.mean()</code><div class="m">3. one average per group, then combine</div></div></div>
+  <pre class="py" data-file="groupby.py" data-wide>s = pd.DataFrame({
+    'category': ['Books', 'Toys', 'Books', 'Toys', 'Books'],
+    'discount': [10, 30, 20, 50, 30]})
+
+print(s.groupby('category')['discount'].mean())</pre>
+  <div class="ask"><span class="ic">✋</span><div>Books has discounts 10, 20 and 30. What is its average?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>20.0</div>
+    <div class="vopt">30.0</div>
+    <div class="vopt">60.0</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">category
+Books    20.0
+Toys     40.0
+Name: discount, dtype: float64</div>
+    <ul class="b">
+      <li>Books: (10 + 20 + 30) / 3 = 20. Toys: (30 + 50) / 2 = 40.</li>
+      <li>The column you group <b>by</b> goes inside <code>groupby( )</code>. The column you want an answer <b>about</b> goes in the square brackets.</li>
+    </ul>
+    
+  </div>
+  <div class="diag" data-brk><svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg"><text x="105" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1. the table</text><rect x="30" y="34" width="74" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="67" y="52" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">category</text><rect x="108" y="34" width="74" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="145" y="52" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">discount</text><rect x="30" y="64" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="82" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Books</text><rect x="108" y="64" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="82" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="30" y="94" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="67" y="112" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Toys</text><rect x="108" y="94" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="145" y="112" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="30" y="124" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="142" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Books</text><rect x="108" y="124" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="142" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20</text><rect x="30" y="154" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="67" y="172" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Toys</text><rect x="108" y="154" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="145" y="172" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50</text><rect x="30" y="184" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="202" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Books</text><rect x="108" y="184" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="202" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><text x="345" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. split into groups</text><text x="580" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. mean of each group</text><rect x="250" y="34" width="190" height="75" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="264" y="76.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Books:</text><text x="360" y="76.5" text-anchor="middle" font-size="13" fill="#0f172a">10,  20,  30</text><text x="465" y="77.5" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">→</text><rect x="500" y="56.5" width="160" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="580" y="76" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">Books   20.0</text><rect x="250" y="119" width="190" height="75" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="264" y="161.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Toys:</text><text x="360" y="161.5" text-anchor="middle" font-size="13" fill="#0f172a">30,  50</text><text x="465" y="162.5" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">→</text><rect x="500" y="141.5" width="160" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="580" y="161" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">Toys   40.0</text></svg><div class="cap">Two categories, two groups, two averages.</div></div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 3</span>What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>q = pd.DataFrame({
+    'city': ['Pune', 'Delhi', 'Pune', 'Delhi', 'Pune'],
+    'sales': [10, 40, 30, 20, 50]})
+print(q.groupby('city')['sales'].sum())</pre>
+    <div class="opts">
+      <button class="opt"><code>Delhi 30, Pune 30</code></button>
+      <button class="opt"><code>Delhi 2, Pune 3</code></button>
+      <button class="opt"><code>150</code></button>
+      <button class="opt" data-ok><code>Delhi 60, Pune 90</code></button>
+    </div>
+    <div class="expl"><b>Delhi 60, Pune 90.</b> Split by city: Delhi has 40 and 20, Pune has 10, 30 and 50. Then <code>sum()</code> of each group: 60 and 90. (30 and 30 would be the averages; 2 and 3 the counts.)
+<div class="diag"><svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg"><text x="105" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1. the table</text><rect x="30" y="34" width="74" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="67" y="52" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">city</text><rect x="108" y="34" width="74" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="145" y="52" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">sales</text><rect x="30" y="64" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="82" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="108" y="64" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="82" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="30" y="94" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="67" y="112" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Delhi</text><rect x="108" y="94" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="145" y="112" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="30" y="124" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="142" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="108" y="124" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="142" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="30" y="154" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="67" y="172" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Delhi</text><rect x="108" y="154" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="145" y="172" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20</text><rect x="30" y="184" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="202" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="108" y="184" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="202" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50</text><text x="345" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. split into groups</text><text x="580" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. sum of each group</text><rect x="250" y="34" width="190" height="75" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="264" y="76.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Pune:</text><text x="360" y="76.5" text-anchor="middle" font-size="13" fill="#0f172a">10,  30,  50</text><text x="465" y="77.5" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">→</text><rect x="500" y="56.5" width="160" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="580" y="76" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">Pune   90</text><rect x="250" y="119" width="190" height="75" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="264" y="161.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Delhi:</text><text x="360" y="161.5" text-anchor="middle" font-size="13" fill="#0f172a">40,  20</text><text x="465" y="162.5" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">→</text><rect x="500" y="141.5" width="160" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="580" y="161" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">Delhi   60</text></svg></div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the line reads like the question: "group by category, take the discount, average it".</div>
+</section>
+
+<section class="step" data-nav="Real groupby" data-tag="groupby">
+  <h2>On the real data: the average discount of each category</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> which categories give the biggest discounts?</div></div>
+  <pre class="py" data-file="amazon.py" data-wide>by_cat = df.groupby('category')['calculated_discount'].mean()
+print(by_cat.round(1))</pre>
+  <div class="ask"><span class="ic">✋</span><div>The store-wide average discount was 49.6%. Will every category be close to that?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes, all close to 50%</div>
+    <div class="vopt" data-win>No, some will be far from it</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">category
+Car&amp;Motorbike            41.5
+Computers&amp;Accessories    55.4
+Electronics              52.2
+Health&amp;PersonalCare      52.7
+Home&amp;Kitchen             40.2
+HomeImprovement          57.9
+MusicalInstruments       45.8
+OfficeProducts           12.8
+Toys&amp;Games                0.0
+Name: calculated_discount, dtype: float64</div>
+    <ul class="b">
+      <li>Nine categories, nine averages, from one line.</li>
+      <li>The three big ones: <b>Computers&amp;Accessories 55.4%</b>, <b>Electronics 52.2%</b>, <b>Home&amp;Kitchen 40.2%</b>.</li>
+      <li><code>OfficeProducts</code> is far lower: 12.8%. And <code>Toys&amp;Games</code> shows 0.0. Can we trust that? Next step.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a store-wide average hides the story. Per category, the pricing team sees where discounts are deep and where they are small.</div>
+</section>
+
+<section class="step" data-nav="How many" data-tag="groupby">
+  <h2>How many rows stand behind each average?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> Toys&amp;Games gives 0% discount? Before I act on that: how many products is it?</div></div>
+  <ul class="b"><li><code>.agg([...])</code> gives several answers per group at once. Add <code>count</code> next to <code>mean</code>.</li></ul>
+  <div class="anat"><div class="a"><code>df.groupby('category')</code><div class="m">1. one group per category</div></div><div class="a"><code>['calculated_discount']</code><div class="m">2. the column we ask about</div></div><div class="a"><code>.agg(['mean', 'count'])</code><div class="m">3. two answers per group: the average, and how many values it is made of</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>print(df.groupby('category')['calculated_discount']
+        .agg(['mean', 'count']).round(1))</pre>
+  <div class="ask"><span class="ic">✋</span><div>How many rows do you think <code>Toys&amp;Games</code> has?</div></div>
+  <div class="vote">
+    <div class="vopt">Hundreds</div>
+    <div class="vopt">About 30</div>
+    <div class="vopt" data-win>Just 1</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">                       mean  count
+category                          
+Car&amp;Motorbike          41.5      1
+Computers&amp;Accessories  55.4    641
+Electronics            52.2    586
+Health&amp;PersonalCare    52.7      1
+Home&amp;Kitchen           40.2    439
+HomeImprovement        57.9      2
+MusicalInstruments     45.8      2
+OfficeProducts         12.8     30
+Toys&amp;Games              0.0      1</div>
+    <ul class="b">
+      <li><b>One.</b> The "0% for Toys&amp;Games" is a single product. Five categories have only 1 or 2 rows.</li>
+      <li>Only four categories have enough rows to compare: Computers&amp;Accessories (641), Electronics (586), Home&amp;Kitchen (439), OfficeProducts (30).</li>
+      <li>So the real finding: <b>OfficeProducts discounts are small (12.8%); the three big categories are at 40% to 55%.</b></li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li>You can also group by <b>two</b> columns with a list: <code>df.groupby(['category', 'product_name'])</code> makes one group per pair.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>q = pd.DataFrame({
+    'city': ['Pune', 'Delhi', 'Pune', 'Delhi', 'Pune'],
+    'sales': [10, 40, 30, 20, 50]})
+print(q.groupby('city')['sales'].count())</pre>
+    <div class="opts">
+      <button class="opt"><code>Delhi 60, Pune 90</code></button>
+      <button class="opt"><code>Delhi 30, Pune 30</code></button>
+      <button class="opt"><code>5</code></button>
+      <button class="opt" data-ok><code>Delhi 2, Pune 3</code></button>
+    </div>
+    <div class="expl"><b>Delhi 2, Pune 3.</b> <code>count()</code> says how many values each group has: Delhi appears twice, Pune three times. It does not add the sales.
+<div class="diag"><svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg"><text x="105" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1. the table</text><rect x="30" y="34" width="74" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="67" y="52" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">city</text><rect x="108" y="34" width="74" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="145" y="52" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">sales</text><rect x="30" y="64" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="82" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="108" y="64" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="82" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="30" y="94" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="67" y="112" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Delhi</text><rect x="108" y="94" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="145" y="112" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">40</text><rect x="30" y="124" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="142" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="108" y="124" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="142" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="30" y="154" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="67" y="172" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Delhi</text><rect x="108" y="154" width="74" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="145" y="172" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20</text><rect x="30" y="184" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="67" y="202" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="108" y="184" width="74" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="145" y="202" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50</text><text x="345" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. split into groups</text><text x="580" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. count of each group</text><rect x="250" y="34" width="190" height="75" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="264" y="76.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Pune:</text><text x="360" y="76.5" text-anchor="middle" font-size="13" fill="#0f172a">10,  30,  50</text><text x="465" y="77.5" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">→</text><rect x="500" y="56.5" width="160" height="30" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="580" y="76" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">Pune   3</text><rect x="250" y="119" width="190" height="75" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="264" y="161.5" text-anchor="start" font-size="13" font-weight="700" fill="#0f172a">Delhi:</text><text x="360" y="161.5" text-anchor="middle" font-size="13" fill="#0f172a">40,  20</text><text x="465" y="162.5" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">→</text><rect x="500" y="141.5" width="160" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="580" y="161" text-anchor="middle" font-size="13" font-family="Menlo,monospace" fill="#0f172a">Delhi   2</text></svg></div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> an average of one product is not a trend. Always put the count next to the average before you decide anything.</div>
+</section>
+
+<section class="step" data-nav="What comes back" data-tag="groupby">
+  <h2>What does a groupby give back: a Series or a DataFrame?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analytics team:</b> I want to sort the result, or take its top row. What kind of thing is it?</div></div>
+  <pre class="py" data-file="groupby.py" data-wide>r = pd.DataFrame({
+    'region': ['North', 'South', 'North', 'South'],
+    'score': [85, 90, 92, 95],
+    'sales': [200, 250, 210, 260]})
+
+print(r.groupby('region')['score'].mean())
+print(r.groupby('region')[['score', 'sales']].mean())</pre>
+  <div class="ask"><span class="ic">✋</span><div>The first line asks about <b>one</b> column, the second about <b>two</b>. What comes back?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>A Series, then a DataFrame</div>
+    <div class="vopt">A DataFrame both times</div>
+    <div class="vopt">A Series both times</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">region
+North    88.5
+South    92.5
+Name: score, dtype: float64
+        score  sales
+region              
+North    88.5  205.0
+South    92.5  255.0</div>
+    <ul class="b">
+      <li>One column and one answer per group: one labelled list, a <b>Series</b>.</li>
+      <li>Two columns (a list in the brackets): a small table, a <b>DataFrame</b>.</li>
+      <li>Either way the group names (<code>North</code>, <code>South</code>) are the <b>labels</b>. So <code>.loc['North']</code> and <code>sort_values</code> work on the result.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 4</span>You run <code>df.groupby("Region")["Sales"].mean()</code>. Which statement is correct?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>The result is a Series, with the regions as its labels</button>
+      <button class="opt">The result is always a DataFrame</button>
+      <button class="opt">The result keeps the row labels of <code>df</code></button>
+      <button class="opt">A groupby gives the same kind of result whatever you ask</button>
+    </div>
+    <div class="expl"><b>A Series, labelled by region.</b> One column and one function give one value per group. With several columns, or several functions in <code>.agg</code>, the result is a DataFrame.
+</div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> <code>groupby(key)[column].function()</code>: split by the key, take a column, one answer per group. <code>mean</code>, <code>sum</code>, <code>count</code>, or several with <code>.agg</code>. The keys become the labels.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the result of a groupby is itself a small table you can sort, filter and merge. Knowing its shape tells you what you can do next.</div>
+</section>
+
+<section class="step" data-nav="Filter groups" data-tag="groupby">
+  <h2>Keeping only some groups</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The customer experience team:</b> which categories are rated 4 or above on average? And drop the categories that are too small to judge.</div></div>
+  <ul class="b"><li><b>Way 1.</b> The result of a groupby is a Series. Filter it with a mask, as you filter any Series.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>avg = df.groupby('category')['rating'].mean()
+print(avg[avg &gt;= 4].round(2))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">category
+Computers&amp;Accessories    4.16
+Electronics              4.09
+Health&amp;PersonalCare      4.00
+Home&amp;Kitchen             4.05
+HomeImprovement          4.25
+OfficeProducts           4.31
+Toys&amp;Games               4.30
+Name: rating, dtype: float64</div>
+    <ul class="b">
+      <li><code>avg &gt;= 4</code> is True or False for each category; <code>avg[...]</code> keeps the True ones.</li>
+      <li>Seven of the nine categories average 4 or more. Car&amp;Motorbike (3.8) and MusicalInstruments (3.9) do not.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Way 2.</b> <code>.filter</code> on the groups keeps the <b>rows</b> of the groups that pass a test.</li></ul>
+  <div class="anat"><div class="a"><code>df.groupby('category')</code><div class="m">one group per category</div></div><div class="a"><code>.filter(...)</code><div class="m">keep or drop each whole group</div></div><div class="a"><code>lambda g: len(g) &gt;= 30</code><div class="m">the test: g is one group (a small table). True means keep its rows</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>big = df.groupby('category').filter(lambda g: len(g) &gt;= 30)
+print(len(df), len(big))
+print(big['category'].nunique())</pre>
+  <div class="ask"><span class="ic">✋</span><div>The test keeps a category only if it has 30 rows or more. How many categories pass?</div></div>
+  <div class="vote">
+    <div class="vopt">All 9</div>
+    <div class="vopt" data-win>4</div>
+    <div class="vopt">1</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">1737 1717
+4</div>
+    <ul class="b">
+      <li>Four categories pass. Their rows stay: 1,717 of the 1,737.</li>
+      <li>The result is a normal table of rows, not a summary: the small categories are simply gone from it.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> comparing a category of 600 products with a category of 1 is not fair. Filter the groups first, then compare.</div>
+</section>
+
+<section class="step" data-nav="apply per group" data-tag="groupby">
+  <h2><code>.apply</code> on groups: your own function for each group</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> in rupees, not percent: how much does a customer save on average in each category?</div></div>
+  <ul class="b"><li>When no ready summary fits, write a function that takes <b>one group</b> (a small table) and gives back one answer.</li></ul>
+  <div class="anat"><div class="a"><code>def avg_price_diff(group):</code><div class="m">group is the small table of one category</div></div><div class="a"><code>group['actual_price'].mean()</code><div class="m">an average inside that group</div></div><div class="a"><code>prices.apply(avg_price_diff)</code><div class="m">run the function once per group</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>def avg_price_diff(group):
+    avg_actual = group['actual_price'].mean()
+    avg_discounted = group['discounted_price'].mean()
+    return avg_actual - avg_discounted
+
+prices = df.groupby('category')[['actual_price',
+                                 'discounted_price']]
+print(prices.apply(avg_price_diff).round(0))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Which category do you expect to have the biggest saving in rupees?</div></div>
+  <div class="vote">
+    <div class="vopt">OfficeProducts</div>
+    <div class="vopt" data-win>Electronics</div>
+    <div class="vopt">Home&amp;Kitchen</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">category
+Car&amp;Motorbike            1661.0
+Computers&amp;Accessories     741.0
+Electronics              4144.0
+Health&amp;PersonalCare      1001.0
+Home&amp;Kitchen             1858.0
+HomeImprovement           462.0
+MusicalInstruments        709.0
+OfficeProducts             66.0
+Toys&amp;Games                  0.0
+dtype: float64</div>
+    <ul class="b">
+      <li>Electronics: about ₹4,144 off on average. The prices there are high, so the rupee saving is high.</li>
+      <li>OfficeProducts: about ₹66. Small prices and small discounts.</li>
+      <li>Percent and rupees tell different stories: Computers&amp;Accessories has the deepest discount in percent (55.4%) but saves only about ₹741.</li>
+    </ul>
+    
+  </div>
+  <div class="take blk"><b>Block recap:</b> After a groupby you can: summarise (<code>mean</code>, <code>count</code>, <code>.agg</code>), keep some groups (a mask, or <code>.filter</code>), or run your own function per group (<code>.apply</code>).</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "how much money do customers save here?" is a different question from "what percent off?". A custom function per group answers exactly the question asked.</div>
+</section>
+
+<section class="step" data-nav="Recap">
+  <h2>Recap</h2>
+  <div class="ask"><span class="ic">✍️</span><div>Two minutes. Three points you would tell a friend who missed today. <span class="timer" data-sec="120"></span></div></div>
+  <button class="rv" data-reveal="next">Compare</button>
+  <div class="reveal">
+    
+    <ul class="b"><li><code>pd.merge(left, right, on=key, how=...)</code> joins two tables by a key: <code>inner</code>, <code>left</code>, <code>right</code>, <code>outer</code>.</li><li>A left join keeps every row of the left table; no match gives NaN. A key that repeats multiplies rows.</li><li><code>.apply(f)</code> runs your own function: on each value of a column, or on each row with <code>axis=1</code>.</li><li>Plain arithmetic on columns is simpler and faster than a row function.</li><li><code>groupby</code>: split by a key, apply a summary, combine: one row per group.</li><li>Put the <code>count</code> next to every average. Filter small groups before comparing.</li></ul>
+  </div>
+  <ul class="b" data-brk><li><b>Which tool answered each question?</b> Say the tool, then click the cell to check.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Who asked</th><th>The question</th><th>The tool</th></tr>
+    <tr><td>Category managers</td><td>Which categories give the biggest discounts?</td><td><code>groupby</code> and <code>mean</code></td></tr>
+    <tr><td>Category managers</td><td>Keep every order, even when a product detail is missing</td><td>a left join: <code>how='left'</code></td></tr>
+    <tr><td>The customer experience team</td><td>Which categories are rated 4 or above on average?</td><td>filtering the groups</td></tr>
+    <tr><td>The pricing team</td><td>Prices are text like <code>₹1,099</code>. Make them numbers</td><td><code>.apply</code> on a column</td></tr>
+    <tr><td>The analytics team</td><td>Orders are in one file, product details in another. Put them in one table</td><td><code>pd.merge</code></td></tr>
+    <tr><td>Category managers</td><td>How many products stand behind each average?</td><td><code>count</code>, <code>.agg</code></td></tr>
+    <tr><td>The pricing team</td><td>What discount does each product give, in percent?</td><td><code>.apply</code> with <code>axis=1</code></td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>The business questions, answered</b>:</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The question</th><th>Our answer</th></tr>
+    <tr><td>One table of orders with product details</td><td>A left merge on <code>product_id</code>: 16 columns. It has 1,737 rows, because 114 ids repeat in both files.</td></tr>
+    <tr><td>Prices as numbers</td><td>Cleaned with <code>.apply</code>; the average actual price is about ₹4,962.</td></tr>
+    <tr><td>The discount of each product</td><td>A row function with <code>axis=1</code>; 49.6% on average.</td></tr>
+    <tr><td>Which categories give the biggest discounts?</td><td>Among the categories with enough rows: Computers&amp;Accessories 55.4%, Electronics 52.2%, Home&amp;Kitchen 40.2%, OfficeProducts 12.8%.</td></tr>
+    <tr><td>How many rows behind each average?</td><td>Five of the nine categories have only 1 or 2 rows. Four can be compared.</td></tr>
+    <tr><td>Categories rated 4 or above</td><td>Seven of nine; all four large categories are above 4.</td></tr>
+  </table>
+  <div class="take">Next class: the empty cells in this data (missing values), reshaping tables, and working with text and dates.</div>
+</section>
+
+</div></main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>
