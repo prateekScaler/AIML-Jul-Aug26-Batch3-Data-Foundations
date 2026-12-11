@@ -21,6 +21,10 @@ Every class has an interactive class page, full notes, runnable code and a noteb
 | 11 | Amazon Sales Data Analysis 4 | coming up |
 | 12 | Analyzing Sachin Tendulkar's ODI Career | coming up |
 
+## Projects
+
+- [Food Delivery Restaurant Analysis: a project guide for your resume](Projects/Food-Delivery-Restaurant-Analysis/README.md). Build the restaurant analysis from Classes 1 to 7 as your own project, write honest resume lines, and practise interview questions with model answers.
+
 ## What we have covered so far
 
 | Class | Concepts covered in class |
