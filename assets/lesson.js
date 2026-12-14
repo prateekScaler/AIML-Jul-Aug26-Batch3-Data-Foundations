@@ -135,11 +135,15 @@
   }
   steps.forEach(duoize); $$('.reveal').forEach(duoize);
 
-  /* tables marked data-cells: rows all visible, the last column hidden until each cell is clicked */
+  /* tables marked data-cells: rows all visible, the last column (or the last N, with data-cells="N") hidden until clicked */
   $$('table.tbl[data-cells]').forEach(t => $$('tr', t).slice(1).forEach(tr => {
-    const td = tr.lastElementChild; if (!td) return;
-    td.classList.add('cell'); td.innerHTML = '<span class="q">?</span><span class="v">' + td.innerHTML + '</span>';
-    td.addEventListener('click', () => td.classList.toggle('on'));
+    const n = Math.max(1, parseInt(t.getAttribute('data-cells'), 10) || 1);   // data-cells="2": the last two columns open together
+    const tds = [...tr.children].slice(-n); if (!tds.length) return;
+    tds.forEach((td, i) => {
+      td.classList.add('cell'); if (i) td.classList.add('cell-more');
+      td.innerHTML = '<span class="q">?</span><span class="v">' + td.innerHTML + '</span>';
+      td.addEventListener('click', () => { const on = !tds[0].classList.contains('on'); tds.forEach(x => x.classList.toggle('on', on)); });
+    });
   }));
 
   /* ---------- a few presses per step ----------
@@ -154,7 +158,7 @@
     const tail = n => { const last = list[list.length - 1]; if (last) (last.also || (last.also = [])).push(mark(n)); else add(n); };
     const extras = n => {                 // parts of a block that still take their own press
       $$('table.tbl', n).concat(n.matches('table.tbl') ? [n] : []).forEach(t => {
-        if (t.hasAttribute('data-cells')) $$('td.cell', t).forEach(td => list.push({ card: td }));
+        if (t.hasAttribute('data-cells')) $$('td.cell:not(.cell-more)', t).forEach(td => list.push({ card: td }));
         else $$('tr', t).slice(1).forEach(r => list.push({ el: mark(r), also: [] }));
       });
       $$('.trace', n).concat(n.matches('.trace') ? [n] : []).forEach(t => list.push({ trace: t }));

@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 11 · Amazon Sales Data Analysis 3</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<style>
+.ask.biz,.take.biz{border-left-color:var(--amber)!important}
+.biz .who{color:var(--amber)}
+.take.biz::before,.take.blk::before{content:""!important}
+.take.blk{border-left-color:var(--indigo)!important}
+</style><style>
+.mmv{margin:18px auto 4px;max-width:640px;text-align:center;font-size:.95rem;color:var(--text)}
+.mmv-title{font-weight:700;margin-bottom:8px}
+.mmv-presets button,.mmv-ctl button{font:inherit;font-size:.85rem;background:none;border:1.5px solid var(--border,#cbd5e1);border-radius:6px;padding:4px 10px;margin:0 4px;cursor:pointer;color:var(--text)}
+.mmv-presets button.on{border-color:#6366f1;color:#4338ca;font-weight:700}
+.mmv-ctl button.mmv-next{border-color:#10b981;color:#047857;font-weight:700}
+.mmv-grids{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 10px;flex-wrap:wrap}
+.mmv-g{display:grid;gap:4px}
+.mmv-g .lbl{font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.mmv-c{min-width:46px;height:32px;line-height:28px;border:2px solid #94a3b8;border-radius:6px;background:#fff;color:#0f172a;font-family:Menlo,monospace;font-size:.9rem;transition:background .25s,border-color .25s}
+.mmv-c.row{background:#dcfce7;border-color:#10b981}
+.mmv-c.col{background:#fef3c7;border-color:#f59e0b}
+.mmv-c.res{cursor:pointer;color:#94a3b8}
+.mmv-c.res.done{color:#0f172a}
+.mmv-c.res.cur{background:#dcfce7;border-color:#10b981;color:#0f172a;font-weight:700}
+.mmv-op{font-size:1.3rem;font-weight:700}
+.mmv-sum{min-height:2.6em;font-size:1rem;margin:4px 0 10px}
+.mmv-sum .g{color:#047857;font-weight:700} .mmv-sum .y{color:#b45309;font-weight:700}
+</style>
+<style>
+.pq{display:none;font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.dfout{overflow-x:auto;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--bg2,#fff)}
+.dfout table{border-collapse:collapse;font-family:"JetBrains Mono","Fira Code",Menlo,monospace;font-size:.8rem;white-space:nowrap}
+.dfout th,.dfout td{padding:6px 12px;text-align:left;border-bottom:1px solid var(--border);color:var(--text)}
+.dfout thead th{background:var(--bg3);position:sticky;top:0}
+.dfout tbody th{color:var(--muted)}
+.extra{display:none}
+body.review .extra{display:block;margin-top:48px;border-top:2px dashed var(--border);padding-top:24px}
+body.review .extra .xclose{display:none}
+.extra.on{display:block;position:fixed;inset:0;z-index:950;overflow:auto;background:var(--bg);padding:84px max(24px,8vw) 60px}
+.extra .xhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
+.extra .xclose{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer}
+.extra details.xq{margin:14px 0}
+.extra details.xq summary{cursor:pointer;font-weight:700;color:var(--text)}
+.sidenav .xlink{display:flex;gap:8px;align-items:center;width:100%;margin-top:12px;padding:6px;border:1px dashed var(--border);border-radius:7px;background:none;color:var(--text2);font:inherit;line-height:1.3;cursor:pointer;text-align:left}
+.sidenav .xlink:hover{background:var(--bg3)}
+.sidenav .xlink .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--bg3);color:var(--muted);font-weight:800;font-size:.7rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+</style>
+<style>
+.diag.plot{text-align:center}
+.diag.plot img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+.pair{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pair .diag.plot{flex:1 1 300px;margin:8px 0}
+</style>
+</head>
+<body data-key="aiml3-df-c11" data-class="Class 11" data-title="Amazon Sales Data Analysis 3" data-course="Data Foundations · AIML Jul-Aug26 Batch 3" data-date="2026-12-14" data-tool-url="https://colab.research.google.com/" data-tool-label="Colab">
+
+<div class="cover" id="cover">
+  <h1><small>Class 11</small>Amazon Sales Data Analysis 3</h1>
+  <div class="by">Prateek Vijay</div>
+</div>
+
+<main class="main"><div class="wrap">
+
+<section class="step" data-nav="Last class: 2 questions" data-tag="Recap">
+  <h2>Last class: two quick questions</h2>
+  <ul class="b"><li>Last class: <code>melt</code> against <code>pivot_table</code>, searching text, and real dates.</li><li>Two questions. Say the answer, then pick.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">A hostel keeps its mess bills with one row per student and one column per month: <code>Jan</code>, <code>Feb</code>. The warden wants the total bill of each month with <b>one</b> <code>groupby</code>. Which tool first?</div>
+    
+    <div class="opts">
+      <button class="opt"><code>pivot_table</code></button>
+      <button class="opt" data-ok><code>melt</code></button>
+      <button class="opt"><code>fillna</code></button>
+      <button class="opt"><code>pd.cut</code></button>
+    </div>
+    <div class="expl"><b>melt.</b> The months are stuck in the column <b>names</b>. <code>melt</code> turns them into values of one column, <code>month</code>. Then <code>groupby('month')</code> works.
+<div class="diag"><svg viewBox="0 0 600 186" xmlns="http://www.w3.org/2000/svg"><text x="181.5" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">wide</text><rect x="111" y="58" width="67" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="144.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">student</text><rect x="181" y="58" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="203.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Jan</text><rect x="229" y="58" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="251.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Feb</text><rect x="86" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="97.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="111" y="88" width="67" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="144.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Asha</text><rect x="181" y="88" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="203.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2100</text><rect x="229" y="88" width="45" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="251.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1900</text><rect x="86" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="97.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="111" y="118" width="67" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="144.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Ravi</text><rect x="181" y="118" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="203.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2400</text><rect x="229" y="118" width="45" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="251.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2000</text><text x="296" y="100.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="419.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">long</text><rect x="345" y="28" width="67" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="378.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">student</text><rect x="415" y="28" width="52" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="441" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">month</text><rect x="470" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="492.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">bill</text><rect x="320" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="331.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="345" y="58" width="67" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="378.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Asha</text><rect x="415" y="58" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="441" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Jan</text><rect x="470" y="58" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="492.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2100</text><rect x="320" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="331.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="345" y="88" width="67" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="378.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Ravi</text><rect x="415" y="88" width="52" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="441" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Jan</text><rect x="470" y="88" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="492.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2400</text><rect x="320" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="331.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="345" y="118" width="67" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="378.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Asha</text><rect x="415" y="118" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="441" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Feb</text><rect x="470" y="118" width="45" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="492.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">1900</text><rect x="320" y="148" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="331.0" y="166.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="345" y="148" width="67" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="378.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Ravi</text><rect x="415" y="148" width="52" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="441" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Feb</text><rect x="470" y="148" width="45" height="27" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="492.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">2000</text></svg></div></div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">Goa has two Saturday rows: 10 and 30 orders. No <code>aggfunc</code> is given. What does this print?</div>
+    <pre class="py" data-file="x.py" data-nocopy>w = pd.DataFrame({'city': ['Goa', 'Goa', 'Pune', 'Pune'],
+                  'day': ['Sat', 'Sat', 'Sat', 'Sun'],
+                  'orders': [10, 30, 20, 50]})
+g = w.pivot_table(index='city', columns='day',
+                  values='orders')
+print(g.loc['Goa', 'Sat'])</pre>
+    <div class="opts">
+      <button class="opt"><code>40</code></button>
+      <button class="opt"><code>10</code></button>
+      <button class="opt" data-ok><code>20.0</code></button>
+      <button class="opt"><code>30</code></button>
+    </div>
+    <div class="expl"><b>20.0.</b> With no <code>aggfunc</code>, <code>pivot_table</code> takes the <b>mean</b>: (10 + 30) / 2. For the total, 40, write <code>aggfunc='sum'</code>.
+<div class="diag"><svg viewBox="0 0 560 186" xmlns="http://www.w3.org/2000/svg"><text x="188.0" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">w</text><rect x="125" y="28" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="147.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">city</text><rect x="173" y="28" width="37" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="191.5" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">day</text><rect x="213" y="28" width="60" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="243" y="46" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">orders</text><rect x="100" y="58" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="111.0" y="76.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0</text><rect x="125" y="58" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="147.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Goa</text><rect x="173" y="58" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="191.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Sat</text><rect x="213" y="58" width="60" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="243" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">10</text><rect x="100" y="88" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="111.0" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1</text><rect x="125" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="147.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Goa</text><rect x="173" y="88" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="191.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Sat</text><rect x="213" y="88" width="60" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="243" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">30</text><rect x="100" y="118" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="111.0" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">2</text><rect x="125" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="147.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="173" y="118" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="191.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Sat</text><rect x="213" y="118" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="243" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20</text><rect x="100" y="148" width="22" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="111.0" y="166.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">3</text><rect x="125" y="148" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="147.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Pune</text><rect x="173" y="148" width="37" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="191.5" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Sun</text><rect x="213" y="148" width="60" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="243" y="166" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50</text><text x="296" y="100.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">→</text><text x="391.0" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">g: the mean</text><rect x="367" y="58" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="389.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Sat</text><rect x="415" y="58" width="45" height="27" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="437.5" y="76" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">Sun</text><rect x="319" y="88" width="45" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="341.5" y="106.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Goa</text><rect x="367" y="88" width="45" height="27" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="389.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20.0</text><rect x="415" y="88" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437.5" y="106" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">NaN</text><rect x="319" y="118" width="45" height="27" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="341.5" y="136.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Pune</text><rect x="367" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="389.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">20.0</text><rect x="415" y="118" width="45" height="27" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="437.5" y="136" text-anchor="middle" font-size="12" font-family="Menlo,monospace" fill="#0f172a">50.0</text></svg></div></div>
+  </div>
+  <div class="take">Today: one last cleaning tool, <code>to_csv</code>. Then we stop reading tables and start <b>drawing</b> them.</div>
+</section>
+
+<section class="step" data-nav="Our table" data-tag="The data">
+  <h2>Our table so far, in one cell</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analytics team:</b> same store, same data. Bring back the table, with everything we have done to it.</div></div>
+  <ul class="b"><li>A new Colab session starts empty. This cell downloads the two files again.</li></ul>
+  <pre class="py" data-file="colab cell" data-plain data-wide>url = "https://d2beiqkhq929f0.cloudfront.net/public_assets/"
+url += "assets/000/101/214/original/amazon_data4.zip"
+!wget -q $url
+!unzip -o -q amazon_data4.zip</pre>
+  <ul class="b" data-brk><li>And this cell does <b>everything we have done to the table so far</b>, in one place.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>import numpy as np  # np.nan marks an empty cell
+import pandas as pd
+
+orders = pd.read_csv('orders.csv')
+products = pd.read_csv('products.csv')
+df = pd.merge(orders, products, on='product_id', how='left')
+
+def to_number(price):
+    price = str(price).replace('₹', '').replace(',', '')
+    return float(price)
+
+df['actual_price'] = df['actual_price'].apply(to_number)
+df['discounted_price'] = df['discounted_price'].apply(to_number)
+
+def discount_percent(row):
+    saved = row['actual_price'] - row['discounted_price']
+    return saved / row['actual_price'] * 100
+
+df['calculated_discount'] = df.apply(discount_percent, axis=1)
+
+df['contains_durable'] = df['about_product'].str.contains(
+    'durable', case=False, na=False)  # ignore capitals
+
+df['order_timestamp'] = pd.to_datetime(df['order_timestamp'])
+df['day_name'] = df['order_timestamp'].dt.day_name()  # weekday
+df['month'] = df['order_timestamp'].dt.month  # month number
+print(df.shape)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">(1737, 20)</div>
+    <ul class="b">
+      <li><b>From Class 8:</b> merge the two files, make the prices numbers, add the discount. That gives 17 columns.</li>
+      <li><b>From Class 10 and its homework:</b> <code>contains_durable</code>, real dates, <code>day_name</code> and <code>month</code>. Now 20 columns.</li>
+      <li>1,737 rows: every order with its product details. We say <b>rows</b>, not orders.</li>
+      <li>Homework solutions: on the <a href="../Class-10-Amazon-Sales-Data-Analysis-2-Continued/index.html">Class 10 page</a>.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> real analysis runs over many days. The first cell of each day rebuilds the table, so everyone starts from the same place.</div>
+</section>
+
+<section class="step" data-nav="Save it" data-tag="Save">
+  <h2><code>to_csv</code>: save the clean table</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analytics team:</b> send the clean table to the pricing team. They should not redo our work.</div></div>
+  <div class="ask"><span class="ic">✋</span><div>We have transformed the table. Close Colab, and all of it is gone. How do we save it, so that we can use it later?</div></div>
+  <ul class="b"><li><code>read_csv</code> brings a file into Pandas. <code>to_csv</code> writes a table out to a file.</li><li>One switch matters: <code>index=False</code>. See it on a tiny table <code>t</code>.</li></ul>
+  <pre class="py" data-file="save.py" data-wide>t = pd.DataFrame({'item': ['Pen', 'Bag'],
+                  'rating': [4.2, 3.9]})
+
+t.to_csv('t.csv')  # save the table as a file
+print(pd.read_csv('t.csv').columns.tolist())  # read it back
+
+# new cell
+t.to_csv('t.csv', index=False)  # leave the row labels out
+print(pd.read_csv('t.csv').columns.tolist())  # read it back</pre>
+  <div class="ask"><span class="ic">✋</span><div><code>t</code> has 2 columns. How many columns come back from the <b>first</b> file?</div></div>
+  <div class="vote">
+    <div class="vopt">2</div>
+    <div class="vopt" data-win>3</div>
+    <div class="vopt">4</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">['Unnamed: 0', 'item', 'rating']
+['item', 'rating']</div>
+    <ul class="b">
+      <li><b>3.</b> Without <code>index=False</code> the row labels 0 and 1 are saved too, as a column with no name.</li>
+      <li>With <code>index=False</code> only the real columns are saved.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Our table.</b></li></ul>
+  <div class="anat"><div class="a"><code>'clean_amazon_data.csv'</code><div class="m">the name of the new file</div></div><div class="a"><code>index=False</code><div class="m">do not save the row labels</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>df.to_csv('clean_amazon_data.csv', index=False)  # save
+
+# new cell
+check = pd.read_csv('clean_amazon_data.csv')     # read it back
+print(len(check))
+print(check['order_timestamp'].dtype)  # still real dates?</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">1737
+object</div>
+    <ul class="b">
+      <li>All 1,737 rows are in the file. In Colab it appears in the Files panel on the left: download it from there.</li>
+      <li>A CSV holds plain text. The dates came back as <code>object</code>: after reading the file, run <code>pd.to_datetime</code> again.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> cleaning is done once and shared. The next analyst starts from the clean file, not from the two raw ones.</div>
+</section>
+
+<section class="step" data-nav="Today" data-tag="Charts">
+  <h2>Today: from tables to pictures</h2>
+  <ul class="b"><li><b>Today</b>: the table is clean and saved. Now eight teams want an answer they can <b>see</b>.</li><li>Click a row to see what that team asks.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Who asks</th><th>The question</th></tr>
+    <tr><td>The customer experience head</td><td>Are our customers happy? All the ratings in one picture</td></tr>
+    <tr><td>Category managers</td><td>Which categories fill our catalogue, and which are tiny?</td></tr>
+    <tr><td>The pricing team</td><td>Where do our prices and discounts sit?</td></tr>
+    <tr><td>The pricing team</td><td>Do costlier products get better ratings?</td></tr>
+    <tr><td>The store head</td><td>Month by month: how well rated are the products we sell?</td></tr>
+    <tr><td>Category managers</td><td>Which category has the most uneven ratings?</td></tr>
+    <tr><td>The quality team</td><td>The same ratings, with their shape</td></tr>
+    <tr><td>The marketing team</td><td>Do products that say "durable" rate higher, category by category?</td></tr>
+  </table>
+  <div class="take">For each question we pick a chart, draw it on our own data, and say what it tells the business.</div>
+</section>
+
+<section class="step" data-nav="Why a picture" data-tag="Charts">
+  <h2>Why a picture? The first chart</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The store head:</b> I have two minutes before the meeting. Did sales dip this week? On which day?</div></div>
+  <ul class="b"><li>Seven days, seven numbers (sales in thousand rupees). <b>The way we know: print them and read.</b></li></ul>
+  <pre class="py" data-file="chart.py" data-wide>days = [1, 2, 3, 4, 5, 6, 7]
+sales = [120, 150, 135, 160, 90, 170, 180]
+print(sales)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">[120, 150, 135, 160, 90, 170, 180]</div>
+    <ul class="b">
+      <li>The answer is in there. You have to read every number and compare it with the one before.</li>
+      <li>With 7 numbers that takes a few seconds. Our table has 1,737 rows.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The same numbers as a picture.</b> The library is <b>Matplotlib</b>. Its drawing tools are in <code>matplotlib.pyplot</code>, and everyone calls it <code>plt</code>.</li></ul>
+  <div class="diag"><svg viewBox="0 0 780 118" xmlns="http://www.w3.org/2000/svg"><defs><marker id="lib11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="lib11r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker><marker id="lib11g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker></defs><rect x="15" y="14" width="150" height="50" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="90" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Python</text><text x="90" y="88" text-anchor="middle" font-size="13" fill="#0f172a">the language</text><text x="90" y="106" text-anchor="middle" font-size="13" fill="#0f172a">we write in</text><line x1="170" y1="39" x2="210" y2="39" stroke="#64748b" stroke-width="2" marker-end="url(#lib11)"/><rect x="215" y="14" width="150" height="50" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="290" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">NumPy</text><text x="290" y="88" text-anchor="middle" font-size="13" fill="#0f172a">fast lists of numbers</text><text x="290" y="106" text-anchor="middle" font-size="13" fill="#0f172a">(arrays)</text><line x1="370" y1="39" x2="410" y2="39" stroke="#64748b" stroke-width="2" marker-end="url(#lib11)"/><rect x="415" y="14" width="150" height="50" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="490" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Matplotlib</text><text x="490" y="88" text-anchor="middle" font-size="13" fill="#0f172a">draws charts</text><text x="490" y="106" text-anchor="middle" font-size="13" fill="#0f172a">from those numbers</text><line x1="570" y1="39" x2="610" y2="39" stroke="#64748b" stroke-width="2" marker-end="url(#lib11)"/><rect x="615" y="14" width="150" height="50" rx="10" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="690" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Seaborn</text><text x="690" y="88" text-anchor="middle" font-size="13" fill="#0f172a">ready-made charts</text><text x="690" y="106" text-anchor="middle" font-size="13" fill="#0f172a">from a table</text></svg><div class="cap">Each library is built on the one before it. Seaborn draws with Matplotlib, so <code>plt.title</code> and <code>plt.show</code> work on its charts too.</div></div>
+  <div class="anat"><div class="a"><code>import matplotlib.pyplot as plt</code><div class="m">the drawing tools, named plt</div></div><div class="a"><code>plt.plot(days, sales)</code><div class="m">a line: x values, then y values</div></div><div class="a"><code>plt.show()</code><div class="m">draw it</div></div></div>
+  <pre class="py" data-file="chart.py" data-wide>import matplotlib.pyplot as plt   # the drawing library
+
+plt.plot(days, sales)             # x values, then y values
+plt.show()                        # draw the chart</pre>
+  <div class="ask"><span class="ic">✋</span><div>On which day did sales dip?</div></div>
+  <div class="vote">
+    <div class="vopt">Day 3</div>
+    <div class="vopt" data-win>Day 5</div>
+    <div class="vopt">Day 7</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/01-first-line.png" alt="A line chart of seven daily sales values with a dip on day 5" width="620"></div>
+    <ul class="b">
+      <li><b>Day 5.</b> One look. The line drops to 90 and comes back.</li>
+      <li>Left to right: the days (x). Bottom to top: the sales (y).</li>
+      <li>That is what a chart is for: the eye finds the shape faster than it reads numbers.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a manager reads a picture in seconds. Nobody can read a table of 1,737 rows.</div>
+</section>
+
+<section class="step" data-nav="Parts of a chart" data-tag="Charts">
+  <h2>The parts of a chart</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The store head:</b> this chart has no title and no names on the axes. Days of what? Sales in what? Send it back.</div></div>
+  <ul class="b"><li><b>First, the names of the parts.</b> Say what each one is, then click.</li></ul>
+  <div class="diag plot"><img src="img/03-parts-of-a-chart.png" alt="A chart with its parts labelled: figure, axes, title, line, legend, ticks, x label and y label" width="640"><div class="cap">A finished chart, with a name on each part.</div></div>
+  <table class="tbl" data-cells>
+    <tr><th>The part</th><th>What it is</th></tr>
+    <tr><td>Figure</td><td>the whole page. <code>plt.figure(figsize=...)</code> sets its size</td></tr>
+    <tr><td>Axes</td><td>one chart area inside the figure. A figure can hold several</td></tr>
+    <tr><td>Title</td><td>what the chart is about: <code>plt.title</code></td></tr>
+    <tr><td>X label, Y label</td><td>the name of each axis: <code>plt.xlabel</code>, <code>plt.ylabel</code></td></tr>
+    <tr><td>Ticks</td><td>the values marked along an axis</td></tr>
+    <tr><td>Legend</td><td>the box that says what each line or colour is: <code>plt.legend</code>. It needs a <code>label=</code> on the line; with none, it prints a warning</td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>Now the code.</b> A chart is built line by line. Each line adds one part.</li></ul>
+  <pre class="py" data-file="chart.py" data-wide>plt.figure(figsize=(8, 5))            # the page: width, height
+plt.plot(days, sales, label='Sales')  # the line, with a name
+plt.title('Sales this week')          # the title
+plt.xlabel('Day')                     # name of the x axis
+plt.ylabel('Sales (thousand rupees)') # name of the y axis
+plt.legend()                          # the box with the names
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/02-labelled-line.png" alt="The same line chart with a title, axis names and a legend" width="620"></div>
+    <ul class="b">
+      <li>Six kinds of line: the page, the chart, the title, the axis names, the legend, <code>show</code>. The page comes first and <code>show</code> comes last.</li>
+      <li><code>figsize=(8, 5)</code>: 8 wide and 5 tall. Make it wider when the names are long.</li>
+    </ul>
+    
+  </div>
+  <div class="ask"><span class="ic">✋</span><div>What is <code>label='Sales'</code>, and what does it add to the chart?</div></div>
+  <ul class="b"><li><code>label</code> is the <b>name of this line</b>. On its own it draws nothing.</li><li><code>plt.legend()</code> reads the names and shows them in a small box, next to the colour of each line.</li><li>One line: the box is not needed much. <b>Two lines: the box says which is which.</b></li></ul>
+  <pre class="py" data-file="chart.py" data-wide>target = [130, 130, 130, 130, 130, 130, 130]
+
+plt.figure(figsize=(8, 5))
+plt.plot(days, sales, label='Sales')     # name: Sales
+plt.plot(days, target, label='Target')   # name: Target
+plt.legend()                  # the box that shows the names
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/02b-two-lines-legend.png" alt="Two lines, Sales and Target, with a legend box that names each one" width="620"></div>
+    <ul class="b">
+      <li>Blue is Sales, orange is Target. Only the legend tells us that.</li>
+      <li>No <code>label</code>, no name in the box. Remove <code>plt.legend()</code>, and the names are not shown at all.</li>
+      <li>Sales beat the target on five of the seven days.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a chart travels without you: in a slide, in a mail. The title and the axis names are the only explanation it carries.</div>
+</section>
+
+<section class="step" data-nav="Meet the charts" data-tag="Charts">
+  <h2>First, meet the charts</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Every team:</b> before I ask for a chart, show me which charts there are.</div></div>
+  <ul class="b"><li>Eight charts. We draw all of them today.</li></ul>
+  <div class="diag plot"><img src="img/03b-chart-gallery.png" alt="Eight small charts, each with its name: histogram, KDE plot, count plot, scatter plot, line plot, box plot, violin plot, grouped bar plot" width="860"><div class="cap">Eight charts, on made-up numbers. Today we draw each one on our own data.</div></div>
+  <ul class="b" data-brk><li><b>Five of them do most of the work.</b> One line for each.</li></ul>
+  <table class="tbl">
+    <tr><th></th><th>The chart</th><th>What it shows</th></tr>
+    <tr><td><img src="img/t-hist.png" alt="A small Histogram" width="120"></td><td><b>Histogram</b></td><td>One number column, cut into bands. A tall bar means many rows there.</td></tr>
+    <tr><td><img src="img/t-count.png" alt="A small Count plot" width="120"></td><td><b>Count plot</b></td><td>One bar for each category. Its height is the number of rows.</td></tr>
+    <tr><td><img src="img/t-scatter.png" alt="A small Scatter plot" width="120"></td><td><b>Scatter plot</b></td><td>One dot for each row, for two numbers. Do they move together?</td></tr>
+    <tr><td><img src="img/t-line.png" alt="A small Line plot" width="120"></td><td><b>Line plot</b></td><td>A number over time. Up, down or flat?</td></tr>
+    <tr><td><img src="img/t-box.png" alt="A small Box plot" width="120"></td><td><b>Box plot</b></td><td>The middle value and the spread, group by group.</td></tr>
+  </table>
+  <ul class="b" data-brk><li>The other three are close relatives.</li><li>A <b>KDE plot</b> is a smooth histogram. A <b>violin plot</b> is a box plot with a shape. <b>Grouped bars</b> split each bar once more.</li></ul>
+  <div class="take biz"><b class="who">Why the business needs this:</b> you cannot ask for a chart you have never seen. These few shapes answer most business questions.</div>
+</section>
+
+<section class="step" data-nav="Which chart?" data-tag="Charts">
+  <h2>Which chart? Ask two questions</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Every team:</b> there are dozens of charts. Which one do I ask for?</div></div>
+  <ul class="b"><li><b>Question 1: how many columns</b> does the business question use? One, two, sometimes three.</li><li><b>Question 2:</b> is each column <b>numbers</b> (rating, price) or <b>categories</b> (category, day name)?</li><li>For each row: <b>say the chart</b>, then click to see its name and how it looks.</li></ul>
+  <table class="tbl" data-cells="2">
+    <tr><th>The business question uses</th><th>It asks</th><th>The chart</th><th>How it looks</th></tr>
+    <tr><td>One number column</td><td>how are the values spread?</td><td>Histogram, KDE plot</td><td><span style="white-space:nowrap"><img src="img/t-hist.png" alt="A small Histogram" width="132"> <img src="img/t-kde.png" alt="A small KDE plot" width="132"></span></td></tr>
+    <tr><td>One category column</td><td>how many rows in each?</td><td>Count plot</td><td><span style="white-space:nowrap"><img src="img/t-count.png" alt="A small Count plot" width="132"></span></td></tr>
+    <tr><td>Two number columns</td><td>do they move together?</td><td>Scatter plot</td><td><span style="white-space:nowrap"><img src="img/t-scatter.png" alt="A small Scatter plot" width="132"></span></td></tr>
+    <tr><td>A number over time</td><td>how did it change?</td><td>Line plot</td><td><span style="white-space:nowrap"><img src="img/t-line.png" alt="A small Line plot" width="132"></span></td></tr>
+    <tr><td>A number and a category</td><td>how does it differ from group to group?</td><td>Box plot, violin plot</td><td><span style="white-space:nowrap"><img src="img/t-box.png" alt="A small Box plot" width="132"> <img src="img/t-violin.png" alt="A small Violin plot" width="132"></span></td></tr>
+    <tr><td>A number and two categories</td><td>the same, split once more</td><td>Grouped bar plot</td><td><span style="white-space:nowrap"><img src="img/t-bars.png" alt="A small Grouped bar plot" width="132"></span></td></tr>
+  </table>
+  <ul class="b" data-brk><li>Two words you will hear: <b>univariate</b> means one column, <b>bivariate</b> means two.</li><li>This table is today's map. We draw each chart on our own data.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 1</span>The marketing team asks: how many rows are in each price band: Low, Medium, High, Very High? Class 9's column <code>price_range</code> holds the band of each row. Which chart?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>A count plot: one bar per band</button>
+      <button class="opt">A histogram of <code>price_range</code></button>
+      <button class="opt">A scatter plot</button>
+      <button class="opt">A line plot</button>
+    </div>
+    <div class="expl"><b>A count plot.</b> One column, and it holds categories: count the rows in each and draw a bar. A histogram needs a number column: it makes the bands itself. A scatter plot needs two number columns, and a line plot needs time.
+<div class="diag plot"><img src="img/03c-price-bands-count.png" alt="A count plot with four bars: Low is far the tallest, then Medium, High and Very High" width="520"><div class="cap">On our table, with the bands of Class 9: Low 1,376 rows, Medium 250, High 83, Very High 20.</div></div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the chart follows from the question. Pick the chart first and you answer a question nobody asked.</div>
+</section>
+
+<section class="step" data-nav="Histogram" data-tag="One column">
+  <h2>A histogram: bands, counted and drawn</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The customer experience head:</b> are our customers happy? Before the real table: eight ratings, to see how the chart is made.</div></div>
+  <ul class="b"><li><b>The way we know</b>, from Class 9: cut the numbers into bands, and count the rows in each band.</li></ul>
+  <pre class="py" data-file="hist.py" data-wide>r = pd.Series([3.2, 3.7, 3.8, 4.1, 4.2, 4.2, 4.3, 4.4])
+bands = pd.cut(r, bins=[3.0, 3.5, 4.0, 4.5])   # Class 9
+print(bands.value_counts())</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">(4.0, 4.5]    5
+(3.5, 4.0]    2
+(3.0, 3.5]    1
+Name: count, dtype: int64</div>
+    <ul class="b">
+      <li>Three bands. <code>(4.0, 4.5]</code> means "above 4.0, up to 4.5": 5 ratings are in it.</li>
+      <li>Right, but it is a list of numbers again.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The tool: a histogram.</b> It does the same two things, and then draws <b>one bar per band</b>. The height of a bar is the count.</li><li>The library is <b>Seaborn</b>, called <code>sns</code>. It is built on Matplotlib and draws a chart from a table in one line.</li></ul>
+  <ul class="b"><li><b>Seaborn draws</b> the chart, straight from a table column.</li><li><b>Matplotlib finishes</b> it: the size, the title, the axis names, <code>plt.show()</code>.</li></ul>
+  <div class="anat"><div class="a"><code>sns.histplot(</code><div class="m">a histogram</div></div><div class="a"><code>x=r,</code><div class="m">the numbers to spread out</div></div><div class="a"><code>bins=[3.0, 3.5, 4.0, 4.5])</code><div class="m">the edges of the bands</div></div></div>
+  <pre class="py" data-file="hist.py" data-wide>import seaborn as sns              # charts from a table
+
+plt.figure(figsize=(6, 4))
+sns.histplot(x=r, bins=[3.0, 3.5, 4.0, 4.5])
+plt.xlabel('Rating')               # name the x axis
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>How tall will the three bars be?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>1, 2, 5</div>
+    <div class="vopt">5, 2, 1</div>
+    <div class="vopt">3, 3, 2</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/04-histogram-tiny.png" alt="A histogram of eight ratings: bars of height 1, 2 and 5" width="520"></div>
+    <ul class="b">
+      <li><b>1, 2, 5</b>, from left to right: the same three counts.</li>
+      <li>The x axis is the rating. The y axis is how many ratings fall in each band.</li>
+      <li>A band is called a <b>bin</b>. That is why the switch is called <code>bins</code>.</li>
+      <li>One small difference: a histogram band includes its <b>left</b> edge, <code>pd.cut</code> its right. Our eight ratings sit on no edge, so the counts agree.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a histogram answers "where do most values sit?" for any number column: ratings, prices, delivery times.</div>
+</section>
+
+<section class="step" data-nav="Ratings histogram" data-tag="One column">
+  <h2>How are our ratings spread?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The customer experience head:</b> now the real table. Are our customers happy?</div></div>
+  <ul class="b"><li><b>The way we know</b>: the summary numbers, from Class 6.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>print(df['rating'].describe().round(2))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">count    1717.00
+mean        4.11
+std         0.28
+min         2.00
+25%         4.00
+50%         4.10
+75%         4.30
+max         5.00
+Name: rating, dtype: float64</div>
+    <ul class="b">
+      <li>The average is 4.11. The smallest rating is 2.0, the largest 5.0.</li>
+      <li>But are there many low ratings, or only a few? Eight numbers do not show the shape.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The histogram.</b> This time we give the table and the column name. <code>bins=15</code> asks for 15 equal bands.</li></ul>
+  <div class="anat"><div class="a"><code>data=df,</code><div class="m">the table</div></div><div class="a"><code>x='rating',</code><div class="m">the column to spread out</div></div><div class="a"><code>bins=15</code><div class="m">how many bands</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.histplot(data=df, x='rating', bins=15)   # 15 equal bands
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Where will the tallest bars be?</div></div>
+  <div class="vote">
+    <div class="vopt">Near 2</div>
+    <div class="vopt">Near 3</div>
+    <div class="vopt" data-win>Near 4</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/05-histogram-ratings.png" alt="A histogram of the ratings: almost all bars between 3.5 and 4.5, a thin tail to the left" width="620"></div>
+    <ul class="b">
+      <li><b>Near 4.</b> The two tallest bars cover 4.0 to 4.4: 1,069 of the 1,717 ratings.</li>
+      <li>Almost everything is between 3.5 and 4.5. Only 6 rows are rated below 3: the thin tail on the left.</li>
+      <li>Each bar is 0.2 wide: 15 bands from 2.0 to 5.0.</li>
+      <li>The 20 rows with no rating are left out, without a word.</li>
+      <li>Seaborn wrote the column name, <code>rating</code>, under the axis. When the column name is clear, that is enough.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> customers are mostly happy, and the unhappy cases are few enough to open one by one. A single average of 4.11 could not say that.</div>
+</section>
+
+<section class="step" data-nav="Finish the chart" data-tag="One column">
+  <h2>Finish the chart: a line for the mean, and names</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The customer experience head:</b> good. Now mark the average on it, and label it. This goes into the monthly report.</div></div>
+  <ul class="b"><li><b>A styling tip:</b> <code>plt.axvline(x)</code> draws a line going up at one value of x. We put it at the mean.</li></ul>
+  <div class="anat"><div class="a"><code>plt.axvline(mean_rating,</code><div class="m">a vertical line at the mean</div></div><div class="a"><code>color='red', linestyle='--',</code><div class="m">red and dashed</div></div><div class="a"><code>label=f'Mean: ...')</code><div class="m">its name, for the legend</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>mean_rating = df['rating'].mean()  # the average rating
+
+plt.figure(figsize=(8, 6))
+sns.histplot(data=df, x='rating', bins=15,
+             color='skyblue')
+plt.axvline(mean_rating, color='red',     # a line going up
+            linestyle='--',               # dashed
+            label=f'Mean: {round(mean_rating, 2)}')
+plt.title('How our ratings are spread')
+plt.xlabel('Rating')
+plt.ylabel('Number of rows')
+plt.legend()
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/06-histogram-mean-line.png" alt="The ratings histogram in sky blue with a red dashed line at the mean, 4.11, a title and axis names" width="620"></div>
+    <ul class="b">
+      <li>The red line is the mean, 4.11. The legend says so, because the line has a <code>label</code>.</li>
+      <li>The line sits inside the tall bars: for the ratings, the mean is a fair summary. (For the prices it will not be.)</li>
+      <li>Title, x name, y name: now the chart explains itself.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Your turn: the number of bins changes the picture.</b> Run it with <code>bins=5</code>, then with <code>bins=40</code>.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.histplot(data=df, x='rating', bins=5)    # try 5, then 40
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Which one shows the shape best: 5 bins, 15 bins or 40 bins?</div></div>
+  <div class="vote">
+    <div class="vopt">5 bins</div>
+    <div class="vopt" data-win>15 bins</div>
+    <div class="vopt">40 bins</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="pair"><div class="diag plot"><img src="img/07-histogram-5-bins.png" alt="The ratings histogram with only 5 bars: one very tall bar" width="520"></div><div class="diag plot"><img src="img/08-histogram-40-bins.png" alt="The ratings histogram with 40 bars: a comb with gaps between the bars" width="520"></div></div>
+    <ul class="b">
+      <li><b>15.</b> With 5 bins one bar holds almost everything: the shape is gone.</li>
+      <li>With 40 bins there are gaps: ratings have one decimal (4.1, 4.2), and many thin bands hold no value at all.</li>
+      <li>There is no perfect number. Try two or three, and keep the one that shows the shape.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 2</span>A histogram of delivery times has its tallest bar over 30 to 35 minutes. What does that bar tell us?</div>
+    
+    <div class="opts">
+      <button class="opt">The average delivery time is between 30 and 35 minutes</button>
+      <button class="opt">The longest delivery took 35 minutes</button>
+      <button class="opt" data-ok>More deliveries fall in the 30 to 35 band than in any other band</button>
+      <button class="opt">Every delivery took 30 to 35 minutes</button>
+    </div>
+    <div class="expl"><b>More deliveries fall in that band than in any other.</b> The height of a bar is a count of rows. It says nothing about the average, which a long tail can pull away, and nothing about the longest delivery.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the mean line gives the manager a benchmark: a product, or a whole category, sits left or right of it.</div>
+</section>
+
+<section class="step" data-nav="Count plot" data-tag="One column">
+  <h2>A count plot: how many rows in each category?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> which categories fill our catalogue, and which have almost nothing?</div></div>
+  <ul class="b"><li><b>The way we know</b>: <code>value_counts()</code>, from Class 7.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>print(df['category'].value_counts())</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">category
+Computers&amp;Accessories    647
+Electronics              595
+Home&amp;Kitchen             444
+OfficeProducts            31
+MusicalInstruments         2
+HomeImprovement            2
+Toys&amp;Games                 1
+Car&amp;Motorbike              1
+Health&amp;PersonalCare        1
+Name: count, dtype: int64</div>
+    <ul class="b">
+      <li>Nine numbers. Three big categories, then 31, then five with 1 or 2 rows.</li>
+      <li>Right. But how much bigger is the first than the third? You work it out in your head.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The tool: a count plot.</b> It is <code>value_counts()</code>, drawn: one bar per category, as tall as its count.</li><li>You have seen one. On a shopping app, the bars beside "5 star, 4 star, 3 star" count the reviews in each group.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.countplot(data=df, x='category')   # one bar per category
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Run it. Look under the bars. Can you read the names?</div></div>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/09-countplot-names-overlap.png" alt="A count plot of the nine categories; the long names under the bars run into each other" width="620"></div>
+    <ul class="b">
+      <li>The bars are right. The names are long and run into each other.</li>
+      <li>A chart that cannot be read is not finished.</li>
+    </ul>
+    
+  </div>
+  <div class="ai"><b>AI moment:</b> ask the AI in Colab how to fix the labels. Then compare its answer with ours.<div class="pr">"The x-axis labels of my seaborn countplot overlap. How do I rotate them?"</div></div>
+  <ul class="b" data-brk><li><b>A styling tip:</b> <code>plt.xticks(rotation=45)</code> turns the names.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.countplot(data=df, x='category', color='skyblue')
+plt.xticks(rotation=45)                # turn the names
+plt.title('Rows in each category')
+plt.xlabel('Category')
+plt.ylabel('Number of rows')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/10-countplot-rotated.png" alt="The same count plot with the category names turned by 45 degrees, readable now" width="620"></div>
+    <ul class="b">
+      <li>Now it reads. Computers&amp;Accessories (647), Electronics (595) and Home&amp;Kitchen (444) are the catalogue.</li>
+      <li>OfficeProducts is a small bar (31). Five categories are too small to see: 1 or 2 rows each.</li>
+      <li>The 13 rows with no category are not drawn.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Your turn.</b> Change <code>x=</code> to <code>y=</code>. What happens?</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.countplot(data=df, y='category', color='skyblue')
+plt.show()</pre>
+  <div class="vote">
+    <div class="vopt" data-win>The bars lie down, names on the left</div>
+    <div class="vopt">It stops with an error</div>
+    <div class="vopt">Nothing changes</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/11-countplot-sideways.png" alt="The count plot with the bars lying down and the category names on the left" width="560"></div>
+    <ul class="b">
+      <li><b>The bars lie down.</b> Long names fit well on the left: no rotation needed.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>For the charts that follow:</b> five categories have 1 or 2 rows. A chart of them says nothing. Keep the four large ones, with Class 9's <code>.filter</code>.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>big = df.groupby('category').filter(
+    lambda g: len(g) &gt;= 30)        # keep groups of 30+ rows
+
+# new cell
+print(len(df), len(big))  # rows before, rows after</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">1737 1717</div>
+    <ul class="b">
+      <li><code>big</code> has 1,717 rows in 4 categories. The 7 rows of tiny categories and the 13 with no category are out.</li>
+      <li>1,717 again, by chance. These are not the same rows as the 1,717 rows that have a rating.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 3</span>We run <code>sns.countplot(data=df, x='day_name')</code>. What is the height of the Sunday bar?</div>
+    
+    <div class="opts">
+      <button class="opt">The average rating of Sunday rows</button>
+      <button class="opt">The total price of Sunday rows</button>
+      <button class="opt">The number of different products sold on Sundays</button>
+      <button class="opt" data-ok>The number of rows where <code>day_name</code> is Sunday</button>
+    </div>
+    <div class="expl"><b>The number of rows where day_name is Sunday.</b> A count plot counts rows, like <code>value_counts()</code>. It never looks at another column.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the store is three categories. That is where the listing effort, the offers and the quality checks should go first.</div>
+</section>
+
+<section class="step" data-nav="Extra: plain Matplotlib" data-tag="One column">
+  <h2>Extra: the same two charts with Matplotlib alone</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analytics team:</b> a teammate does not have Seaborn. Can the same charts be drawn without it?</div></div>
+  <ul class="b"><li>Yes. Matplotlib has <code>plt.hist</code> and <code>plt.bar</code>. It draws what you give it; it does less of the work for you.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+plt.hist(df['rating'].dropna(), bins=15,   # no empty cells
+         color='skyblue')
+plt.title('How our ratings are spread')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/12-matplotlib-hist.png" alt="The ratings histogram drawn with plt.hist" width="520"></div>
+    <ul class="b">
+      <li>The same picture. <code>plt.hist</code> takes the <b>values</b> themselves: a column, not a table and a column name.</li>
+      <li><code>.dropna()</code> removes the 20 empty cells first, so we know exactly what is drawn. Seaborn did that for us, without a word.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The bar chart.</b> Matplotlib does not count. We count with <code>value_counts()</code>, and hand over the names and the heights.</li></ul>
+  <div class="anat"><div class="a"><code>plt.bar(</code><div class="m">bars</div></div><div class="a"><code>counts.index,</code><div class="m">the names: one per bar</div></div><div class="a"><code>counts.values,</code><div class="m">the heights</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>counts = df['category'].value_counts()   # we count
+
+plt.figure(figsize=(8, 6))
+plt.bar(counts.index, counts.values,     # names, heights
+        color='skyblue')
+plt.xticks(rotation=45)
+plt.title('Rows in each category')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/13-matplotlib-bar.png" alt="The category counts drawn with plt.bar, largest first" width="520"></div>
+    <ul class="b">
+      <li>The same bars, and now largest first: <code>value_counts()</code> sorts.</li>
+      <li>The title, the labels and the rotation are the same lines as before: those were Matplotlib all along.</li>
+    </ul>
+    
+  </div>
+  <table class="tbl">
+    <tr><th></th><th>Seaborn (<code>sns</code>)</th><th>Matplotlib (<code>plt</code>)</th></tr>
+    <tr><td>You give it</td><td>a table and column names</td><td>lists, or columns, of values</td></tr>
+    <tr><td>Counting, empty cells</td><td>done for you</td><td>you do it first</td></tr>
+    <tr><td>Good for</td><td>a quick, good-looking chart of a table</td><td>full control over every part</td></tr>
+  </table>
+  <div class="take biz"><b class="who">Why the business needs this:</b> most real charts use both in one cell: Seaborn draws, Matplotlib adds the title, the names and the fine tuning.</div>
+</section>
+
+<section class="step" data-nav="KDE plot" data-tag="One column">
+  <h2>A KDE plot: a smooth histogram</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> is there a "usual" discount in our store? And where do our prices sit: mostly cheap, or spread out?</div></div>
+  <ul class="b"><li><b>The way we know: a histogram.</b> Five bins, on the discount.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.histplot(data=df, x='calculated_discount',
+             bins=5)                # five wide bars
+plt.title('How big are our discounts?')
+plt.xlabel('Discount (percent)')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/13b-histogram-discount-5-bins.png" alt="A histogram of the discount percent with five wide bars; the two tallest, from 38 to 75 percent, are almost equal" width="620"></div>
+    <ul class="b">
+      <li><b>Five wide bars.</b> The two tallest are almost equal: 516 and 526 rows.</li>
+      <li>So the usual discount is "somewhere from 38 to 75 percent". That is too wide to plan an offer.</li>
+      <li>Take other bins and the bars change. The picture depends on a number we chose.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li>A histogram has steps, and its shape changes with the bins.</li><li><b>A KDE plot</b> draws the same shape as <b>one smooth curve</b>. KDE stands for kernel density estimate; read it as "a smoothed histogram".</li></ul>
+  <ul class="b" data-brk><li>First both together. Seaborn picks the bins, and <code>kde=True</code> adds the curve on top of the bars.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.histplot(data=df, x='calculated_discount',
+             kde=True)              # add a smooth curve
+plt.title('How big are our discounts?')
+plt.xlabel('Discount (percent)')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/14-histogram-with-kde.png" alt="A histogram of the discount percent with a smooth curve over it, highest near 60 percent" width="620"></div>
+    <ul class="b">
+      <li>The curve follows the tops of the bars, without the steps.</li>
+      <li>Now one peak shows, which five bars could not show.</li>
+      <li>Its highest point is near 60. About half the rows have a discount of 40 to 70 percent (884 of 1,716).</li>
+      <li>Few rows have a discount under 10 percent (79) or over 85 percent (56).</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Only the curve: <code>sns.kdeplot</code>.</b> Now on the price.</li></ul>
+  <div class="anat"><div class="a"><code>sns.kdeplot(data=df,</code><div class="m">a smooth curve, from the table</div></div><div class="a"><code>x='discounted_price',</code><div class="m">the column</div></div><div class="a"><code>fill=True)</code><div class="m">colour the area under it</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.kdeplot(data=df, x='discounted_price',
+            fill=True)              # colour under the curve
+plt.grid(axis='x', linestyle='--')  # dashed guide lines
+plt.title('Where our prices sit')
+plt.xlabel('Discounted price (rupees)')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>In Class 9, Low was the biggest price band. What will the curve look like?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>One tall peak on the left, a long tail to the right</div>
+    <div class="vopt">A hill in the middle</div>
+    <div class="vopt">Flat: all prices equally common</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/15-kde-prices.png" alt="A KDE curve of the discounted price: one tall peak near zero and a long thin tail to the right" width="620"></div>
+    <ul class="b">
+      <li><b>One tall peak on the left, then a long thin tail.</b> Most products are cheap. A few are very costly.</li>
+      <li>78% of the rows cost ₹2,000 or less. Only 50 rows cost more than ₹20,000. The costliest is ₹77,990.</li>
+      <li>The y axis says <b>Density</b>, not a count. Read the shape: where the curve is high, there are many rows.</li>
+      <li>The curve starts a little below 0. No price is negative: that is the smoothing.</li>
+      <li>The mean and the median, in a picture: a long tail pulls the mean (₹2,765) far from the median (₹684.5).</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 4</span>A KDE plot of delivery times is highest at 30 minutes and has a long thin tail that reaches 120 minutes. What does it say?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>Most deliveries take about 30 minutes; a few take much longer</button>
+      <button class="opt">Most deliveries take about 120 minutes</button>
+      <button class="opt">Exactly half of the deliveries take 30 minutes</button>
+      <button class="opt">Every time between 30 and 120 minutes is equally common</button>
+    </div>
+    <div class="expl"><b>Most take about 30 minutes; a few take much longer.</b> The curve is high where there are many rows, and low where there are few. A long thin tail means rare, large values.
+</div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> One column. Numbers: <code>sns.histplot</code> (bars; choose <code>bins</code>) or <code>sns.kdeplot</code> (a smooth curve). Categories: <code>sns.countplot</code>. Always finish: title, axis names, <code>plt.show()</code>.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> most of our products are cheap, with heavy discounts. An offer for "products under ₹2,000" covers more than three quarters of our rows.</div>
+</section>
+
+<section class="step" data-nav="Dots or a line" data-tag="Two columns">
+  <h2>Two columns: dots, or a line?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> six products. For each one I have the price and the units sold. Do costly products sell less?</div></div>
+  <ul class="b"><li>Two number columns now. <b><code>plt.scatter(x, y)</code> puts one dot per row</b>: across by the first value, up by the second.</li></ul>
+  <pre class="py" data-file="two.py" data-wide>price = [200, 500, 800, 1500, 3000, 4000]
+sold = [90, 70, 65, 40, 20, 12]
+
+plt.scatter(price, sold)     # one dot per product
+plt.xlabel('Price')
+plt.ylabel('Units sold')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>The dots go down to the right. What does that say?</div></div>
+  <div class="vote">
+    <div class="vopt">Costlier products sold more</div>
+    <div class="vopt" data-win>Costlier products sold fewer</div>
+    <div class="vopt">Price and sales are not related</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/16-scatter-tiny.png" alt="Six dots falling from top left to bottom right: costlier products sold fewer units" width="520"></div>
+    <ul class="b">
+      <li><b>Costlier products sold fewer.</b> As the price goes up (right), the units sold go down.</li>
+      <li>Each dot is one product. Nothing joins them, because one product does not lead to the next.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Why not <code>plt.plot</code>?</b> A line joins the points <b>in the order of the list</b>. The same six products, in another order:</li></ul>
+  <pre class="py" data-file="two.py" data-wide>mixed_price = [800, 4000, 200, 3000, 500, 1500]
+mixed_sold = [65, 12, 90, 20, 70, 40]
+
+plt.plot(mixed_price, mixed_sold)   # the same six products
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/17-line-wrong-order.png" alt="The same six products joined by a line in the order of the list: a zigzag that means nothing" width="520"></div>
+    <ul class="b">
+      <li>A zigzag. The data is the same; only the order of the rows changed.</li>
+      <li><b>A line is for an order that means something: time.</b> Day 1, day 2, day 3.</li>
+      <li>For separate things (products, customers, orders): dots.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> before asking "does a higher price hurt sales?", look at the dots. They show the direction, and the products that do not follow it.</div>
+</section>
+
+<section class="step" data-nav="Scatter plot" data-tag="Two columns">
+  <h2>A scatter plot: do costlier products get better ratings?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> do costlier products get better ratings? If they do, we push the premium range.</div></div>
+  <ul class="b"><li>Two number columns of our table: the price and the rating. One dot per row.</li></ul>
+  <div class="anat"><div class="a"><code>x='discounted_price',</code><div class="m">across: the price</div></div><div class="a"><code>y='rating',</code><div class="m">up: the rating</div></div><div class="a"><code>alpha=0.5</code><div class="m">half see-through dots</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.scatterplot(data=df, x='discounted_price',
+                y='rating',
+                alpha=0.5)        # see-through dots
+plt.title('Price against rating')
+plt.xlabel('Discounted price (rupees)')
+plt.ylabel('Rating')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Costlier products: rated higher, lower, or about the same?</div></div>
+  <div class="vote">
+    <div class="vopt">Higher</div>
+    <div class="vopt">Lower</div>
+    <div class="vopt" data-win>About the same</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/18-scatter-price-rating.png" alt="A scatter plot of discounted price against rating: a tall column of dots at low prices, most ratings between 3.5 and 4.5 at every price" width="620"></div>
+    <ul class="b">
+      <li><b>About the same.</b> At every price most ratings sit between 3.5 and 4.5. Price does not buy a better rating.</li>
+      <li>The tall column on the left: most products are cheap (the KDE plot said so).</li>
+      <li>All 6 ratings below 3 are cheap products, ₹1,299 or less. But most products are cheap, so that is where we would expect them. Six dots prove little.</li>
+      <li><code>alpha=0.5</code>: where many dots overlap, the colour gets darker. That shows the crowd.</li>
+      <li>One dot far to the right: ₹77,990, rated 4.7. A value far from the rest is an <b>outlier</b>.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 5</span>A scatter plot has ad spend on x and sales on y. The dots rise from the bottom left to the top right. What does the chart suggest?</div>
+    
+    <div class="opts">
+      <button class="opt">Sales fall when ad spend rises</button>
+      <button class="opt">Ad spend and sales are not related</button>
+      <button class="opt" data-ok>Higher ad spend goes with higher sales</button>
+      <button class="opt">It proves that ads cause the sales</button>
+    </div>
+    <div class="expl"><b>Higher ad spend goes with higher sales.</b> Rising dots: when x is larger, y tends to be larger. The chart shows that the two move together. It cannot prove that one causes the other: a festival week can lift both.
+<div class="diag plot"><img src="img/18b-ad-spend-sales.png" alt="A scatter plot of ad spend against sales: the dots rise from the bottom left to the top right, and two festival weeks sit at the top right" width="520"><div class="cap">Made-up numbers, one dot for each week. More ad spend goes with more sales. The two orange dots are festival weeks: both numbers are high there.</div></div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a premium price does not come with happier customers here. So price alone cannot be used as a sign of quality.</div>
+</section>
+
+<section class="step" data-nav="Extra: colour" data-tag="Two columns">
+  <h2>Extra: a third column, as colour</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> which categories are the costly dots?</div></div>
+  <ul class="b"><li><code>hue=</code> takes one more column and gives each of its values a <b>colour</b>. Seaborn adds the legend.</li><li>We use <code>big</code>: four categories, one colour each.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.scatterplot(data=big, x='discounted_price',
+                y='actual_price',
+                hue='category')   # a colour per category
+plt.title('Price paid against label price')
+plt.xlabel('Price paid (rupees)')
+plt.ylabel('Label price (rupees)')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/19-scatter-hue.png" alt="A scatter plot of discounted price against actual price, coloured by category: a rising band, the far right dots are Electronics" width="620"></div>
+    <ul class="b">
+      <li>A rising band: a higher label price goes with a higher price paid. No surprise, but good to see.</li>
+      <li>The dots far to the right are almost all one colour: <b>Electronics</b>. The costly products are Electronics.</li>
+      <li>Two columns as position, one as colour: three columns in one chart.</li>
+      <li>OfficeProducts has only 31 dots. They sit under the others, so its colour is hard to find.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> colour splits one cloud of dots into groups. It often shows that "the pattern" belongs to one category only.</div>
+</section>
+
+<section class="step" data-nav="Line plot" data-tag="Two columns">
+  <h2>A line plot: the average rating, month by month</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The store head:</b> month by month: how well rated are the products we sell? Does it change during the year?</div></div>
+  <ul class="b"><li>A number over <b>time</b>: a line. You know this chart: a price history, a share price, the steps per day on a fitness band.</li><li>First the twelve numbers. <code>month</code> is the column we made from the dates.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>monthly = df.groupby('month')['rating'].mean()
+print(monthly.round(2))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">month
+1     4.14
+2     4.11
+3     4.10
+4     4.12
+5     4.09
+6     4.14
+7     4.17
+8     4.15
+9     4.09
+10    4.07
+11    4.03
+12    4.00
+Name: rating, dtype: float64</div>
+    <ul class="b">
+      <li>A Series: the month numbers are its labels, the averages its values (Class 9). Each average is over the rows of that month.</li>
+      <li>Twelve numbers, all near 4.1. Is there a direction? Hard to see.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The line.</b> x: the labels of the Series. y: its values.</li></ul>
+  <div class="anat"><div class="a"><code>monthly.index</code><div class="m">the months, 1 to 12</div></div><div class="a"><code>monthly.values</code><div class="m">the average of each month</div></div><div class="a"><code>marker='o'</code><div class="m">a dot on each point</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(10, 6))
+plt.plot(monthly.index, monthly.values,   # months, averages
+         marker='o')                      # a dot on each
+plt.xticks(monthly.index)                 # a tick per month
+plt.grid(True, linestyle='--')            # guide lines
+plt.title('Average rating by month')
+plt.xlabel('Month')
+plt.ylabel('Average rating')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Run it. The line falls after July. <b>How big</b> is the fall from July to December?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>About 0.17 of a star</div>
+    <div class="vopt">About 1 star</div>
+    <div class="vopt">About 2 stars</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/20-line-monthly-rating.png" alt="A line plot of the average rating per month: up to July, then falling every month to December; the y axis runs from 4.00 to 4.17" width="660"></div>
+    <ul class="b">
+      <li><b>About 0.17 of a star.</b> It looks like a crash. Now read the y axis: it runs from 4.00 to 4.17.</li>
+      <li>Matplotlib zooms in on the values it gets. Small changes fill the whole chart.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The same data, with the y axis from 0 to 5</b>: <code>plt.ylim(0, 5)</code>.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(10, 6))
+plt.plot(monthly.index, monthly.values, marker='o')
+plt.xticks(monthly.index)
+plt.ylim(0, 5)                    # the y axis: from 0 to 5
+plt.title('Average rating by month')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/21-line-monthly-ylim.png" alt="The same line with the y axis from 0 to 5: almost flat, just above 4" width="660"></div>
+    <ul class="b">
+      <li>Almost flat. Both charts are true. One zooms in, one shows the full scale.</li>
+      <li><b>Always read the axis before the shape.</b></li>
+      <li>Still, the direction is real: from July the average fell five months in a row, from 4.17 to 4.00.</li>
+      <li>Careful with the meaning. A rating belongs to a <b>product</b>, not to an order. So the line says: late in the year, the rows are of lower-rated products. It does not say that products got worse.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 6</span>For which question is a line plot the right chart?</div>
+    
+    <div class="opts">
+      <button class="opt">How many rows are in each category?</button>
+      <button class="opt" data-ok>How did the number of orders change from week to week?</button>
+      <button class="opt">How are the ratings spread?</button>
+      <button class="opt">Do costlier products get better ratings?</button>
+    </div>
+    <div class="expl"><b>How the number of orders changed from week to week.</b> A line needs an order that means something, and time is that order. Rows per category: a count plot. The spread of ratings: a histogram. Price against rating: a scatter plot.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a line over time shows a slide early, while it is still small. Reading the axis keeps you from raising an alarm over 0.17 of a star.</div>
+</section>
+
+<section class="step" data-nav="Extra: month names" data-tag="Two columns">
+  <h2>Extra: month names on the axis</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The store head:</b> 1, 2, 3 on the axis? Write Jan, Feb, Mar.</div></div>
+  <ul class="b"><li>The tempting way: group by the month <b>name</b>.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>df['month_name'] = df['order_timestamp'].dt.month_name()
+by_name = df.groupby('month_name')['rating'].mean()
+print(by_name.index.tolist()[:4])</pre>
+  <div class="ask"><span class="ic">✋</span><div>In which order will the months come out?</div></div>
+  <div class="vote">
+    <div class="vopt">January, February, March, April</div>
+    <div class="vopt" data-win>April, August, December, February</div>
+    <div class="vopt">In the order of the rows</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">['April', 'August', 'December', 'February']</div>
+    <ul class="b">
+      <li><b>By the alphabet.</b> A groupby sorts its labels, and text sorts A to Z.</li>
+      <li>A line joins the points in that order: April to August to December. The chart would be wrong.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The fix:</b> keep the month <b>number</b> for the order, and write the names on the ticks.</li></ul>
+  <div class="anat"><div class="a"><code>plt.xticks(</code><div class="m">the marks on the x axis</div></div><div class="a"><code>monthly.index,</code><div class="m">where: 1 to 12</div></div><div class="a"><code>names)</code><div class="m">what to write there</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+         'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+plt.figure(figsize=(10, 6))
+plt.plot(monthly.index, monthly.values, marker='o')
+plt.xticks(monthly.index, names)   # 12 places, 12 names
+plt.title('Average rating by month')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/22-line-month-names.png" alt="The monthly line with month names Jan to Dec on the x axis, in calendar order" width="660"></div>
+    <ul class="b">
+      <li>The same line, in calendar order, with names a manager can read.</li>
+      <li>The rule from the dots-or-line step again: a line needs the right order. Numbers and real dates sort right. Month names do not.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a line chart in the wrong order still draws, and still looks like a trend. Check the order of the x axis first.</div>
+</section>
+
+<section class="step" data-nav="Box plot" data-tag="Groups">
+  <h2>A box plot: five numbers as a picture</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The operations team:</b> most deliveries are quick. But how late are the late ones? Nine orders, in minutes.</div></div>
+  <ul class="b"><li><b>The way we know</b>: <code>describe()</code>.</li></ul>
+  <pre class="py" data-file="box.py" data-wide>mins = pd.Series([25, 23, 45, 34, 21, 23, 26, 67, 89])
+print(mins.describe())</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">count     9.000000
+mean     39.222222
+std      23.836830
+min      21.000000
+25%      23.000000
+50%      26.000000
+75%      45.000000
+max      89.000000
+dtype: float64</div>
+    <ul class="b">
+      <li><code>50%</code> is the <b>median</b>, the middle value (Class 10): 26 minutes.</li>
+      <li><code>25%</code> and <code>75%</code>: a quarter of the orders took 23 or less, three quarters took 45 or less.</li>
+      <li>The mean, 39, is pulled up by the two slow orders.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The tool: a box plot.</b> It draws these numbers.</li></ul>
+  <pre class="py" data-file="box.py" data-wide>plt.figure(figsize=(4, 6))
+plt.boxplot(mins)            # five numbers, drawn
+plt.ylabel('Minutes')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>One order took 89 minutes. How will the chart show it?</div></div>
+  <div class="vote">
+    <div class="vopt">As the top of the box</div>
+    <div class="vopt" data-win>As a separate circle, above the rest</div>
+    <div class="vopt">It is left out</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/23-boxplot-tiny.png" alt="A box plot of nine delivery times: a box from 23 to 45, a line at 26, a whisker up to 67 and one circle at 89" width="300"></div>
+    <ul class="b">
+      <li><b>As a separate circle.</b> A value far from the rest is drawn on its own: an outlier.</li>
+    </ul>
+    
+  </div>
+  <div class="diag plot"><img src="img/24-boxplot-parts.png" alt="The same box plot lying down, with labels: smallest 21, 25 percent 23, median 26, 75 percent 45, whisker end 67, outlier 89" width="660"><div class="cap">The same nine numbers, lying down, with a name on each part.</div></div>
+  <table class="tbl" data-cells>
+    <tr><th>The part</th><th>What it shows</th></tr>
+    <tr><td>The box</td><td>the middle half of the values: from the 25% mark to the 75% mark (23 to 45)</td></tr>
+    <tr><td>The line in the box</td><td>the median (26)</td></tr>
+    <tr><td>The two whiskers</td><td>how far the other values reach (down to 21, up to 67)</td></tr>
+    <tr><td>A circle</td><td>a value far from the rest: more than one and a half box-lengths beyond the box (89)</td></tr>
+  </table>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "usually 26 minutes, half the orders between 23 and 45, one took 89": a box plot says all of it at once. The circle is the order to investigate.</div>
+</section>
+
+<section class="step" data-nav="Boxes by category" data-tag="Groups">
+  <h2>Ratings by category: four boxes side by side</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> which category has the most uneven ratings? Where are the badly rated products?</div></div>
+  <ul class="b"><li><b>The way we know</b>: one number per category.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>print(big.groupby('category')['rating'].median())</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">category
+Computers&amp;Accessories    4.2
+Electronics              4.1
+Home&amp;Kitchen             4.1
+OfficeProducts           4.3
+Name: rating, dtype: float64</div>
+    <ul class="b">
+      <li>The four medians are almost the same: 4.1 to 4.3.</li>
+      <li>Is that the whole story? A median hides what happens far from the middle.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>One box per category.</b> <code>x</code> is the category, <code>y</code> is the number.</li></ul>
+  <div class="anat"><div class="a"><code>x='category',</code><div class="m">one box for each value</div></div><div class="a"><code>y='rating',</code><div class="m">the numbers inside each box</div></div><div class="a"><code>data=big</code><div class="m">the four large categories</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(10, 6))
+sns.boxplot(data=big, x='category',   # one box per category
+            y='rating',               # of this number
+            color='skyblue')
+plt.title('Ratings by category')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Which category has the longest tail of low ratings?</div></div>
+  <div class="vote">
+    <div class="vopt">Electronics</div>
+    <div class="vopt" data-win>Home&amp;Kitchen</div>
+    <div class="vopt">OfficeProducts</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/25-boxplot-by-category.png" alt="Four box plots of rating, one per category: similar medians, Home and Kitchen with the lowest box and many low circles down to 2.3" width="660"></div>
+    <ul class="b">
+      <li><b>Home&amp;Kitchen.</b> Its box sits lowest (3.9 to 4.2), and its circles go furthest down, to 2.3: its quality is uneven.</li>
+      <li>The four middle lines are close together. The medians did not show the difference; the circles do.</li>
+      <li>OfficeProducts: a small, tight box, the highest median (4.3), nothing below 4.0. But it has only 31 rows.</li>
+      <li>Each circle is one row far from the rest: a product to open and check.</li>
+      <li>The boxes stand in the order the categories first appear in the table, not from A to Z.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 7</span>In a box plot, what does the line inside the box show?</div>
+    
+    <div class="opts">
+      <button class="opt">The mean of the values</button>
+      <button class="opt">The most common value</button>
+      <button class="opt">The largest value</button>
+      <button class="opt" data-ok>The median: half the values are below it, half above</button>
+    </div>
+    <div class="expl"><b>The median.</b> The box runs from the 25% mark to the 75% mark, and the line inside is the 50% mark: the middle value. The mean is not drawn.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the quality team now knows where to look first: the low circles of Home&Kitchen. An average per category would have sent them nowhere.</div>
+</section>
+
+<section class="step" data-nav="Extra: violin plot" data-tag="Groups">
+  <h2>Extra: a violin plot, a box plot with a shape</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The quality team:</b> the same ratings. Where exactly do they pile up inside each category?</div></div>
+  <ul class="b"><li>A box plot shows five numbers. It does not show <b>where the values crowd</b>.</li><li><b>A violin plot</b> is a KDE curve for each group, turned on its side and mirrored. Wide means many rows there.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(10, 6))
+sns.violinplot(data=big, x='category', y='rating',
+               inner='quartile',     # lines at 25, 50, 75%
+               color='skyblue')
+plt.title('Ratings by category')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/26-violin-by-category.png" alt="Four violin plots of rating by category: wide near 4.1 to 4.3, Home and Kitchen with a long thin neck down to about 2.3" width="660"></div>
+    <ul class="b">
+      <li>Each violin is widest near 4.1 to 4.3: that is where the ratings crowd.</li>
+      <li>The dashed lines inside are the 25%, 50% and 75% marks: the box, drawn as lines.</li>
+      <li>Home&amp;Kitchen has a long thin neck going down: a few very low ratings. The box plot showed them as circles.</li>
+      <li>The tips go a little past the real values (the smoothing again).</li>
+    </ul>
+    
+  </div>
+  <table class="tbl">
+    <tr><th></th><th>Box plot</th><th>Violin plot</th></tr>
+    <tr><td>Shows</td><td>the median, the middle half, the outliers one by one</td><td>the shape: where the values crowd</td></tr>
+    <tr><td>Best for</td><td>a report: clear numbers, clear outliers</td><td>comparing shapes, with many rows per group</td></tr>
+    <tr><td>Weak when</td><td>two groups have the same box but different shapes</td><td>a group has very few rows: the curve is a guess</td></tr>
+  </table>
+  <div class="take biz"><b class="who">Why the business needs this:</b> two categories can have the same median and the same box, and still look different inside. The violin shows it.</div>
+</section>
+
+<section class="step" data-nav="Grouped bars" data-tag="Groups">
+  <h2>Grouped bars: two categories at once</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The marketing team:</b> do products that say "durable" get better ratings? Show it category by category.</div></div>
+  <ul class="b"><li>One number (the rating), split by <b>two</b> categories: the category, and whether the description says "durable".</li><li><b>The way we know</b>: split the table in two, and group each half.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>yes = big[big['contains_durable']]
+no = big[big['contains_durable'] == False]
+print(yes.groupby('category')['rating'].mean().round(2))
+print(no.groupby('category')['rating'].mean().round(2))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">category
+Computers&amp;Accessories    4.15
+Electronics              4.13
+Home&amp;Kitchen             3.94
+Name: rating, dtype: float64
+category
+Computers&amp;Accessories    4.17
+Electronics              4.09
+Home&amp;Kitchen             4.06
+OfficeProducts           4.31
+Name: rating, dtype: float64</div>
+    <ul class="b">
+      <li>Two lists. To compare, you read them line against line.</li>
+      <li>The first list has three rows only: no OfficeProducts row says "durable".</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The tool: <code>sns.barplot</code> with <code>hue</code>.</b> It takes the <b>mean</b> of <code>y</code> for each bar. No groupby needed.</li></ul>
+  <div class="anat"><div class="a"><code>x='category', y='rating',</code><div class="m">one group of bars per category; height: the mean rating</div></div><div class="a"><code>hue='contains_durable',</code><div class="m">inside each group: one bar per value</div></div><div class="a"><code>errorbar=None</code><div class="m">no extra marks on the bars</div></div></div>
+  <ul class="b"><li>A styling tip: <code>loc=</code> says where the legend goes. The tops of the bars carry the answer, so we keep the legend away from them.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(10, 6))
+sns.barplot(data=big, x='category', y='rating',
+            hue='contains_durable',   # two bars per category
+            errorbar=None)            # plain bars
+plt.legend(title='Says durable?',
+           loc='lower right')         # off the bar tops
+plt.title('Average rating: durable or not')
+plt.ylabel('Average rating')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Do the "durable" bars stand taller?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes, clearly taller</div>
+    <div class="vopt" data-win>No: about the same height</div>
+    <div class="vopt">Much shorter</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/27-grouped-bars.png" alt="Grouped bars of average rating per category, one bar for products that say durable and one for the others: all near 4.1, OfficeProducts has one bar only" width="660"></div>
+    <ul class="b">
+      <li><b>About the same height.</b> Every bar is near 4.1.</li>
+      <li>Saying "durable" does not go with a higher rating. In Home&amp;Kitchen it is a little lower: 3.94 against 4.06.</li>
+      <li>OfficeProducts has one bar: none of its rows says "durable".</li>
+      <li>The "durable" bars stand on 262, 70 and 48 ratings. A small gap on 48 ratings is weak evidence.</li>
+      <li>A chart shows what goes together. It does not show what causes what.</li>
+    </ul>
+    
+  </div>
+  <div class="take blk"><b>Block recap:</b> Two columns. Two numbers: <code>sns.scatterplot</code>. A number over time: <code>plt.plot</code>. A number by a category: <code>sns.boxplot</code> (or <code>sns.violinplot</code>). Add <code>hue</code> for one more category.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the word "durable" in a description does not lift the rating. Marketing should not expect the word alone to do it.</div>
+</section>
+
+<section class="step" data-nav="Recap">
+  <h2>Recap</h2>
+  <div class="ask"><span class="ic">✍️</span><div>Two minutes. Three points you would tell a friend who missed today. <span class="timer" data-sec="120"></span></div></div>
+  <button class="rv" data-reveal="next">Compare</button>
+  <div class="reveal">
+    
+    <ul class="b"><li>The chart follows from the question: how many columns, and are they numbers or categories?</li><li>One number column: a histogram or a KDE plot. One category column: a count plot.</li><li>Two numbers: a scatter plot. A number over time: a line plot. A number by a category: a box plot.</li><li>Every chart gets a title and names on its axes. Read the axis before the shape.</li><li>A chart shows what goes together, not what causes what.</li></ul>
+  </div>
+  <ul class="b" data-brk><li><b>Which chart answered each question?</b> Say the chart, then click the cell.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Who asked</th><th>The question</th><th>The chart</th></tr>
+    <tr><td>The store head</td><td>Month by month: how well rated are the products we sell?</td><td>A line plot: <code>plt.plot</code></td></tr>
+    <tr><td>Category managers</td><td>Which categories fill our catalogue, and which are tiny?</td><td>A count plot: <code>sns.countplot</code></td></tr>
+    <tr><td>The quality team</td><td>The same ratings, with their shape</td><td>A violin plot: <code>sns.violinplot</code></td></tr>
+    <tr><td>The pricing team</td><td>Do costlier products get better ratings?</td><td>A scatter plot: <code>sns.scatterplot</code></td></tr>
+    <tr><td>The customer experience head</td><td>Are our customers happy? All the ratings in one picture</td><td>A histogram: <code>sns.histplot</code></td></tr>
+    <tr><td>The marketing team</td><td>Do products that say "durable" rate higher, category by category?</td><td>Grouped bars: <code>sns.barplot</code> with <code>hue</code></td></tr>
+    <tr><td>The pricing team</td><td>Where do our prices and discounts sit?</td><td>A KDE plot: <code>sns.kdeplot</code></td></tr>
+    <tr><td>Category managers</td><td>Which category has the most uneven ratings?</td><td>A box plot: <code>sns.boxplot</code></td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>The business questions, answered</b>:</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The question</th><th>Our answer</th></tr>
+    <tr><td>Are our customers happy?</td><td>Mostly yes. Almost every rating is between 3.5 and 4.5, the mean is 4.11, and only 6 rows are below 3.</td></tr>
+    <tr><td>Which categories fill the catalogue?</td><td>Three: Computers&amp;Accessories (647 rows), Electronics (595), Home&amp;Kitchen (444). Five categories have 1 or 2 rows.</td></tr>
+    <tr><td>Where do our prices and discounts sit?</td><td>Most products are cheap: 78% cost ₹2,000 or less, with a long tail up to ₹77,990. About half the rows have a discount of 40 to 70 percent.</td></tr>
+    <tr><td>Do costlier products get better ratings?</td><td>No. Most ratings sit between 3.5 and 4.5 at every price.</td></tr>
+    <tr><td>Month by month: how well rated are the products we sell?</td><td>Almost the same all year. A small slide from 4.17 in July to 4.00 in December: lower-rated products in the later rows.</td></tr>
+    <tr><td>Which category has the most uneven ratings?</td><td>Home&amp;Kitchen: the lowest box, and low ratings down to 2.3.</td></tr>
+    <tr><td>The same ratings, with their shape</td><td>Each category crowds near 4.1 to 4.3. Home&amp;Kitchen has a thin tail of low ratings.</td></tr>
+    <tr><td>Do "durable" products rate higher?</td><td>No. The bars are almost equal in every category.</td></tr>
+  </table>
+  <div class="take">Next class: charts with three and more columns (pair plots, heatmaps), and the first steps in probability.</div>
+</section>
+
+</div></main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>
