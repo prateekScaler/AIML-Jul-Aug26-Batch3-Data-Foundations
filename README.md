@@ -27,6 +27,10 @@ Every class has an interactive class page, full notes, runnable code and a noteb
 - [Food Delivery Restaurant Analysis: a project guide for your resume](Projects/Food-Delivery-Restaurant-Analysis/README.md). Build the restaurant analysis from Classes 1 to 7 as your own project, write honest resume lines, and practise interview questions with model answers.
 - [Data Foundations in industry](https://prateekscaler.github.io/AIML-Jul-Aug26-Batch3-Data-Foundations/Industry-Guide/). Which tools people use at work, what to learn next, real cases, real datasets, and four projects for your resume.
 
+## Cheat sheets
+
+- [Data Visualization Cheat Sheet (PDF)](https://drive.google.com/file/d/1EDV3aiBRzw8zgGD7i0wj3mmCWOt541P4/view). Matplotlib and Seaborn: the parts of a chart, and the code for each chart type.
+
 ## What we have covered so far
 
 | Class | Concepts covered in class |
