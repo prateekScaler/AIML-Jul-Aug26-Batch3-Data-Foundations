@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Foundations in industry · AIML Jul-Aug26 Batch 3</title>
+<meta name="description" content="How NumPy, pandas, Matplotlib and Seaborn are used at work, which other tools teams use, real case studies, datasets and resume projects for the AI era.">
+<style>
+:root{
+  color-scheme: light;
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --faint:#94a3b8;
+  --rule:#e2e8f0; --rule-2:#cbd5e1; --bg:#ffffff; --tint:#f8fafc;
+  --accent:#4338ca; --accent-soft:#eef2ff;
+  --bar:#257de0; --bar-off:#cbd5e1;
+  --warn:#c2410c; --good:#047857;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --w: 1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:72px; -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font);
+  font-size:clamp(17px, 0.55vw + 14px, 21px); line-height:1.55; overflow-x:hidden}
+a{color:var(--accent); text-underline-offset:3px; text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+code{font-family:var(--mono); font-size:.86em; background:var(--tint); padding:.05em .3em; border-radius:4px; word-break:break-word}
+.wrap{max-width:var(--w); margin:0 auto; padding:0 clamp(18px, 4vw, 48px)}
+h1,h2,h3,h4{line-height:1.15; margin:0; letter-spacing:-.01em}
+p{margin:.4em 0 0}
+ul{margin:.4em 0 0; padding-left:1.2em}
+li{margin:.25em 0}
+.muted{color:var(--muted)}
+.small{font-size:.82em}
+.src{font-size:.74em; color:var(--muted); margin-top:.6em}
+.src a{color:var(--muted)}
+
+/* top nav */
+.nav{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); border-bottom:1px solid var(--rule); backdrop-filter:saturate(1.2) blur(6px)}
+.nav .wrap{display:flex; max-width:1400px; align-items:center; gap:18px; height:56px}
+@media (min-width:701px) and (max-width:1399px){ .nav .brand{display:none} .nav ol a{padding:6px 8px} }
+@media (min-width:1100px){ .nav .wrap ol{justify-content:center; mask-image:none} }
+.nav .brand{font-weight:700; font-size:.8em; white-space:nowrap; color:var(--ink); text-decoration:none}
+.nav ol{list-style:none; display:flex; gap:4px; margin:0; padding:0; overflow-x:auto; scrollbar-width:none; flex:1; mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.nav ol::-webkit-scrollbar{display:none}
+.nav li{margin:0}
+.nav a{display:block; padding:6px 10px; font-size:.74em; color:var(--muted); text-decoration:none; white-space:nowrap; border-radius:999px}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--ink); background:var(--accent-soft); font-weight:600}
+@media (max-width:700px){ .nav .brand{display:none} .nav .wrap{height:50px} }
+
+/* hero */
+header.hero{padding:clamp(48px,8vw,110px) 0 clamp(28px,4vw,48px)}
+.kicker{font-size:.78em; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+.hero h1{font-size:clamp(2.3em, 5.4vw, 4.4em); margin-top:.25em; font-weight:800; letter-spacing:-.03em}
+.hero .lede{font-size:clamp(1.15em, 1.6vw, 1.5em); color:var(--ink-2); max-width:34em; margin-top:.7em; line-height:1.4}
+.hero .lede b{color:var(--ink)}
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0; margin-top:clamp(32px,5vw,56px); border-top:1px solid var(--rule)}
+.tile{padding:22px 22px 6px 0; border-right:1px solid var(--rule); margin-right:22px}
+.tile:last-child{border-right:0}
+.tile .n{font-size:clamp(2em, 3.6vw, 3em); font-weight:800; letter-spacing:-.03em; line-height:1}
+.tile .n.sm{font-size:clamp(1.6em, 2.6vw, 2.3em); white-space:nowrap}
+.tile .t{font-size:.86em; margin-top:.5em; color:var(--ink-2)}
+@media (max-width:900px){ .tiles{grid-template-columns:repeat(2, minmax(0,1fr))} .tile:nth-child(2){border-right:0} .tile{border-bottom:1px solid var(--rule)} }
+@media (max-width:480px){ .tiles{grid-template-columns:1fr} .tile{border-right:0; margin-right:0} }
+
+/* sections */
+section.sec{padding:clamp(56px,8vw,110px) 0 0}
+.sec > .wrap > .head{border-top:2px solid var(--ink); padding-top:18px; margin-bottom:clamp(22px,3vw,36px)}
+.head .num{font-size:.78em; color:var(--muted); font-weight:600; letter-spacing:.06em}
+.head h2{font-size:clamp(1.7em, 3.4vw, 2.7em); font-weight:800; letter-spacing:-.02em; margin-top:.15em}
+.head p{font-size:1.08em; color:var(--ink-2); max-width:38em}
+h3.sub{font-size:clamp(1.15em,1.6vw,1.4em); margin:clamp(34px,4vw,52px) 0 .5em; font-weight:700}
+
+/* verdict rows */
+.verdicts{border-top:1px solid var(--rule)}
+.vrow{display:grid; grid-template-columns: 11em 1fr; gap:8px 28px; padding:20px 0; border-bottom:1px solid var(--rule)}
+.vrow .tool{font-weight:800; font-size:1.15em}
+.vrow .say{font-size:1.15em; font-weight:600}
+.vrow .meta{grid-column:2; color:var(--ink-2); font-size:.92em}
+.vrow .meta b{color:var(--ink); font-weight:600}
+@media (max-width:700px){ .vrow{grid-template-columns:1fr} .vrow .meta{grid-column:1} }
+.pill{display:inline-block; font-size:.68em; font-weight:700; letter-spacing:.03em; padding:.18em .6em; border-radius:999px; vertical-align:.18em; white-space:nowrap}
+.p-yes{background:#dcfce7; color:#065f46}
+.p-now{background:var(--accent); color:#fff}
+.p-next{background:#fff; color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--accent)}
+.p-name{background:#f1f5f9; color:#475569}
+.p-mis{background:#ffedd5; color:#9a3412}
+.p-win{background:#d1fae5; color:#065f46}
+.p-in{background:#eef2ff; color:#3730a3}
+.p-lvl{background:#f1f5f9; color:#334155}
+
+/* charts: horizontal bars, plain HTML */
+.charts{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(28px,4vw,56px); margin-top:clamp(28px,3vw,40px)}
+.charts.one{grid-template-columns:1fr}
+@media (max-width:820px){ .charts{grid-template-columns:1fr} }
+figure.chart{margin:0}
+.chart .ct{font-weight:700; font-size:1em}
+.chart .cs{font-size:.8em; color:var(--muted); margin-top:.2em}
+.bars{margin-top:14px}
+.b{display:grid; grid-template-columns: 9.5em 1fr; align-items:center; gap:12px; padding:4px 0; border-radius:4px}
+.b .l{font-size:.86em; text-align:right; color:var(--ink-2); overflow-wrap:anywhere}
+.b .tr{position:relative; height:26px; display:flex; align-items:center}
+.b .f{height:18px; width:calc(var(--v) * 1%); max-width:100%; background:var(--bar); border-radius:0 4px 4px 0; min-width:3px}
+.b.off .f{background:var(--bar-off)}
+.b .v{font-size:.82em; font-weight:700; margin-left:8px; white-space:nowrap; font-variant-numeric:tabular-nums}
+.b:hover{background:var(--tint)}
+.b:hover .f{filter:brightness(.92)}
+.bars.long .b{grid-template-columns: 13em 1fr}
+@media (max-width:480px){ .b, .bars.long .b{grid-template-columns: 7.2em 1fr; gap:8px} .b .l{font-size:.8em} }
+.chart .note{font-size:.8em; color:var(--muted); margin-top:10px}
+
+/* expanders */
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+details > summary{list-style:none; cursor:pointer; padding:14px 34px 14px 0; position:relative; font-weight:600}
+details > summary::-webkit-details-marker{display:none}
+details > summary::after{content:"+"; position:absolute; right:4px; top:10px; font-size:1.4em; font-weight:400; color:var(--muted); transition:transform .2s}
+details[open] > summary::after{content:"\2212"}
+details > .body{padding:0 0 20px; color:var(--ink-2)}
+details > .body > *:first-child{margin-top:0}
+.more{margin-top:14px}
+.more > summary{font-size:.86em; color:var(--accent); font-weight:600}
+
+/* map rows: class -> job -> sql */
+.maprow{display:grid; grid-template-columns: 4.2em 1.1fr 1.6fr 1.2fr; gap:6px 22px; padding:14px 0; border-bottom:1px solid var(--rule); align-items:baseline}
+.maprow.h{font-size:.72em; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:700; border-bottom:1px solid var(--rule-2); padding-bottom:8px}
+.maprow .c a{font-weight:700; text-decoration:none}
+.maprow .k{font-weight:600}
+.maprow .q{font-family:var(--mono); font-size:.78em; color:var(--ink-2)}
+@media (max-width:820px){
+  .maprow{grid-template-columns: 3.2em 1fr} .maprow .j, .maprow .q{grid-column:2}
+  .maprow.h{display:none}
+  .maprow .q::before{content:"SQL: "; font-family:var(--font); color:var(--muted)}
+}
+
+/* flow picture */
+.flow{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:0; margin-top:10px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.stage{padding:18px 16px 18px 0; position:relative; border-right:1px solid var(--rule); margin-right:16px}
+.stage:last-child{border-right:0; margin-right:0}
+.stage .sn{font-size:.72em; font-weight:700; color:var(--muted); letter-spacing:.06em}
+.stage h4{font-size:1.05em; margin-top:.2em}
+.stage .what{font-size:.8em; color:var(--muted); margin-top:.3em}
+.stage .tools{margin-top:.7em; display:flex; flex-wrap:wrap; gap:6px}
+.stage .tools span{font-size:.74em; padding:.15em .55em; border-radius:999px; background:#f1f5f9; color:#334155}
+.stage .tools span.you{background:var(--bar); color:#fff; font-weight:700}
+.stage::after{content:""; position:absolute; right:-9px; top:26px; width:16px; height:16px; background:#fff; border-top:1px solid var(--rule-2); border-right:1px solid var(--rule-2); transform:rotate(45deg)}
+.stage:last-child::after{display:none}
+.stage.here{background:linear-gradient(180deg, #eff6ff, rgba(239,246,255,0))}
+.youare{font-size:.78em; color:var(--bar); font-weight:700; margin-top:.6em}
+@media (max-width:980px){
+  .flow{grid-template-columns:1fr; border-bottom:0}
+  .stage{border-right:0; margin-right:0; border-bottom:1px solid var(--rule); padding:16px 0 16px 0; display:grid; grid-template-columns:2.2em 1fr; column-gap:10px}
+  .stage > *{grid-column:2} .stage .sn{grid-column:1; grid-row:1 / span 3; font-size:1.2em}
+  .stage::after{right:auto; left:6px; top:auto; bottom:-9px; transform:rotate(135deg)}
+  .stage.here{padding-left:8px}
+}
+
+/* filter buttons */
+.filters{display:flex; flex-wrap:wrap; gap:8px 6px; align-items:center; margin:0 0 18px}
+.filters .lab{font-size:.74em; color:var(--muted); font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-right:6px}
+.filters + .filters{margin-top:-8px}
+.fb{font:inherit; font-size:.8em; border:1px solid var(--rule-2); background:#fff; color:var(--ink-2); padding:.35em .85em; border-radius:999px; cursor:pointer}
+.fb:hover{border-color:var(--ink-2)}
+.fb[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+.count{font-size:.78em; color:var(--muted); margin-left:6px}
+.hide{display:none !important}
+
+/* toolbox rows */
+.trow{display:grid; grid-template-columns: 12em 1fr 9em; gap:4px 24px; padding:16px 0; border-bottom:1px solid var(--rule); align-items:baseline}
+.trow:first-of-type{border-top:1px solid var(--rule)}
+.trow .nm{font-weight:800}
+.trow .rl{font-size:.74em; color:var(--muted); margin-top:.25em; font-weight:400}
+.trow .ds{color:var(--ink-2)}
+.trow .ds .when{display:block; color:var(--muted); font-size:.88em; margin-top:.2em}
+.trow .lb{text-align:right}
+@media (max-width:760px){ .trow{grid-template-columns:1fr} .trow .lb{text-align:left; order:-1} }
+
+/* roles */
+.roles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0; border-top:1px solid var(--rule)}
+.role{padding:20px 20px 20px 0; border-right:1px solid var(--rule); margin-right:20px}
+.role:last-child{border-right:0; margin-right:0}
+.role h4{font-size:1.15em}
+.role .q{font-size:.92em; color:var(--ink-2); margin-top:.4em; font-style:italic}
+.role dl{margin:.8em 0 0; font-size:.86em}
+.role dt{font-size:.72em; color:var(--muted); font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-top:.8em}
+.role dd{margin:.15em 0 0}
+@media (max-width:980px){ .roles{grid-template-columns:repeat(2, minmax(0,1fr))} .role:nth-child(2){border-right:0} .role{border-bottom:1px solid var(--rule)} }
+@media (max-width:560px){ .roles{grid-template-columns:1fr} .role{border-right:0; margin-right:0} }
+
+.path{list-style:none; counter-reset:p; padding:0; margin:6px 0 0; border-top:1px solid var(--rule)}
+.path li{counter-increment:p; display:grid; grid-template-columns:2.6em 1fr; gap:4px 14px; padding:14px 0; border-bottom:1px solid var(--rule); margin:0}
+.path li::before{content:counter(p); font-size:1.5em; font-weight:800; color:var(--bar); line-height:1.1; grid-row:1 / span 2}
+.path li b{font-size:1.05em}
+.path li span{color:var(--muted); font-size:.88em}
+
+/* two lists side by side */
+.two{display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,56px)}
+@media (max-width:760px){ .two{grid-template-columns:1fr} }
+.two h4{font-size:1.05em; padding-bottom:8px; border-bottom:2px solid var(--ink)}
+.two ul{list-style:none; padding:0}
+.two li{padding:10px 0; border-bottom:1px solid var(--rule); margin:0}
+
+/* toy vs strong */
+.vs{border-top:1px solid var(--rule)}
+.vsr{display:grid; grid-template-columns:8em 1fr 1fr; gap:4px 24px; padding:12px 0; border-bottom:1px solid var(--rule); align-items:baseline}
+.vsr.h{font-size:.72em; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:700}
+.vsr .a{font-weight:700}
+.vsr .toy{color:var(--muted)}
+@media (max-width:700px){ .vsr{grid-template-columns:1fr} .vsr.h{display:none} .vsr .toy::before{content:"Toy: "; font-weight:700} .vsr .strong::before{content:"Strong: "; font-weight:700} }
+
+/* cases, datasets, projects: list items with expanders */
+.item{border-bottom:1px solid var(--rule); padding:20px 0}
+.items .item:first-child{border-top:1px solid var(--rule)}
+.item .top{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center}
+.item .yr{font-size:.78em; color:var(--muted); font-weight:700}
+.item h4{font-size:clamp(1.12em,1.6vw,1.35em); margin-top:.3em}
+.item .one{color:var(--ink-2); margin-top:.3em; max-width:46em}
+.item .tie{font-size:.86em; margin-top:.5em}
+.item .tie b{font-weight:700}
+.item details{border:0; margin-top:6px}
+.item details > summary{padding:6px 30px 6px 0; font-size:.86em; color:var(--accent); display:inline-block}
+.item details > summary::after{top:0; font-size:1.2em}
+.item details > .body{padding:4px 0 4px; font-size:.94em}
+.kv{display:grid; grid-template-columns: 9em 1fr; gap:6px 18px; margin-top:4px}
+.kv dt{font-size:.74em; color:var(--muted); font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding-top:.25em}
+.kv dd{margin:0}
+@media (max-width:640px){ .kv{grid-template-columns:1fr; gap:2px} .kv dd{margin-bottom:10px} }
+.resume{font-family:var(--mono); font-size:.84em; background:var(--tint); padding:10px 12px; border-left:3px solid var(--bar); margin:0; white-space:normal}
+
+/* shelf */
+.shelf{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 clamp(24px,3vw,40px)}
+@media (max-width:980px){ .shelf{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (max-width:600px){ .shelf{grid-template-columns:1fr} }
+.shelf h4{font-size:1em; border-bottom:2px solid var(--ink); padding:22px 0 8px}
+.shelf ul{list-style:none; padding:0; margin:0}
+.shelf li{padding:10px 0; border-bottom:1px solid var(--rule); margin:0}
+.shelf li a{font-weight:700}
+.shelf li span{display:block; font-size:.84em; color:var(--muted)}
+
+.sources ol{padding-left:1.4em; font-size:.82em; color:var(--ink-2)}
+.sources li{margin:.45em 0}
+footer{margin-top:clamp(60px,8vw,110px); border-top:1px solid var(--rule); padding:28px 0 60px; font-size:.8em; color:var(--muted)}
+.callout{font-size:1.15em; font-weight:600; max-width:40em; margin-top:clamp(24px,3vw,36px); padding-left:16px; border-left:3px solid var(--bar)}
+.lvl-dots{letter-spacing:2px; color:var(--bar)}
+@media print{ .nav, .filters{display:none} details > .body{display:block} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Data Foundations in industry</a>
+    <ol>
+      <li><a href="#answer">Short answer</a></li>
+      <li><a href="#map">Class to job</a></li>
+      <li><a href="#flow">The flow</a></li>
+      <li><a href="#toolbox">Toolbox</a></li>
+      <li><a href="#roles">Roles and path</a></li>
+      <li><a href="#ai">AI era</a></li>
+      <li><a href="#cases">Case studies</a></li>
+      <li><a href="#data">Datasets</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#shelf">Resources</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">Data Foundations · AIML Jul-Aug26 Batch 3</div>
+    <h1>Data Foundations in industry</h1>
+    <p class="lede">Is what you learned used at work? <b>Yes.</b> pandas and NumPy are the most used tools for data work in Python. <b>The next skill to add is SQL.</b> This page shows the tools, the jobs, real cases, real data and projects worth building.</p>
+    <div class="tiles">
+      <div class="tile"><div class="n">80%</div><div class="t">of Python users who explore and clean data use pandas.</div><div class="src"><a href="https://lp.jetbrains.com/python-developers-survey-2024/">Python Developers Survey 2024</a>, published 2025</div></div>
+      <div class="tile"><div class="n">58.4%</div><div class="t">of developers worked a lot in SQL last year. Only JavaScript was higher.</div><div class="src"><a href="https://survey.stackoverflow.co/2026/technology">Stack Overflow survey 2026</a></div></div>
+      <div class="tile"><div class="n">48%</div><div class="t">of developers trust AI output only when they can check it easily.</div><div class="src"><a href="https://survey.stackoverflow.co/2026/ai">Stack Overflow survey 2026</a></div></div>
+      <div class="tile"><div class="n sm">72% vs 24%</div><div class="t">of data teams put AI on writing code, against AI on testing and quality.</div><div class="src"><a href="https://www.getdbt.com/resources/state-of-analytics-engineering-2026">dbt Labs report 2026</a></div></div>
+    </div>
+    <p class="src">Figures checked on 16 December 2026. Who answered each survey is listed under <a href="#sources">Sources</a>.</p>
+  </div>
+</header>
+
+<!-- 1 -->
+<section class="sec" id="answer">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">01</div>
+      <h2>The short answer, tool by tool</h2>
+      <p>Each tool from class: is it used at work, by whom, and when people pick something else.</p>
+    </div>
+
+    <div class="verdicts">
+      <div class="vrow">
+        <div class="tool">pandas</div>
+        <div class="say"><span class="pill p-yes">Used daily</span> The default table tool in Python.</div>
+        <div class="meta"><b>Who:</b> analysts, data scientists, ML engineers. <b>For:</b> cleaning, joining, summarising. <b>Something else when:</b> the data lives in a big database (people use SQL there), or files grow too large (Polars, DuckDB, Spark).</div>
+      </div>
+      <div class="vrow">
+        <div class="tool">NumPy</div>
+        <div class="say"><span class="pill p-yes">Used daily</span> Mostly underneath other tools.</div>
+        <div class="meta"><b>Who:</b> everyone, often without noticing: pandas, scikit-learn and PyTorch are built on arrays. <b>For:</b> maths on whole columns, ML features, images. <b>You write it directly:</b> more in ML work than in reports.</div>
+      </div>
+      <div class="vrow">
+        <div class="tool">Matplotlib</div>
+        <div class="say"><span class="pill p-yes">Used</span> The base layer for Python charts.</div>
+        <div class="meta"><b>Who:</b> data scientists, researchers. <b>For:</b> charts in notebooks and reports; Seaborn and pandas draw with it. <b>Something else when:</b> managers need a live dashboard (Power BI, Tableau) or a chart on a web page (Plotly).</div>
+      </div>
+      <div class="vrow">
+        <div class="tool">Seaborn</div>
+        <div class="say"><span class="pill p-yes">Used</span> For exploring data quickly.</div>
+        <div class="meta"><b>Who:</b> analysts and data scientists in notebooks. <b>For:</b> histograms, box plots, grouped charts in one line. <b>Something else when:</b> the chart goes to a business audience every week (a BI dashboard).</div>
+      </div>
+      <div class="vrow">
+        <div class="tool">Jupyter notebooks</div>
+        <div class="say"><span class="pill p-yes">Standard</span> The notebook format is everywhere.</div>
+        <div class="meta"><b>Where:</b> JupyterLab, VS Code (it opens <code>.ipynb</code> files), Databricks, cloud notebooks. <b>Something else when:</b> code must run every day without a person. Then it moves into <code>.py</code> files with tests and a scheduler.</div>
+      </div>
+      <div class="vrow">
+        <div class="tool">Google Colab</div>
+        <div class="say"><span class="pill p-next">Learning and sharing</span> Less common for company data.</div>
+        <div class="meta"><b>Good for:</b> learning, quick experiments, sharing a notebook, a free GPU. <b>At work:</b> company data usually must stay inside company systems, so teams use their own notebooks: JupyterLab, VS Code, Databricks, or <a href="https://cloud.google.com/colab/docs/introduction">Colab Enterprise</a> in Google Cloud. This is a judgement, not a survey figure. Your notebook skills carry over unchanged.</div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <figure class="chart">
+        <div class="ct">Tools for exploring and cleaning data</div>
+        <div class="cs">Python users who do data exploration and processing (51% of all who answered). Several answers allowed.</div>
+        <div class="bars" role="list">
+          <div class="b" role="listitem" title="pandas: 80%"><div class="l">pandas</div><div class="tr"><div class="f" style="--v:80"></div><span class="v">80%</span></div></div>
+          <div class="b" role="listitem" title="NumPy: 75%"><div class="l">NumPy</div><div class="tr"><div class="f" style="--v:75"></div><span class="v">75%</span></div></div>
+          <div class="b off" role="listitem" title="Spark: 16%"><div class="l">Spark</div><div class="tr"><div class="f" style="--v:16"></div><span class="v">16%</span></div></div>
+          <div class="b off" role="listitem" title="Polars: 15%"><div class="l">Polars</div><div class="tr"><div class="f" style="--v:15"></div><span class="v">15%</span></div></div>
+          <div class="b off" role="listitem" title="Airflow: 15%"><div class="l">Airflow</div><div class="tr"><div class="f" style="--v:15"></div><span class="v">15%</span></div></div>
+          <div class="b off" role="listitem" title="Dask: 7%"><div class="l">Dask</div><div class="tr"><div class="f" style="--v:7"></div><span class="v">7%</span></div></div>
+        </div>
+        <div class="note">Blue: taught in this module. Source: <a href="https://lp.jetbrains.com/python-developers-survey-2024/">PSF and JetBrains, Python Developers Survey 2024</a> (more than 30,000 answers, Oct–Nov 2024; India was 11% of answers).</div>
+      </figure>
+
+      <figure class="chart">
+        <div class="ct">Main editor of people whose Python work is data</div>
+        <div class="cs">Same survey. One answer each. Notebooks also run inside these editors.</div>
+        <div class="bars" role="list">
+          <div class="b off" role="listitem" title="VS Code: 44%"><div class="l">VS Code</div><div class="tr"><div class="f" style="--v:44"></div><span class="v">44%</span></div></div>
+          <div class="b off" role="listitem" title="PyCharm: 27%"><div class="l">PyCharm</div><div class="tr"><div class="f" style="--v:27"></div><span class="v">27%</span></div></div>
+          <div class="b" role="listitem" title="Jupyter Notebook: 7%"><div class="l">Jupyter Notebook</div><div class="tr"><div class="f" style="--v:7"></div><span class="v">7%</span></div></div>
+          <div class="b off" role="listitem" title="Spyder: 2%"><div class="l">Spyder</div><div class="tr"><div class="f" style="--v:2"></div><span class="v">2%</span></div></div>
+        </div>
+        <div class="note">53% of VS Code users use its Jupyter support. Among people who train ML models, Jupyter Notebook is the most used platform (50%). Options under 1% were grouped as "Other". <a href="https://lp.jetbrains.com/python-developers-survey-2024/">Source</a>.</div>
+      </figure>
+
+      <figure class="chart">
+        <div class="ct">Chart libraries: downloads in the last 30 days</div>
+        <div class="cs">Millions of installs from PyPI, to 16 Dec 2026. A rough signal: automated installs count too.</div>
+        <div class="bars" role="list">
+          <div class="b" role="listitem" title="matplotlib: 212.1 million"><div class="l">Matplotlib</div><div class="tr"><div class="f" style="--v:100"></div><span class="v">212 M</span></div></div>
+          <div class="b off" role="listitem" title="plotly: 63.7 million"><div class="l">Plotly</div><div class="tr"><div class="f" style="--v:30"></div><span class="v">64 M</span></div></div>
+          <div class="b" role="listitem" title="seaborn: 31.1 million"><div class="l">Seaborn</div><div class="tr"><div class="f" style="--v:14.6"></div><span class="v">31 M</span></div></div>
+          <div class="b off" role="listitem" title="streamlit: 22.5 million"><div class="l">Streamlit</div><div class="tr"><div class="f" style="--v:10.6"></div><span class="v">22 M</span></div></div>
+        </div>
+        <div class="note">Source: <a href="https://pypistats.org/packages/matplotlib">pypistats.org</a> (also <a href="https://pypistats.org/packages/seaborn">seaborn</a>, <a href="https://pypistats.org/packages/plotly">plotly</a>, <a href="https://pypistats.org/packages/streamlit">streamlit</a>).</div>
+      </figure>
+
+      <figure class="chart">
+        <div class="ct">Table tools: downloads in the last 30 days</div>
+        <div class="cs">Millions of installs from PyPI, to 16 Dec 2026. Many installs come from other packages that need them.</div>
+        <div class="bars" role="list">
+          <div class="b" role="listitem" title="pandas: 744.0 million"><div class="l">pandas</div><div class="tr"><div class="f" style="--v:100"></div><span class="v">744 M</span></div></div>
+          <div class="b off" role="listitem" title="duckdb: 119.7 million"><div class="l">DuckDB</div><div class="tr"><div class="f" style="--v:16.1"></div><span class="v">120 M</span></div></div>
+          <div class="b off" role="listitem" title="polars: 83.6 million"><div class="l">Polars</div><div class="tr"><div class="f" style="--v:11.2"></div><span class="v">84 M</span></div></div>
+          <div class="b off" role="listitem" title="pyspark: 48.3 million"><div class="l">PySpark</div><div class="tr"><div class="f" style="--v:6.5"></div><span class="v">48 M</span></div></div>
+        </div>
+        <div class="note">NumPy had 1,177 M in the same 30 days, because almost every data package installs it. Source: <a href="https://pypistats.org/packages/pandas">pypistats.org</a>.</div>
+      </figure>
+    </div>
+
+    <p class="callout">What you learned is the core of daily data work. It is not the whole job. The rest of this page shows what sits around it.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="map">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">02</div>
+      <h2>From class topic to real work</h2>
+      <p>Every topic from Classes 1 to 11 is a task someone does at work. The last column shows the same idea in SQL. It is the same thinking in different words.</p>
+    </div>
+
+    <div class="maprow h"><div>Class</div><div>You learned</div><div>At work, it is</div><div>Same idea in SQL</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-02-Food-Delivery-Data-Exploration-2/">2</a>, <a href="../Class-07-Food-Delivery-Data-Exploration-6/">7</a></div><div class="k"><code>astype</code>, <code>pd.to_numeric</code></div><div class="j">Fixing column types in a messy export, such as a price stored as the text <code>"₹1,200"</code>.</div><div class="q">CAST(price AS DECIMAL)</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-03-Food-Delivery-Data-Exploration-2-Continued/">3</a>, <a href="../Class-07-Food-Delivery-Data-Exploration-6/">7</a></div><div class="k">Masks, <code>&amp;</code>, <code>loc</code> with a condition</div><div class="j">Filtering: orders above ₹500 from Pune last week.</div><div class="q">WHERE amount &gt; 500 AND city = 'Pune'</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-03-Food-Delivery-Data-Exploration-2-Continued/">3</a></div><div class="k"><code>sum</code>, <code>mean</code>, <code>std</code>, <code>axis</code></div><div class="j">Business numbers (KPIs): total sales, average order value, how spread out delivery times are.</div><div class="q">SUM(), AVG(), STDDEV()</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-04-Food-Delivery-Data-Exploration-3/">4</a>, <a href="../Class-07-Food-Delivery-Data-Exploration-6/">7</a></div><div class="k"><code>np.sort</code>, <code>sort_values</code></div><div class="j">Top 10 lists: best-selling products, slowest restaurants.</div><div class="q">ORDER BY sales DESC LIMIT 10</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-04-Food-Delivery-Data-Exploration-3/">4</a>, <a href="../Class-05-Food-Delivery-Data-Exploration-4/">5</a></div><div class="k">Broadcasting, matrix multiplication</div><div class="j">What happens inside machine learning models. You will read it more often than write it.</div><div class="q">(none)</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-06-Food-Delivery-Data-Exploration-5/">6</a></div><div class="k"><code>read_csv</code>, <code>head</code>, <code>info</code>, <code>describe</code></div><div class="j">The first ten minutes with any new dataset: size, types, empty cells, ranges.</div><div class="q">SELECT * LIMIT 5; COUNT(*)</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-07-Food-Delivery-Data-Exploration-6/">7</a></div><div class="k"><code>value_counts</code>, <code>nunique</code></div><div class="j">Profiling: how many customers, which cities order most.</div><div class="q">COUNT(DISTINCT customer_id)</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-07-Food-Delivery-Data-Exploration-6/">7</a></div><div class="k"><code>drop_duplicates</code></div><div class="j">Removing double counts, such as one payment logged twice after an app retry.</div><div class="q">SELECT DISTINCT …</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-08-Amazon-Sales-Data-Analysis-1/">8</a></div><div class="k"><code>pd.merge</code> and the four joins</div><div class="j">Joining orders with products and customers. A wrong join is the most common cause of wrong totals.</div><div class="q">LEFT JOIN products ON …</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-08-Amazon-Sales-Data-Analysis-1/">8</a>, <a href="../Class-09-Amazon-Sales-Data-Analysis-2/">9</a></div><div class="k"><code>groupby</code>, <code>agg</code></div><div class="j">Reports by city, by day, by category. Most dashboards are this one idea.</div><div class="q">GROUP BY city</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-08-Amazon-Sales-Data-Analysis-1/">8</a></div><div class="k"><code>.apply</code></div><div class="j">A custom rule for each row. Slow on big data, so teams prefer whole-column code.</div><div class="q">CASE WHEN … THEN … END</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-09-Amazon-Sales-Data-Analysis-2/">9</a>, <a href="../Class-10-Amazon-Sales-Data-Analysis-2-Continued/">10</a></div><div class="k"><code>isna</code>, <code>dropna</code>, <code>fillna</code></div><div class="j">A missing-data rule you can explain: what you dropped, what you filled, and why.</div><div class="q">IS NULL, COALESCE(x, 0)</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-09-Amazon-Sales-Data-Analysis-2/">9</a></div><div class="k"><code>pd.cut</code></div><div class="j">Segments for marketing: price bands, order-size bands, age groups.</div><div class="q">CASE WHEN price &lt; 500 THEN …</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-09-Amazon-Sales-Data-Analysis-2/">9</a>, <a href="../Class-10-Amazon-Sales-Data-Analysis-2-Continued/">10</a></div><div class="k"><code>melt</code>, <code>pivot</code>, <code>pivot_table</code></div><div class="j">Reshaping for charts and dashboards. Dashboard tools like long tables.</div><div class="q">PIVOT, or GROUP BY with CASE</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-10-Amazon-Sales-Data-Analysis-2-Continued/">10</a></div><div class="k"><code>.str.contains</code></div><div class="j">Tagging text: support tickets that mention "refund".</div><div class="q">WHERE text LIKE '%refund%'</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-10-Amazon-Sales-Data-Analysis-2-Continued/">10</a></div><div class="k"><code>pd.to_datetime</code>, <code>.dt</code></div><div class="j">Time questions: orders per weekday, growth month on month.</div><div class="q">EXTRACT(DOW FROM order_date)</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-11-Amazon-Sales-Data-Analysis-3/">11</a></div><div class="k"><code>to_csv</code></div><div class="j">Handing a clean file to another team or tool.</div><div class="q">COPY … TO 'file.csv'</div></div>
+    <div class="maprow"><div class="c"><a href="../Class-11-Amazon-Sales-Data-Analysis-3/">11</a></div><div class="k">Histogram, box, scatter, line, count plots</div><div class="j">Exploring data, and charts for reports. Weekly charts for managers usually live in a BI dashboard.</div><div class="q">(none)</div></div>
+    <p class="src">SQL words differ a little between databases. The ideas are the same. Mapping of tasks is a judgement from common practice.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="flow">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">03</div>
+      <h2>Where each tool sits</h2>
+      <p>Data travels from the app where it is born to a person who decides. Each step has its own tools. Classes 1 to 11 sit in the middle.</p>
+    </div>
+    <div class="flow">
+      <div class="stage"><div class="sn">1</div><h4>Born</h4><div class="what">An order, a UPI payment, a sensor reading, a form.</div><div class="tools"><span>App databases</span><span>Logs</span><span>Excel files</span></div></div>
+      <div class="stage"><div class="sn">2</div><h4>Moved</h4><div class="what">Copied on a schedule into one place.</div><div class="tools"><span>Airflow</span><span>Scripts</span><span>APIs</span></div></div>
+      <div class="stage"><div class="sn">3</div><h4>Stored</h4><div class="what">Kept in a warehouse or as files.</div><div class="tools"><span>BigQuery</span><span>Snowflake</span><span>Databricks</span><span>CSV, Parquet</span></div></div>
+      <div class="stage here"><div class="sn">4</div><h4>Cleaned and shaped</h4><div class="what">Types fixed, duplicates gone, tables joined.</div><div class="tools"><span>SQL</span><span>dbt</span><span class="you">pandas</span><span class="you">NumPy</span><span>Polars</span><span>Spark</span></div><div class="youare">You are here</div></div>
+      <div class="stage here"><div class="sn">5</div><h4>Explored and modelled</h4><div class="what">Questions answered, patterns found, models trained.</div><div class="tools"><span class="you">Notebooks</span><span class="you">Seaborn</span><span class="you">Matplotlib</span><span>scikit-learn</span></div><div class="youare">You are here</div></div>
+      <div class="stage"><div class="sn">6</div><h4>Shown and decided</h4><div class="what">Numbers reach the people who act on them.</div><div class="tools"><span>Power BI</span><span>Tableau</span><span>Excel</span><span>Streamlit</span><span>A person</span></div></div>
+    </div>
+    <p class="src">A simplified picture. Small teams may do all six steps in one notebook; large companies have a team for each step.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="toolbox">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">04</div>
+      <h2>The wider toolbox</h2>
+      <p>What each tool is, when a team moves to it, and what to do about it now. Filter by what to learn or by role.</p>
+    </div>
+
+    <div class="filters" data-group="tools" data-key="lvl">
+      <span class="lab">Learn</span>
+      <button class="fb" data-val="all" aria-pressed="true">All</button>
+      <button class="fb" data-val="now" aria-pressed="false">Learn now</button>
+      <button class="fb" data-val="next" aria-pressed="false">Learn next</button>
+      <button class="fb" data-val="name" aria-pressed="false">Just know the name</button>
+    </div>
+    <div class="filters" data-group="tools" data-key="role">
+      <span class="lab">Role</span>
+      <button class="fb" data-val="all" aria-pressed="true">All</button>
+      <button class="fb" data-val="an" aria-pressed="false">Data analyst</button>
+      <button class="fb" data-val="sc" aria-pressed="false">Data scientist</button>
+      <button class="fb" data-val="ml" aria-pressed="false">ML / AI engineer</button>
+      <button class="fb" data-val="de" aria-pressed="false">Data engineer</button>
+      <span class="count" data-count="tools"></span>
+    </div>
+
+    <div class="tlist" data-list="tools">
+      <div class="trow" data-lvl="now" data-role="an sc ml de"><div class="nm">SQL<div class="rl">every data role</div></div><div class="ds">The language for asking questions of databases. Most company data sits in one.<span class="when">Teams use it from day one. If you learn one thing after this module, learn this.</span></div><div class="lb"><span class="pill p-now">Learn now</span></div></div>
+      <div class="trow" data-lvl="now" data-role="an sc"><div class="nm">Excel / Google Sheets<div class="rl">analyst, scientist</div></div><div class="ds">Spreadsheets. Many managers still read numbers here.<span class="when">Small tables, quick checks, sharing with people who do not code. Learn pivot tables and lookups.</span></div><div class="lb"><span class="pill p-now">Learn now</span></div></div>
+      <div class="trow" data-lvl="now" data-role="an sc ml de"><div class="nm">Git and GitHub<div class="rl">every data role</div></div><div class="ds">Keeps every version of your code; the way teams share code.<span class="when">Any code that someone else will read or run. Also where your projects live.</span></div><div class="lb"><span class="pill p-now">Learn now</span></div></div>
+      <div class="trow" data-lvl="now" data-role="an sc ml de"><div class="nm">AI assistants in notebooks<div class="rl">every data role</div></div><div class="ds">Gemini in Colab, <a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks">Copilot in VS Code notebooks</a>, <a href="https://jupyter-ai.readthedocs.io/">Jupyter AI</a>. They write, explain and fix code from plain English.<span class="when">Already part of daily work. The skill to learn is checking their answers.</span></div><div class="lb"><span class="pill p-now">Learn now</span></div></div>
+      <div class="trow" data-lvl="next" data-role="an"><div class="nm">Power BI or Tableau<div class="rl">analyst</div></div><div class="ds">Drag-and-drop dashboards for business users.<span class="when">When many people need the same numbers every week. Pick one; the ideas transfer.</span></div><div class="lb"><span class="pill p-next">Learn next</span></div></div>
+      <div class="trow" data-lvl="next" data-role="sc ml"><div class="nm">scikit-learn<div class="rl">scientist, ML engineer</div></div><div class="ds">Classic machine learning in Python: split, train, score.<span class="when">When the question moves from "what happened?" to "what will happen?".</span></div><div class="lb"><span class="pill p-next">Learn next</span></div></div>
+      <div class="trow" data-lvl="next" data-role="an sc de"><div class="nm">DuckDB<div class="rl">analyst, scientist, engineer</div></div><div class="ds">A small database that runs inside your notebook. SQL straight on CSV and Parquet files.<span class="when">When files get too big for pandas, or you want SQL without a server. A good way to practise SQL.</span></div><div class="lb"><span class="pill p-next">Learn next</span></div></div>
+      <div class="trow" data-lvl="next" data-role="sc ml"><div class="nm">Plotly and Streamlit<div class="rl">scientist, ML engineer</div></div><div class="ds">Interactive charts, and a way to turn a Python script into a small web app.<span class="when">When you want to share a live result without building a website. Great for showing projects.</span></div><div class="lb"><span class="pill p-next">Learn next</span></div></div>
+      <div class="trow" data-lvl="name" data-role="sc de"><div class="nm">Polars<div class="rl">scientist, engineer</div></div><div class="ds">A faster DataFrame library, written in Rust. Feels close to pandas.<span class="when">When pandas becomes slow on large files. Learn it the day you need it.</span></div><div class="lb"><span class="pill p-name">Know the name</span></div></div>
+      <div class="trow" data-lvl="name" data-role="de sc"><div class="nm">Spark (PySpark)<div class="rl">engineer, scientist</div></div><div class="ds">Splits one job across many computers.<span class="when">When data is too big for one machine. The most used big-data tool among Python users (40% of those who work with big data, PSF 2024).</span></div><div class="lb"><span class="pill p-name">Know the name</span></div></div>
+      <div class="trow" data-lvl="name" data-role="an sc ml de"><div class="nm">BigQuery, Snowflake, Databricks<div class="rl">every data role</div></div><div class="ds">Cloud platforms where company data lives.<span class="when">When data outgrows one database and many teams share it. You learn the one your company uses; your SQL carries over.</span></div><div class="lb"><span class="pill p-name">Know the name</span></div></div>
+      <div class="trow" data-lvl="name" data-role="an de"><div class="nm">dbt<div class="rl">analyst, engineer</div></div><div class="ds">Turns SQL queries into tested, documented tables.<span class="when">When many SQL queries feed many dashboards and need tests. Learn next if you aim for analytics engineering.</span></div><div class="lb"><span class="pill p-name">Know the name</span></div></div>
+      <div class="trow" data-lvl="name" data-role="de ml"><div class="nm">Airflow<div class="rl">engineer</div></div><div class="ds">Runs data jobs on a schedule, in the right order, and retries failures.<span class="when">When a pipeline must run every night without a person watching.</span></div><div class="lb"><span class="pill p-name">Know the name</span></div></div>
+    </div>
+    <p class="src">Labels are a judgement for someone finishing this module. The evidence for SQL is below.</p>
+
+    <h3 class="sub">Why SQL comes first: the evidence</h3>
+    <div class="charts">
+      <figure class="chart">
+        <div class="ct">Languages developers worked a lot in, past year</div>
+        <div class="cs">Stack Overflow Developer Survey 2026, 14,099 answers. Several answers allowed.</div>
+        <div class="bars" role="list">
+          <div class="b off" role="listitem" title="JavaScript: 62.0%"><div class="l">JavaScript</div><div class="tr"><div class="f" style="--v:62"></div><span class="v">62.0%</span></div></div>
+          <div class="b" role="listitem" title="SQL: 58.4%"><div class="l">SQL</div><div class="tr"><div class="f" style="--v:58.4"></div><span class="v">58.4%</span></div></div>
+          <div class="b off" role="listitem" title="HTML/CSS: 58.2%"><div class="l">HTML/CSS</div><div class="tr"><div class="f" style="--v:58.2"></div><span class="v">58.2%</span></div></div>
+          <div class="b" role="listitem" title="Python: 58.0%"><div class="l">Python</div><div class="tr"><div class="f" style="--v:58"></div><span class="v">58.0%</span></div></div>
+          <div class="b off" role="listitem" title="Bash/Shell: 51.3%"><div class="l">Bash/Shell</div><div class="tr"><div class="f" style="--v:51.3"></div><span class="v">51.3%</span></div></div>
+        </div>
+        <div class="note">Among people with 16 or more years of work, SQL is first: 63.0%. Most who answer are software developers, not only data people. <a href="https://survey.stackoverflow.co/2026/technology">Source</a>.</div>
+      </figure>
+      <figure class="chart">
+        <div class="ct">Other languages used by Python users whose work is data</div>
+        <div class="cs">Python Developers Survey 2024. People whose main Python use is data analysis or machine learning.</div>
+        <div class="bars" role="list">
+          <div class="b" role="listitem" title="SQL: 45%"><div class="l">SQL</div><div class="tr"><div class="f" style="--v:45"></div><span class="v">45%</span></div></div>
+          <div class="b off" role="listitem" title="JavaScript: 34%"><div class="l">JavaScript</div><div class="tr"><div class="f" style="--v:34"></div><span class="v">34%</span></div></div>
+          <div class="b off" role="listitem" title="HTML/CSS: 32%"><div class="l">HTML/CSS</div><div class="tr"><div class="f" style="--v:32"></div><span class="v">32%</span></div></div>
+          <div class="b off" role="listitem" title="Bash/Shell: 31%"><div class="l">Bash/Shell</div><div class="tr"><div class="f" style="--v:31"></div><span class="v">31%</span></div></div>
+          <div class="b off" role="listitem" title="C/C++: 29%"><div class="l">C/C++</div><div class="tr"><div class="f" style="--v:29"></div><span class="v">29%</span></div></div>
+          <div class="b off" role="listitem" title="R: 11%"><div class="l">R</div><div class="tr"><div class="f" style="--v:11"></div><span class="v">11%</span></div></div>
+        </div>
+        <div class="note">SQL is the language they use most next to Python. <a href="https://lp.jetbrains.com/python-developers-survey-2024/">Source</a>.</div>
+      </figure>
+      <figure class="chart">
+        <div class="ct">Dashboard (BI) tools named by Python users</div>
+        <div class="cs">Python Developers Survey 2024. "None" is the largest answer: many Python users do not build dashboards.</div>
+        <div class="bars" role="list">
+          <div class="b off" role="listitem" title="None: 47%"><div class="l">None</div><div class="tr"><div class="f" style="--v:47"></div><span class="v">47%</span></div></div>
+          <div class="b" role="listitem" title="Power BI: 21%"><div class="l">Power BI</div><div class="tr"><div class="f" style="--v:21"></div><span class="v">21%</span></div></div>
+          <div class="b" role="listitem" title="Tableau: 11%"><div class="l">Tableau</div><div class="tr"><div class="f" style="--v:11"></div><span class="v">11%</span></div></div>
+          <div class="b off" role="listitem" title="Looker: 4%"><div class="l">Looker</div><div class="tr"><div class="f" style="--v:4"></div><span class="v">4%</span></div></div>
+          <div class="b off" role="listitem" title="Metabase: 4%"><div class="l">Metabase</div><div class="tr"><div class="f" style="--v:4"></div><span class="v">4%</span></div></div>
+        </div>
+        <div class="note">Analysts who work mainly in BI tools are not well covered by a Python survey. <a href="https://lp.jetbrains.com/python-developers-survey-2024/">Source</a>.</div>
+      </figure>
+      <figure class="chart">
+        <div class="ct">Data warehouses among all databases used</div>
+        <div class="cs">Stack Overflow 2026, 12,061 answers. App databases lead; warehouses are a smaller, specialist group.</div>
+        <div class="bars" role="list">
+          <div class="b off" role="listitem" title="PostgreSQL: 57.9%"><div class="l">PostgreSQL</div><div class="tr"><div class="f" style="--v:57.9"></div><span class="v">57.9%</span></div></div>
+          <div class="b off" role="listitem" title="SQLite: 42.1%"><div class="l">SQLite</div><div class="tr"><div class="f" style="--v:42.1"></div><span class="v">42.1%</span></div></div>
+          <div class="b" role="listitem" title="BigQuery: 6.7%"><div class="l">BigQuery</div><div class="tr"><div class="f" style="--v:6.7"></div><span class="v">6.7%</span></div></div>
+          <div class="b" role="listitem" title="DuckDB: 5.7%"><div class="l">DuckDB</div><div class="tr"><div class="f" style="--v:5.7"></div><span class="v">5.7%</span></div></div>
+          <div class="b" role="listitem" title="Snowflake: 4.5%"><div class="l">Snowflake</div><div class="tr"><div class="f" style="--v:4.5"></div><span class="v">4.5%</span></div></div>
+        </div>
+        <div class="note">All of them are queried with SQL. <a href="https://survey.stackoverflow.co/2026/technology">Source</a>.</div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="roles">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">05</div>
+      <h2>Four data roles, and a learning path</h2>
+      <p>Job titles vary between companies. The question each role answers does not.</p>
+    </div>
+    <div class="roles">
+      <div class="role">
+        <h4>Data analyst</h4>
+        <div class="q">"What happened, and why?"</div>
+        <dl><dt>A typical task</dt><dd>Why did orders in Pune drop last week?</dd>
+        <dt>Main tools</dt><dd>SQL, Excel, Power BI or Tableau, some pandas</dd>
+        <dt>Judged on</dt><dd>Correct numbers, explained clearly to managers</dd></dl>
+      </div>
+      <div class="role">
+        <h4>Data scientist</h4>
+        <div class="q">"What will happen, and what should we try?"</div>
+        <dl><dt>A typical task</dt><dd>Forecast demand for Diwali week; test a new cashback offer</dd>
+        <dt>Main tools</dt><dd>pandas, SQL, statistics, scikit-learn, notebooks</dd>
+        <dt>Judged on</dt><dd>Decisions that changed because of the work</dd></dl>
+      </div>
+      <div class="role">
+        <h4>ML / AI engineer</h4>
+        <div class="q">"How do we run this model or LLM feature for real users?"</div>
+        <dl><dt>A typical task</dt><dd>Ship a delivery-time model or a support chatbot, and keep it accurate</dd>
+        <dt>Main tools</dt><dd>Python, APIs, PyTorch or LLM APIs, evaluation sets, cloud</dd>
+        <dt>Judged on</dt><dd>Reliable results in production, measured</dd></dl>
+      </div>
+      <div class="role">
+        <h4>Data engineer</h4>
+        <div class="q">"Is the right data in the right place, on time?"</div>
+        <dl><dt>A typical task</dt><dd>Load every UPI transaction into the warehouse each night</dd>
+        <dt>Main tools</dt><dd>SQL, Python, Spark, Airflow, dbt, a cloud warehouse</dd>
+        <dt>Judged on</dt><dd>Fresh, correct, affordable data for everyone else</dd></dl>
+      </div>
+    </div>
+    <p class="src">Role descriptions are a judgement from common job descriptions, not survey figures. In the PSF 2024 survey, 16% called themselves data engineers, 15% data scientists, 13% data analysts and 12% ML engineers (several answers allowed).</p>
+
+    <h3 class="sub">A short learning path, in order</h3>
+    <ol class="path">
+      <li><b>Finish this module, then redo one analysis alone on new data.</b><span>No notes, no copied code. This is where the skill becomes yours.</span></li>
+      <li><b>SQL.</b><span>SELECT, WHERE, GROUP BY, JOIN, then window functions. Practise on DuckDB or BigQuery's free tier.</span></li>
+      <li><b>Statistics you can explain.</b><span>Averages and spread, sampling, correlation versus cause, A/B tests.</span></li>
+      <li><b>Git, GitHub, and a clear README.</b><span>Every project from now on goes on GitHub.</span></li>
+      <li><b>One way to show results.</b><span>Analyst: Power BI or Tableau. Others: Streamlit.</span></li>
+      <li><b>Working with LLMs on data.</b><span>Turning text into table fields, and measuring how often the model is right.</span></li>
+      <li><b>Then follow your role.</b><span>scikit-learn for science and ML; dbt and Airflow for engineering; Polars, DuckDB or Spark when data grows.</span></li>
+    </ol>
+    <p class="src">The order is a judgement. Steps 2 and 3 matter for every role.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="ai">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">06</div>
+      <h2>What changes in the AI era</h2>
+      <p>AI assistants now write many first drafts of code. Knowing which answer is right has become the valuable part.</p>
+    </div>
+
+    <div class="two">
+      <div>
+        <h4>AI assistants do well</h4>
+        <ul>
+          <li>First drafts of pandas and SQL code</li>
+          <li>Explaining an error message</li>
+          <li>Suggesting a chart for a question</li>
+          <li>Turning messy text into fields: city, amount, complaint type</li>
+          <li>Boilerplate: loading files, renaming columns, formatting</li>
+          <li>Whole first-draft notebooks: Google says its Colab Data Science Agent builds working notebooks from a plain description (<a href="https://developers.googleblog.com/en/data-science-agent-in-colab-with-gemini/">2025</a>)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Still needs a person</h4>
+        <ul>
+          <li>Choosing the question that matters to the business</li>
+          <li>Knowing what a column means: what counts as an "active user"?</li>
+          <li>Catching a join that doubles the totals</li>
+          <li>Deciding what to do with missing values, and saying so</li>
+          <li>Checking the answer against reality and against a second method</li>
+          <li>Explaining results, and owning the decision</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="charts">
+      <figure class="chart">
+        <div class="ct">How much developers trust AI output</div>
+        <div class="cs">Stack Overflow 2026, 14,304 answers. One answer each.</div>
+        <div class="bars long" role="list">
+          <div class="b" role="listitem" title="Trust it when I can easily verify the output: 48.0%"><div class="l">When I can check it easily</div><div class="tr"><div class="f" style="--v:48"></div><span class="v">48.0%</span></div></div>
+          <div class="b off" role="listitem" title="Many tasks, but not important decisions: 16.3%"><div class="l">Many tasks, not big decisions</div><div class="tr"><div class="f" style="--v:16.3"></div><span class="v">16.3%</span></div></div>
+          <div class="b off" role="listitem" title="Low-risk tasks only: 16.3%"><div class="l">Low-risk tasks only</div><div class="tr"><div class="f" style="--v:16.3"></div><span class="v">16.3%</span></div></div>
+          <div class="b off" role="listitem" title="Do not trust it for most work tasks: 12.3%"><div class="l">Not for most work</div><div class="tr"><div class="f" style="--v:12.3"></div><span class="v">12.3%</span></div></div>
+          <div class="b off" role="listitem" title="Many tasks, including important decisions: 6.6%"><div class="l">Even for big decisions</div><div class="tr"><div class="f" style="--v:6.6"></div><span class="v">6.6%</span></div></div>
+        </div>
+        <div class="note"><a href="https://survey.stackoverflow.co/2026/ai">Source</a>. The same survey: 80% use AI at least an hour a day.</div>
+      </figure>
+      <figure class="chart">
+        <div class="ct">Data teams: AI for writing code vs for checking</div>
+        <div class="cs">dbt Labs, State of Analytics Engineering 2026. 363 data practitioners and leaders.</div>
+        <div class="bars long" role="list">
+          <div class="b" role="listitem" title="Prioritise AI-assisted coding: 72%"><div class="l">Put AI on writing code</div><div class="tr"><div class="f" style="--v:72"></div><span class="v">72%</span></div></div>
+          <div class="b off" role="listitem" title="Prioritise AI for testing, observability and quality: 24%"><div class="l">Put AI on testing and quality</div><div class="tr"><div class="f" style="--v:24"></div><span class="v">24%</span></div></div>
+          <div class="b" role="listitem" title="Worried about wrong or made-up data reaching stakeholders: 71%"><div class="l">Worried wrong numbers reach managers</div><div class="tr"><div class="f" style="--v:71"></div><span class="v">71%</span></div></div>
+        </div>
+        <div class="note">Poor data quality is still the obstacle they report most. dbt Labs sells a data tool. <a href="https://www.getdbt.com/resources/state-of-analytics-engineering-2026">Source</a>.</div>
+      </figure>
+      <figure class="chart">
+        <div class="ct">Turning questions into SQL: machines vs people</div>
+        <div class="cs">BIRD benchmark, test set: share of questions answered correctly. Leaderboard as of 16 Dec 2026.</div>
+        <div class="bars long" role="list">
+          <div class="b off" role="listitem" title="Data engineers and database students: 92.96%"><div class="l">Data engineers and DB students</div><div class="tr"><div class="f" style="--v:92.96"></div><span class="v">92.96%</span></div></div>
+          <div class="b" role="listitem" title="Best system on the leaderboard (Oct 2026): 83.40%"><div class="l">Best AI system</div><div class="tr"><div class="f" style="--v:83.4"></div><span class="v">83.40%</span></div></div>
+        </div>
+        <div class="note">The best system still gets about 1 in 6 test questions wrong, on databases built for the test. Your company data will be new to it. <a href="https://bird-bench.github.io/">Source</a>.</div>
+      </figure>
+    </div>
+
+    <h3 class="sub">Why toy projects no longer stand out</h3>
+    <p style="max-width:42em">An AI assistant can produce a clean Titanic or Iris notebook in minutes. So can every other applicant. A project stands out when it shows what AI cannot do for you: a real question, messy current data, and proof that the answer is right.</p>
+    <div class="vs" style="margin-top:18px">
+      <div class="vsr h"><div>Part</div><div>Toy project</div><div>Strong project</div></div>
+      <div class="vsr"><div class="a">Data</div><div class="toy">A famous file from a course site</div><div class="strong">Data you pulled yourself from the source, with the date you pulled it</div></div>
+      <div class="vsr"><div class="a">Question</div><div class="toy">"Exploratory analysis of the data"</div><div class="strong">One question a named person cares about: "Which mandis should a buyer use for onions this week?"</div></div>
+      <div class="vsr"><div class="a">Cleaning</div><div class="toy">Hidden, or not done</div><div class="strong">Each problem found, the fix, and how many rows it touched</div></div>
+      <div class="vsr"><div class="a">Proof</div><div class="toy">None</div><div class="strong">Totals checked against an official number; 20 rows checked by hand</div></div>
+      <div class="vsr"><div class="a">AI part</div><div class="toy">"Used ChatGPT"</div><div class="strong">An AI step with its accuracy measured on rows you labelled yourself</div></div>
+      <div class="vsr"><div class="a">Result</div><div class="toy">A long notebook</div><div class="strong">A README with three findings, one chart, limits, and a link that runs</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="cases">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">07</div>
+      <h2>Case studies</h2>
+      <p>Real mistakes and real wins, each tied to a topic from class. Open one for the details.</p>
+    </div>
+    <div class="filters" data-group="cases" data-key="type">
+      <span class="lab">Show</span>
+      <button class="fb" data-val="all" aria-pressed="true">All</button>
+      <button class="fb" data-val="mistake" aria-pressed="false">Mistakes</button>
+      <button class="fb" data-val="win" aria-pressed="false">Wins</button>
+      <button class="fb" data-val="india" aria-pressed="false">From India</button>
+      <span class="count" data-count="cases"></span>
+    </div>
+    <div class="items" data-list="cases">
+
+      <div class="item" data-type="win india">
+        <div class="top"><span class="pill p-win">Win</span><span class="pill p-in">India</span><span class="yr">2020–2021</span></div>
+        <h4>Volunteers turned PDFs and images into India's COVID data</h4>
+        <p class="one">covid19india.org was run by volunteers. They read state bulletins (PDFs, images, dashboards), cleaned the numbers into sheets, and published them as CSV and JSON. Researchers and the public used it until it shut on 31 October 2021.</p>
+        <p class="tie"><b>Class link:</b> cleaning text into numbers (Class 7), dates (Class 10), state-by-day tables and reshaping (Classes 9–10).</p>
+        <details><summary>Details and sources</summary><div class="body">
+          <ul>
+            <li>Images were read with OCR tools; PDFs with table-reading tools; dashboards with web scraping.</li>
+            <li>Changes were typed into Google Sheets, synced to GitHub, and turned into CSV and JSON files.</li>
+            <li>Down To Earth called it an important source of data for the public and for researchers. It covered districts in most states.</li>
+            <li>Lesson: most of the work was cleaning and checking, not charts.</li>
+          </ul>
+          <p class="src">Sources: <a href="https://www.covid19india.org/blog/2021/08/24/operations">covid19india.org, "Operations" (2021)</a>; <a href="https://www.downtoearth.org.in/news/health/india-s-major-covid-19-website-shuts-another-comes-up-in-its-place-80009">Down To Earth (2021)</a>.</p>
+        </div></details>
+      </div>
+
+      <div class="item" data-type="win india">
+        <div class="top"><span class="pill p-win">Win</span><span class="pill p-in">India</span><span class="yr">2019–2025</span></div>
+        <h4>Matching two lists to stop wrong payments: PM-KISAN</h4>
+        <p class="one">PM-KISAN pays eligible farmers ₹6,000 a year. Its portal is linked with UIDAI, PFMS and the Income Tax Department. Matching the lists flags people who are not eligible, such as income-tax payers. ₹416 crore had been recovered by July 2025.</p>
+        <p class="tie"><b>Class link:</b> <code>pd.merge</code> and joins (Class 8), masks (Class 3).</p>
+        <details><summary>Details and sources</summary><div class="body">
+          <ul>
+            <li>In data terms this is a join: the farmer list on one side, income-tax records on the other. A match means "check this person".</li>
+            <li>A join is only as good as its key. Match on the wrong column and the wrong people get flagged, or the right ones slip through.</li>
+          </ul>
+          <p class="src">Source: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2149696">Press Information Bureau, Ministry of Agriculture, 29 July 2025</a>.</p>
+        </div></details>
+      </div>
+
+      <div class="item" data-type="mistake">
+        <div class="top"><span class="pill p-mis">Mistake</span><span class="yr">2020 · UK</span></div>
+        <h4>An old Excel format lost nearly 16,000 COVID cases</h4>
+        <p class="one">Labs sent results as CSV files. Public Health England loaded them into templates in the old XLS format, which holds only about 65,000 rows. Cases past the limit were simply left off. Nearly 16,000 cases went unreported at first.</p>
+        <p class="tie"><b>Class link:</b> <code>shape</code> and row counts (Classes 2 and 6), <code>to_csv</code> (Class 11). Always compare row counts before and after each step.</p>
+        <details><summary>Details and sources</summary><div class="body">
+          <ul>
+            <li>The newer XLSX format, available since 2007, holds over a million rows. The problem was the choice of the older format.</li>
+            <li>A one-line check, rows in equals rows out, would have caught it.</li>
+          </ul>
+          <p class="src">Source: <a href="https://www.bbc.com/news/technology-54423988">BBC News, 5 October 2020</a>.</p>
+        </div></details>
+      </div>
+
+      <div class="item" data-type="mistake">
+        <div class="top"><span class="pill p-mis">Mistake</span><span class="yr">2016, 2020 · Science</span></div>
+        <h4>Gene names silently turned into dates</h4>
+        <p class="one">Excel changes gene names like SEPT2 and MARCH1 into dates ("2-Sep", "1-Mar"). A scan of leading genomics journals found errors in about one in five papers that shared Excel gene lists. By 2020, about 27 human genes had been renamed (MARCH1 became MARCHF1) to avoid it.</p>
+        <p class="tie"><b>Class link:</b> <code>dtype</code> and <code>astype</code> (Class 2), <code>pd.to_datetime</code> (Class 10). Know the type of every column; do not let a tool guess.</p>
+        <details><summary>Details and sources</summary><div class="body">
+          <ul>
+            <li>Some IDs also became numbers: <code>2310009E13</code> turned into <code>2.31E+13</code>.</li>
+            <li>pandas does not turn text into dates unless you ask. It does guess numbers: <code>pd.read_csv</code> reads the ID <code>2310009E13</code> as the number <code>2.310009e+19</code>. For ID columns, set <code>dtype=str</code>.</li>
+          </ul>
+          <p class="src">Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4994289/">Ziemann, Eren and El-Osta, Genome Biology (2016)</a>; <a href="https://www.theverge.com/2020/8/6/21355674/human-genes-rename-microsoft-excel-misreading-dates">The Verge (2020)</a>.</p>
+        </div></details>
+      </div>
+
+      <div class="item" data-type="mistake">
+        <div class="top"><span class="pill p-mis">Mistake</span><span class="yr">2013 · Economics</span></div>
+        <h4>A spreadsheet range left out five countries</h4>
+        <p class="one">A famous paper said countries with public debt above 90% of GDP grew at −0.1% a year on average. Other researchers found a spreadsheet error that left out Australia, Austria, Belgium, Canada and Denmark, plus other problems. Corrected, the figure was 2.2%.</p>
+        <p class="tie"><b>Class link:</b> selecting rows with <code>iloc</code> and <code>loc</code> (Class 6), averages (Classes 3 and 7). Count the rows you average.</p>
+        <details><summary>Details and source</summary><div class="body">
+          <ul>
+            <li>The critique listed three problems: coding errors, data left out, and an unusual way of weighting averages.</li>
+                      </ul>
+          <p class="src">Source: <a href="https://peri.umass.edu/publication/item/526-does-high-public-debt-consistently-stifle-economic-growth-a-critique-of-reinhart-and-rogoff">Herndon, Ash and Pollin, PERI Working Paper (April 2013)</a>.</p>
+        </div></details>
+      </div>
+
+      <div class="item" data-type="mistake">
+        <div class="top"><span class="pill p-mis">Mistake</span><span class="yr">2012 · Banking</span></div>
+        <h4>A risk model run by hand in spreadsheets</h4>
+        <p class="one">At JPMorgan, a new risk model for a $350 billion portfolio was fed by typing trading data into spreadsheets each night. A US Senate hearing was told the spreadsheets had calculation and formula errors that lowered the risk numbers. Losses on the trades reached $6.2 billion.</p>
+        <p class="tie"><b>Class link:</b> why we write code instead of copying by hand: the same steps run the same way every time (all classes).</p>
+        <details><summary>Details and source</summary><div class="body">
+          <ul>
+            <li>The model went live before the planned automatic data feed was built.</li>
+            <li>Lesson: a manual step every day is a mistake waiting to happen. Automate it, and test it.</li>
+          </ul>
+          <p class="src">Source: <a href="https://www.govinfo.gov/content/pkg/CHRG-113shrg80222/html/CHRG-113shrg80222.htm">US Senate hearing record, "JPMorgan Chase Whale Trades", 15 March 2013</a>.</p>
+        </div></details>
+      </div>
+
+      <div class="item" data-type="mistake">
+        <div class="top"><span class="pill p-mis">Mistake</span><span class="yr">2021 · Real estate</span></div>
+        <h4>Zillow bought homes using price forecasts, then stopped</h4>
+        <p class="one">Zillow used forecasts of home prices to buy and resell homes. It wrote down about $304 million in one quarter, closed the business, and cut about 25% of its staff. Its CEO said forecasting home prices was far less predictable than they expected.</p>
+        <p class="tie"><b>Class link:</b> spread, not just the average: <code>std</code> (Class 3), box plots (Class 11). A forecast with a wide spread is a risk.</p>
+        <details><summary>Details and source</summary><div class="body">
+          <ul>
+            <li>It bought homes at prices above what it later expected to sell them for.</li>
+            <li>Lesson: a model can be right on average and still lose money when it is wrong in the expensive cases.</li>
+          </ul>
+          <p class="src">Source: <a href="https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/q32021991.htm">Zillow Group, third-quarter 2021 results, filed with the SEC, 2 November 2021</a>.</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="data">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">08</div>
+      <h2>Datasets worth your time</h2>
+      <p>Real, current and a little messy. Each comes with one good question to start from. Skip Titanic and Iris: everyone has seen those answers.</p>
+    </div>
+    <div class="filters" data-group="data" data-key="tag">
+      <span class="lab">Show</span>
+      <button class="fb" data-val="all" aria-pressed="true">All</button>
+      <button class="fb" data-val="india" aria-pressed="false">India</button>
+      <button class="fb" data-val="now" aria-pressed="false">Works with Classes 1–11</button>
+      <button class="fb" data-val="big" aria-pressed="false">Big: practise Polars or DuckDB</button>
+      <button class="fb" data-val="text" aria-pressed="false">Text: for LLM work</button>
+      <span class="count" data-count="data"></span>
+    </div>
+    <div class="items" data-list="data">
+
+      <div class="item" data-tag="india">
+        <div class="top"><span class="pill p-in">India</span><span class="yr">Q1 2018 – Q3 2026</span></div>
+        <h4><a href="https://github.com/PhonePe/pulse">PhonePe Pulse</a>: digital payments by state and district</h4>
+        <p class="one">Transactions, users and merchants per quarter, for every state and district. JSON files, repository about 30 MB.</p>
+        <details><summary>Licence, why it is interesting, a question</summary><div class="body"><dl class="kv">
+          <dt>Licence</dt><dd>CDLA-Permissive-2.0 (open data).</dd>
+          <dt>Interesting</dt><dd>Real company data. The 2026 release changed the categories to P2P, Utilities and Business and restated past years, so it must not be mixed with older published figures. A real lesson in reading the notes before the numbers.</dd>
+          <dt>Ask</dt><dd>Which districts grew business payments fastest since 2022, and is that just more registered merchants?</dd>
+          <dt>Pair with</dt><dd><a href="https://www.npci.org.in/product/upi/product-statistics">NPCI UPI statistics</a> for all-India totals. One app is not all of UPI: say so.</dd>
+          <dt>Needs</dt><dd>Reading JSON (next, after Class 11).</dd>
+        </dl></div></details>
+      </div>
+
+      <div class="item" data-tag="india now">
+        <div class="top"><span class="pill p-in">India</span><span class="yr">Updated daily</span></div>
+        <h4><a href="https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi">Mandi prices</a>: daily prices in markets across India</h4>
+        <p class="one">State, district, market, commodity and variety, with prices in ₹ per quintal. From the Directorate of Marketing and Inspection, on data.gov.in.</p>
+        <details><summary>Licence, why it is interesting, a question</summary><div class="body"><dl class="kv">
+          <dt>Licence</dt><dd><a href="https://www.data.gov.in/Godl">Government Open Data License – India</a>: free use, with credit.</dd>
+          <dt>Interesting</dt><dd>The file holds the current day only, so history must be collected: a natural first pipeline. <a href="https://agmarknet.gov.in/">Agmarknet 2.0</a> shows market reports, and the MSP next to prices for MSP crops, with Indian number formats like <code>1,91,938.92</code>.</dd>
+          <dt>Ask</dt><dd>On the same day, how far apart are onion prices across markets in one state?</dd>
+          <dt>Needs</dt><dd>A downloaded file works with Classes 1–11 tools. The API needs a free key from a data.gov.in account.</dd>
+        </dl></div></details>
+      </div>
+
+      <div class="item" data-tag="india">
+        <div class="top"><span class="pill p-in">India</span><span class="yr">Updated hourly</span></div>
+        <h4><a href="https://www.data.gov.in/resource/real-time-air-quality-index-various-locations">Real-time air quality (CPCB)</a></h4>
+        <p class="one">Pollutant readings from monitoring stations across Indian cities, with latitude and longitude.</p>
+        <details><summary>Licence, why it is interesting, a question</summary><div class="body"><dl class="kv">
+          <dt>Licence</dt><dd>Government Open Data License – India.</dd>
+          <dt>Interesting</dt><dd>The page itself warns that live data "may display some errors or abnormal values". Finding them is the project.</dd>
+          <dt>Ask</dt><dd>How many stations send stale or impossible values, and how much do they change a city's average?</dd>
+        </dl></div></details>
+      </div>
+
+      <div class="item" data-tag="now">
+        <div class="top"><span class="pill p-lvl">Cricket</span><span class="yr">23,614 matches</span></div>
+        <h4><a href="https://cricsheet.org/downloads/">Cricsheet</a>: ball-by-ball cricket data</h4>
+        <p class="one">One row per delivery: 1,243 IPL matches, 3,272 ODIs and more. CSV and JSON. Class 13 uses an ODI career.</p>
+        <details><summary>Licence, why it is interesting, a question</summary><div class="body"><dl class="kv">
+          <dt>Licence</dt><dd><a href="https://cricsheet.org/licensing/">Open Data Commons Attribution License</a>.</dd>
+          <dt>Interesting</dt><dd>Small traps: a blank in <code>wides</code> means zero (a <code>fillna</code> job), and ball <code>23.5</code> means the 5th ball of the 24th over.</dd>
+          <dt>Ask</dt><dd>Has the run rate in overs 16 to 20 changed across IPL seasons?</dd>
+        </dl></div></details>
+      </div>
+
+      <div class="item" data-tag="now">
+        <div class="top"><span class="pill p-lvl">Careers</span><span class="yr">2026 edition</span></div>
+        <h4><a href="https://survey.stackoverflow.co/2026">Stack Overflow Developer Survey</a>: the answers behind the charts above</h4>
+        <p class="one">30,903 responses from 169 countries about tools, AI use, pay and work.</p>
+        <details><summary>Licence, why it is interesting, a question</summary><div class="body"><dl class="kv">
+          <dt>Licence</dt><dd>Open Database License (ODbL) 1.0.</dd>
+          <dt>Interesting</dt><dd>Questions with several answers need splitting before counting. People chose to take part, so they are not a random sample.</dd>
+          <dt>Ask</dt><dd>Among people who use both Python and SQL, which databases do they use most?</dd>
+        </dl></div></details>
+      </div>
+
+      <div class="item" data-tag="big">
+        <div class="top"><span class="pill p-lvl">Transport</span><span class="yr">Monthly since 2009</span></div>
+        <h4><a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">New York taxi trip records</a></h4>
+        <p class="one">Every taxi trip: times, zones, fares, tips. One Parquet file per month; the January 2026 yellow-taxi file alone is about 64 MB.</p>
+        <details><summary>Licence, why it is interesting, a question</summary><div class="body"><dl class="kv">
+          <dt>Terms</dt><dd>Public data from the NYC Taxi and Limousine Commission, free to download.</dd>
+          <dt>Interesting</dt><dd>Big enough that pandas slows down: the right place to try DuckDB or Polars. Published with a two-month delay.</dd>
+          <dt>Ask</dt><dd>How does the tip as a share of the fare change by hour of day?</dd>
+        </dl></div></details>
+      </div>
+
+      <div class="item" data-tag="now">
+        <div class="top"><span class="pill p-lvl">World</span><span class="yr">Country by year</span></div>
+        <h4><a href="https://ourworldindata.org/">Our World in Data</a></h4>
+        <p class="one">Clean country-by-year tables on health, energy, education, income and more, with a source note for every series.</p>
+        <details><summary>Licence, why it is interesting, a question</summary><div class="body"><dl class="kv">
+          <dt>Licence</dt><dd>Their own data is <a href="https://ourworldindata.org/faqs">CC BY</a>. Data from others keeps its original licence.</dd>
+          <dt>Interesting</dt><dd>Good for <code>melt</code>, <code>pivot</code> and line charts, and for practising honest comparisons.</dd>
+          <dt>Ask</dt><dd>Compare India with five similar countries on one indicator you care about. What changed after 2015?</dd>
+        </dl></div></details>
+      </div>
+
+      <div class="item" data-tag="text">
+        <div class="top"><span class="pill p-lvl">Jobs text</span><span class="yr">Monthly</span></div>
+        <h4><a href="https://github.com/HackerNews/API">Hacker News API</a>: "Who is hiring?" threads</h4>
+        <p class="one">One thread a month of real job posts in free text. The December 2026 thread had 314 top-level posts when checked.</p>
+        <details><summary>Terms, why it is interesting, a question</summary><div class="body"><dl class="kv">
+          <dt>Terms</dt><dd>Official public API. Posts are written by users: analyse them, do not republish them in full.</dd>
+          <dt>Interesting</dt><dd>Messy text, perfect for an LLM extraction step that you check by hand. Mostly US and Europe tech jobs: say so.</dd>
+          <dt>Ask</dt><dd>Which skills do data job posts name most often, and is that changing?</dd>
+        </dl></div></details>
+      </div>
+    </div>
+    <p class="src">Sizes and counts as shown on each source on 16 December 2026. Always read the licence page before you publish.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">09</div>
+      <h2>Projects worth putting on a resume</h2>
+      <p>Four projects, from one you can start today to one that shows real AI-era skill. Build one well rather than all four badly. Already built the restaurant analysis from class? Its <a href="https://github.com/prateekScaler/AIML-Jul-Aug26-Batch3-Data-Foundations/blob/main/Projects/Food-Delivery-Restaurant-Analysis/README.md">project guide</a> covers it.</p>
+    </div>
+    <div class="filters" data-group="proj" data-key="lvl">
+      <span class="lab">Level</span>
+      <button class="fb" data-val="all" aria-pressed="true">All</button>
+      <button class="fb" data-val="1" aria-pressed="false">Start now</button>
+      <button class="fb" data-val="2" aria-pressed="false">Intermediate</button>
+      <button class="fb" data-val="3" aria-pressed="false">Advanced</button>
+      <span class="count" data-count="proj"></span>
+    </div>
+    <div class="items" data-list="proj">
+
+      <div class="item" data-lvl="1">
+        <div class="top"><span class="pill p-yes">Start now · Classes 1–11 only</span></div>
+        <h4>1. Is the IPL getting faster?</h4>
+        <p class="one">Runs per over by phase (overs 1–6, 7–15, 16–20) and season, from ball-by-ball data, with an AI assistant tested on your own questions.</p>
+        <details><summary>Full specification</summary><div class="body"><dl class="kv">
+          <dt>Who cares</dt><dd>Team analysts, broadcasters, fantasy-app product teams.</dd>
+          <dt>Data</dt><dd><a href="https://cricsheet.org/downloads/">Cricsheet</a> IPL ball-by-ball CSV.</dd>
+          <dt>Build</dt><dd>One table of all deliveries. Over number from the <code>ball</code> column. Count legal balls only: leave out wides and no-balls (in the file, those columns are blank when there were none). Run rate by season and phase. A line chart per phase; a box plot of match run rates per season.</dd>
+          <dt>Class skills</dt><dd><code>read_csv</code>, <code>pd.concat</code>, <code>fillna</code>, masks, <code>pd.cut</code> for phases, <code>groupby</code>, <code>pivot_table</code>, <code>to_datetime</code>, line and box plots, <code>to_csv</code>.</dd>
+          <dt>Still to learn</dt><dd>Nothing required. A loop over files you already know from Python.</dd>
+          <dt>AI-era part</dt><dd>Write 10 questions and answer them yourself. Ask Gemini in Colab to write code for each. Score it out of 10 and note why each wrong one failed (for example, counting wides as balls).</dd>
+          <dt>Proof it works</dt><dd>Innings totals match five official scorecards you check by hand. No innings has more than 120 legal balls.</dd>
+          <dt>Show it</dt><dd>A Colab notebook that runs top to bottom, a README with three findings and one chart, and a "Checks" section.</dd>
+          <dt>Resume line</dt><dd><p class="resume">Analysed [N] IPL deliveries ([first]–[last] seasons, Cricsheet) in pandas; found [finding with a number]; matched totals to [5] official scorecards; tested an AI assistant on 10 hand-checked questions ([k]/10 correct).</p></dd>
+        </dl></div></details>
+      </div>
+
+      <div class="item" data-lvl="2">
+        <div class="top"><span class="pill p-lvl">Intermediate</span></div>
+        <h4>2. Mandi price watch: a small daily pipeline</h4>
+        <p class="one">Collect mandi prices every day, check them, and publish a weekly price note that is checked number by number.</p>
+        <details><summary>Full specification</summary><div class="body"><dl class="kv">
+          <dt>Who cares</dt><dd>Farmers, traders, quick-commerce buyers, households watching onion and tomato prices.</dd>
+          <dt>Data</dt><dd><a href="https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi">data.gov.in daily mandi prices</a>; <a href="https://agmarknet.gov.in/">Agmarknet 2.0</a> to check values. Swap in <a href="https://www.data.gov.in/resource/real-time-air-quality-index-various-locations">air quality</a> if you prefer.</dd>
+          <dt>Build</dt><dd>A script that fetches today's data and adds it to a growing table without duplicates. Data checks: zero or negative prices, minimum above maximum, a sudden drop in rows. A weekly chart of the price gap between markets. Run it every day with GitHub Actions.</dd>
+          <dt>Class skills</dt><dd><code>read_csv</code>, <code>to_datetime</code>, <code>drop_duplicates</code>, masks, <code>groupby</code>, <code>pivot_table</code>, box plots, <code>to_csv</code>.</dd>
+          <dt>Still to learn</dt><dd>Calling an API with a key, scheduling (GitHub Actions), Parquet or DuckDB for storage.</dd>
+          <dt>AI-era part</dt><dd>An LLM writes a five-line weekly note from your summary table. Your code checks that every number in the note exists in the table, and rejects the note if one does not. Keep a log of rejections.</dd>
+          <dt>Proof it works</dt><dd>At least 30 days collected; a daily log of rows checked and rows flagged; 20 rows compared by hand with Agmarknet.</dd>
+          <dt>Show it</dt><dd>A GitHub repository whose README chart updates itself each week.</dd>
+          <dt>Resume line</dt><dd><p class="resume">Built a scheduled pipeline collecting daily mandi prices from data.gov.in ([N] rows, [D] days, [M] markets); automated checks flag [k]% of rows; AI-written weekly notes are verified number by number against the data.</p></dd>
+        </dl></div></details>
+      </div>
+
+      <div class="item" data-lvl="2">
+        <div class="top"><span class="pill p-lvl">Intermediate</span></div>
+        <h4>3. What do data job posts really ask for?</h4>
+        <p class="one">Use an LLM to turn job posts into a table, and measure how often it is right against posts you labelled yourself.</p>
+        <details><summary>Full specification</summary><div class="body"><dl class="kv">
+          <dt>Who cares</dt><dd>Learners choosing what to study next; training teams; recruiters.</dd>
+          <dt>Data</dt><dd>"Who is hiring?" threads through the <a href="https://github.com/HackerNews/API">Hacker News API</a>, one year of posts.</dd>
+          <dt>Build</dt><dd>Label 100 posts by hand: role, data job or not, remote or not, skills from a fixed list. Ask an LLM for the same fields as JSON. Compare field by field. Also try a plain <code>.str.contains</code> keyword search as a baseline. Then run the better method on all posts and count skills by month.</dd>
+          <dt>Class skills</dt><dd>DataFrames, <code>.str.contains</code>, <code>value_counts</code>, <code>groupby</code>, <code>melt</code>, bar and line charts.</dd>
+          <dt>Still to learn</dt><dd>APIs and JSON, an LLM API with a fixed output format, <code>explode</code>, accuracy, precision and recall.</dd>
+          <dt>AI-era part</dt><dd>The core of the project: an LLM step whose accuracy you measured, compared with a simple baseline, with its cost per 1,000 posts.</dd>
+          <dt>Proof it works</dt><dd>An accuracy table on the 100 labelled posts, ten errors explained, and the prompt in the repository.</dd>
+          <dt>Show it</dt><dd>README with the accuracy table first, then the findings. Publish counts, not the full posts.</dd>
+          <dt>Resume line</dt><dd><p class="resume">Extracted skills from [N] job posts with an LLM; on [100] hand-labelled posts it scored [x]% field accuracy against [y]% for a keyword baseline; found SQL named in [z]% of data roles.</p></dd>
+        </dl></div></details>
+      </div>
+
+      <div class="item" data-lvl="3">
+        <div class="top"><span class="pill p-lvl">Advanced</span></div>
+        <h4>4. Ask PhonePe Pulse: a question-answering app you can trust</h4>
+        <p class="one">An agent that answers questions about Indian digital payments by writing SQL, tested on 40 questions you answered yourself, including ones it should refuse.</p>
+        <details><summary>Full specification</summary><div class="body"><dl class="kv">
+          <dt>Who cares</dt><dd>Business users who want answers without writing SQL. A wrong answer is worse than "I don't know".</dd>
+          <dt>Data</dt><dd><a href="https://github.com/PhonePe/pulse">PhonePe Pulse</a>, Q1 2018 to Q3 2026.</dd>
+          <dt>Build</dt><dd>Flatten the JSON into three or four tidy tables in DuckDB, with a written data dictionary. An agent with one tool: run a read-only SQL query. It shows the SQL with every answer. A small Streamlit app.</dd>
+          <dt>Class skills</dt><dd><code>merge</code>, <code>groupby</code>, <code>melt</code> and <code>pivot</code>, dates, data checks, charts. You compute the true answers in pandas.</dd>
+          <dt>Still to learn</dt><dd>JSON, SQL, DuckDB, LLM tool calling, Streamlit, building an evaluation set.</dd>
+          <dt>AI-era part</dt><dd>40 test questions with answers you computed. 8 of them cannot be answered from this data (for example, "which city…?" or "UPI's share of all payments"), and the right reply is a refusal.</dd>
+          <dt>Proof it works</dt><dd>Accuracy on the 40, correct refusals out of 8, and a table of failures by type (wrong join, wrong quarter, wrong unit). Re-run after every change.</dd>
+          <dt>Show it</dt><dd>A live app plus a two-minute screen recording that includes one failure and why it happens.</dd>
+          <dt>Resume line</dt><dd><p class="resume">Built a question-answering app over PhonePe Pulse data (DuckDB, LLM tool calling, Streamlit); on a [40]-question hand-checked test set it answers [x]% correctly and refuses [y] of [8] unanswerable questions.</p></dd>
+        </dl></div></details>
+      </div>
+    </div>
+
+    <h3 class="sub">Rules for every resume line</h3>
+    <ul style="max-width:44em">
+      <li>Fill the brackets only with numbers your own code produced.</li>
+      <li>Name the data and its source. A reader should be able to find it.</li>
+      <li>Say how you checked the result. That is what most applicants leave out.</li>
+      <li>Never claim more than the project did. "Built" means it runs; "deployed" means others can use it.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="sec" id="shelf">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">10</div>
+      <h2>Resource shelf</h2>
+      <p>A few of the best free things for each topic. Interactive ones first.</p>
+    </div>
+    <div class="shelf">
+      <div><h4>pandas and NumPy</h4><ul>
+        <li><a href="https://pandastutor.com/">Pandas Tutor</a><span>Draws what each pandas step does to your table.</span></li>
+        <li><a href="https://www.kaggle.com/learn/pandas">Kaggle Learn: Pandas</a><span>Short lessons with exercises that run in the browser.</span></li>
+        <li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a><span>Free online book covering NumPy, pandas and Matplotlib in depth.</span></li>
+      </ul></div>
+      <div><h4>Charts</h4><ul>
+        <li><a href="https://www.data-to-viz.com/">From Data to Viz</a><span>Pick a chart from the shape of your data.</span></li>
+        <li><a href="https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary">FT Visual Vocabulary</a><span>The Financial Times' one-page guide to choosing a chart.</span></li>
+        <li><a href="https://seaborn.pydata.org/tutorial.html">Seaborn tutorial</a><span>The official guide, with every chart type from class and more.</span></li>
+      </ul></div>
+      <div><h4>SQL</h4><ul>
+        <li><a href="https://sqlbolt.com/">SQLBolt</a><span>Interactive lessons, start to JOIN, in your browser.</span></li>
+        <li><a href="https://mystery.knightlab.com/">SQL Murder Mystery</a><span>Solve a crime by writing queries.</span></li>
+        <li><a href="https://shell.duckdb.org/">DuckDB shell in the browser</a><span>Run real SQL on CSV files with nothing to install.</span></li>
+      </ul></div>
+      <div><h4>Git and the command line</h4><ul>
+        <li><a href="https://learngitbranching.js.org/">Learn Git Branching</a><span>A visual game for branches and commits.</span></li>
+        <li><a href="https://missing.csail.mit.edu/">The Missing Semester (MIT)</a><span>Shell, Git and tools no course teaches.</span></li>
+      </ul></div>
+      <div><h4>Bigger data</h4><ul>
+        <li><a href="https://docs.pola.rs/">Polars user guide</a><span>Read it next to your pandas code.</span></li>
+        <li><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">Data Engineering Zoomcamp</a><span>A free course: pipelines, warehouses, Spark, with homework.</span></li>
+      </ul></div>
+      <div><h4>Machine learning</h4><ul>
+        <li><a href="https://inria.github.io/scikit-learn-mooc/">scikit-learn course (Inria)</a><span>Free course from the team behind scikit-learn.</span></li>
+        <li><a href="https://developers.google.com/machine-learning/crash-course">Google Machine Learning Crash Course</a><span>Short videos with interactive exercises.</span></li>
+      </ul></div>
+      <div><h4>Dashboards</h4><ul>
+        <li><a href="https://learn.microsoft.com/en-us/training/powerplatform/power-bi">Microsoft Learn: Power BI</a><span>Free official learning paths.</span></li>
+        <li><a href="https://public.tableau.com/">Tableau Public</a><span>Free Tableau, plus thousands of dashboards to learn from.</span></li>
+      </ul></div>
+      <div><h4>AI on data</h4><ul>
+        <li><a href="https://hamel.dev/blog/posts/evals/">Your AI Product Needs Evals</a><span>How to build a test set for an AI feature. Read before projects 3 and 4.</span></li>
+        <li><a href="https://developers.googleblog.com/en/data-science-agent-in-colab-with-gemini/">Data Science Agent in Colab</a><span>What the agent in your class tool can do, from Google.</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="sec sources" id="sources">
+  <div class="wrap">
+    <div class="head">
+      <div class="num">11</div>
+      <h2>Sources and who answered</h2>
+      <p>Every figure on this page, where it comes from, and what it measured.</p>
+    </div>
+    <ol>
+      <li><a href="https://survey.stackoverflow.co/2026">Stack Overflow Developer Survey 2026</a>. 30,903 responses from 169 countries, published October 2026. People chose to take part; most are software developers. Each question has its own number of answers (shown next to each chart).</li>
+      <li><a href="https://lp.jetbrains.com/python-developers-survey-2024/">Python Developers Survey 2024</a>, by the Python Software Foundation and JetBrains, published 2025. More than 30,000 Python users, October–November 2024; India was 11% of answers. The latest edition available on 16 December 2026.</li>
+      <li><a href="https://www.getdbt.com/resources/state-of-analytics-engineering-2026">dbt Labs, State of Analytics Engineering 2026</a>. 363 data practitioners and leaders, late 2025 to early 2026. dbt Labs sells a data tool.</li>
+      <li><a href="https://pypistats.org/">pypistats.org</a>. Downloads from PyPI in the 30 days to 16 December 2026. Includes automated installs; a rough signal of use, not a count of people.</li>
+      <li><a href="https://bird-bench.github.io/">BIRD text-to-SQL leaderboard</a>. Test-set accuracy; human figure from data engineers and database students; best system entry dated 22 October 2026.</li>
+      <li><a href="https://developers.googleblog.com/en/data-science-agent-in-colab-with-gemini/">Google Developers Blog, Data Science Agent in Colab (March 2025)</a>; <a href="https://cloud.google.com/colab/docs/introduction">Colab Enterprise documentation</a>.</li>
+      <li>Case studies: <a href="https://www.covid19india.org/blog/2021/08/24/operations">covid19india.org (2021)</a>, <a href="https://www.downtoearth.org.in/news/health/india-s-major-covid-19-website-shuts-another-comes-up-in-its-place-80009">Down To Earth (2021)</a>, <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2149696">PIB (2025)</a>, <a href="https://www.bbc.com/news/technology-54423988">BBC (2020)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4994289/">Genome Biology (2016)</a>, <a href="https://www.theverge.com/2020/8/6/21355674/human-genes-rename-microsoft-excel-misreading-dates">The Verge (2020)</a>, <a href="https://peri.umass.edu/publication/item/526-does-high-public-debt-consistently-stifle-economic-growth-a-critique-of-reinhart-and-rogoff">PERI (2013)</a>, <a href="https://www.govinfo.gov/content/pkg/CHRG-113shrg80222/html/CHRG-113shrg80222.htm">US Senate hearing (2013)</a>, <a href="https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/q32021991.htm">Zillow Group via SEC (2021)</a>.</li>
+      <li>Datasets: each source page linked in <a href="#data">Datasets</a>, as shown on 16 December 2026.</li>
+      <li>Judgements, not measurements: the verdict on Colab at work, the task mapping, the learn-now labels, the role descriptions and the learning path.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Data Foundations · AIML Jul-Aug26 Batch 3 · Last checked 16 December 2026</div>
+</footer>
+
+<script>
+(function(){
+  // Filters: each group has one or more button rows; items match on data attributes.
+  var groups = {};
+  document.querySelectorAll('.filters[data-group]').forEach(function(row){
+    var g = row.getAttribute('data-group'), key = row.getAttribute('data-key');
+    groups[g] = groups[g] || {};
+    groups[g][key] = 'all';
+    row.addEventListener('click', function(e){
+      var b = e.target.closest('.fb'); if(!b) return;
+      row.querySelectorAll('.fb').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      groups[g][key] = b.getAttribute('data-val');
+      apply(g);
+    });
+  });
+  function apply(g){
+    var list = document.querySelector('[data-list="' + g + '"]'); if(!list) return;
+    var sel = groups[g], shown = 0, total = 0;
+    Array.prototype.forEach.call(list.children, function(el){
+      if(!el.hasAttribute) return;
+      total++;
+      var ok = Object.keys(sel).every(function(k){
+        var v = sel[k]; if(v === 'all') return true;
+        var have = (el.getAttribute('data-' + k) || '').split(/\s+/);
+        return have.indexOf(v) !== -1;
+      });
+      el.classList.toggle('hide', !ok);
+      if(ok) shown++;
+    });
+    var c = document.querySelector('[data-count="' + g + '"]');
+    if(c) c.textContent = shown === total ? '' : shown + ' of ' + total;
+  }
+  Object.keys(groups).forEach(apply);
+
+  // Highlight the section in view.
+  var links = {}, navList = document.querySelector('.nav ol');
+  document.querySelectorAll('.nav ol a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(links).forEach(function(k){ links[k].classList.remove('on'); });
+          var a = links[en.target.id];
+          if(a){ a.classList.add('on'); var l = a.offsetLeft - 40; if(navList.scrollTo) navList.scrollTo({left: l, behavior: 'smooth'}); }
+        }
+      });
+    }, {rootMargin: '-45% 0px -50% 0px'});
+    document.querySelectorAll('section.sec').forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
