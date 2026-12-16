@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 · Amazon Sales Data Analysis 4</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<style>
+.ask.biz,.take.biz{border-left-color:var(--amber)!important}
+.biz .who{color:var(--amber)}
+.take.biz::before,.take.blk::before{content:""!important}
+.take.blk{border-left-color:var(--indigo)!important}
+</style><style>
+.mmv{margin:18px auto 4px;max-width:640px;text-align:center;font-size:.95rem;color:var(--text)}
+.mmv-title{font-weight:700;margin-bottom:8px}
+.mmv-presets button,.mmv-ctl button{font:inherit;font-size:.85rem;background:none;border:1.5px solid var(--border,#cbd5e1);border-radius:6px;padding:4px 10px;margin:0 4px;cursor:pointer;color:var(--text)}
+.mmv-presets button.on{border-color:#6366f1;color:#4338ca;font-weight:700}
+.mmv-ctl button.mmv-next{border-color:#10b981;color:#047857;font-weight:700}
+.mmv-grids{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 10px;flex-wrap:wrap}
+.mmv-g{display:grid;gap:4px}
+.mmv-g .lbl{font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.mmv-c{min-width:46px;height:32px;line-height:28px;border:2px solid #94a3b8;border-radius:6px;background:#fff;color:#0f172a;font-family:Menlo,monospace;font-size:.9rem;transition:background .25s,border-color .25s}
+.mmv-c.row{background:#dcfce7;border-color:#10b981}
+.mmv-c.col{background:#fef3c7;border-color:#f59e0b}
+.mmv-c.res{cursor:pointer;color:#94a3b8}
+.mmv-c.res.done{color:#0f172a}
+.mmv-c.res.cur{background:#dcfce7;border-color:#10b981;color:#0f172a;font-weight:700}
+.mmv-op{font-size:1.3rem;font-weight:700}
+.mmv-sum{min-height:2.6em;font-size:1rem;margin:4px 0 10px}
+.mmv-sum .g{color:#047857;font-weight:700} .mmv-sum .y{color:#b45309;font-weight:700}
+</style>
+<style>
+.pq{display:none;font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.dfout{overflow-x:auto;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--bg2,#fff)}
+.dfout table{border-collapse:collapse;font-family:"JetBrains Mono","Fira Code",Menlo,monospace;font-size:.8rem;white-space:nowrap}
+.dfout th,.dfout td{padding:6px 12px;text-align:left;border-bottom:1px solid var(--border);color:var(--text)}
+.dfout thead th{background:var(--bg3);position:sticky;top:0}
+.dfout tbody th{color:var(--muted)}
+.extra{display:none}
+body.review .extra{display:block;margin-top:48px;border-top:2px dashed var(--border);padding-top:24px}
+body.review .extra .xclose{display:none}
+.extra.on{display:block;position:fixed;inset:0;z-index:950;overflow:auto;background:var(--bg);padding:84px max(24px,8vw) 60px}
+.extra .xhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
+.extra .xclose{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer}
+.extra details.xq{margin:14px 0}
+.extra details.xq summary{cursor:pointer;font-weight:700;color:var(--text)}
+.sidenav .xlink{display:flex;gap:8px;align-items:center;width:100%;margin-top:12px;padding:6px;border:1px dashed var(--border);border-radius:7px;background:none;color:var(--text2);font:inherit;line-height:1.3;cursor:pointer;text-align:left}
+.sidenav .xlink:hover{background:var(--bg3)}
+.sidenav .xlink .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--bg3);color:var(--muted);font-weight:800;font-size:.7rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+</style>
+<style>
+.diag.plot{text-align:center}
+.diag.plot img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+.pair{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pair .diag.plot{flex:1 1 300px;margin:8px 0}
+</style>
+</head>
+<body data-key="aiml3-df-c12" data-class="Class 12" data-title="Amazon Sales Data Analysis 4" data-course="Data Foundations · AIML Jul-Aug26 Batch 3" data-date="2026-12-16" data-tool-url="https://colab.research.google.com/" data-tool-label="Colab">
+
+<div class="cover" id="cover">
+  <h1><small>Class 12</small>Amazon Sales Data Analysis 4</h1>
+  <div class="by">Prateek Vijay</div>
+</div>
+
+<main class="main"><div class="wrap">
+
+<section class="step" data-nav="Last class: 3 questions" data-tag="Recap">
+  <h2>Last class: three quick questions</h2>
+  <ul class="b"><li>Last class we started <b>drawing</b> the table: histogram, count plot, KDE plot, scatter plot, line plot.</li><li>Three questions. Say the answer, then pick.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">The HR team has the salary of 800 employees in one column. They ask: where do most salaries sit? Which chart?</div>
+    
+    <div class="opts">
+      <button class="opt">A count plot</button>
+      <button class="opt" data-ok>A histogram</button>
+      <button class="opt">A scatter plot</button>
+      <button class="opt">A line plot</button>
+    </div>
+    <div class="expl"><b>A histogram.</b> One column, and it holds numbers: cut it into bands and draw one bar per band. A count plot is for a category column. A scatter plot needs two number columns, and a line plot needs time.
+<div class="diag plot"><img src="img/r1-salary-histogram.png" alt="A histogram of 800 salaries: the tallest bars are in the middle, near 42 thousand rupees" width="480"><div class="cap">Made-up numbers. The tallest bars show where most salaries sit.</div></div></div>
+  </div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt">A food app plots the delivery distance (x) against the rating of the order (y). The dots form a flat band: ratings between 3.5 and 4.5 at every distance. What does the chart say?</div>
+    
+    <div class="opts">
+      <button class="opt">A longer distance goes with a lower rating</button>
+      <button class="opt">A longer distance goes with a higher rating</button>
+      <button class="opt" data-ok>The distance does not go with the rating</button>
+      <button class="opt">The distance causes the rating</button>
+    </div>
+    <div class="expl"><b>The distance does not go with the rating.</b> If the two moved together, the band would rise or fall. A flat band means: knowing the distance tells you nothing about the rating.
+<div class="diag plot"><img src="img/r2-flat-scatter.png" alt="A scatter plot of delivery distance against rating: a flat band of dots near 4 at every distance" width="480"><div class="cap">Made-up numbers. The band is flat from left to right.</div></div></div>
+  </div>
+  <div class="quiz" data-level="t" data-wide>
+    <div class="qt">A line chart of the average rating per week falls from the top of the chart to the bottom. The y axis runs from 4.30 to 4.40. How big is the fall?</div>
+    
+    <div class="opts">
+      <button class="opt">About 4 stars</button>
+      <button class="opt">About 1 star</button>
+      <button class="opt">It cannot be read from a chart</button>
+      <button class="opt" data-ok>About 0.1 of a star</button>
+    </div>
+    <div class="expl"><b>About 0.1 of a star.</b> Matplotlib zooms in on the values it gets, so a small change fills the whole chart. Read the axis before the shape.
+<div class="diag plot"><img src="img/r3-two-axes.png" alt="The same six weekly averages drawn twice: with the y axis from 4.30 to 4.40 the line falls steeply, with the y axis from 0 to 5 it is almost flat" width="640"><div class="cap">The same six numbers. Left: the chart as Matplotlib draws it. Right: the full scale.</div></div></div>
+  </div>
+  <ul class="b" data-brk><li><b>Read ahead: the first ideas of probability.</b> They are explained in the last part of this page, and the next class starts with them. Say what you think each one means, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The idea</th><th>In one line</th></tr>
+    <tr><td><b>Probability</b></td><td>how likely something is, from 0 (never) to 1 (always)</td></tr>
+    <tr><td><b>Experiment, outcome</b></td><td>an action whose result we cannot know before, and one of its results</td></tr>
+    <tr><td><b>Sample space</b></td><td>all the results that can happen</td></tr>
+    <tr><td><b>Event</b></td><td>the results we care about: "a century"</td></tr>
+    <tr><td><b>Mutually exclusive, joint</b></td><td>two events that cannot happen together, and two that can</td></tr>
+    <tr><td><b>And, or, not</b></td><td>both happen; at least one happens; it does not happen</td></tr>
+  </table>
+  <ul class="b"><li>See it move: <a href="https://seeing-theory.brown.edu/basic-probability/index.html" target="_blank" rel="noopener">Seeing Theory, chapter 1</a> (Brown University, free): toss a coin 100 times on the screen.</li></ul>
+  <div class="take">Today: the four charts we did not reach, then charts for <b>many columns at once</b>, then a new topic: <b>probability</b>.</div>
+</section>
+
+<section class="step" data-nav="Set the scale" data-tag="Recap">
+  <h2>The same numbers, two scales</h2>
+  <ul class="b"><li><b>Chart 1, the steep line:</b> we say nothing about the axes. Matplotlib picks the scale.</li></ul>
+  <pre class="py" data-file="scale.py">import matplotlib.pyplot as plt
+
+weeks  = [1, 2, 3, 4, 5, 6]
+rating = [4.40, 4.38, 4.37,
+          4.34, 4.32, 4.30]
+
+plt.plot(weeks, rating, marker='o')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/r4-scale-default.png" alt="Six weekly ratings as Matplotlib draws them: the y axis runs from 4.30 to 4.40 and the line falls steeply" width="430"></div>
+    <ul class="b">
+      <li>Matplotlib fits the axis to the values: 4.30 to 4.40. The fall looks steep.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Chart 2, the flat line:</b> one new line, <code>plt.ylim(0, 5)</code>.</li></ul>
+  <pre class="py" data-file="scale.py" data-hl="8">import matplotlib.pyplot as plt
+
+weeks  = [1, 2, 3, 4, 5, 6]
+rating = [4.40, 4.38, 4.37,
+          4.34, 4.32, 4.30]
+
+plt.plot(weeks, rating, marker='o')
+plt.ylim(0, 5)     # y axis: 0 to 5
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/r5-scale-ylim.png" alt="The same six ratings with the y axis from 0 to 5: the line is almost flat" width="430"></div>
+    <ul class="b">
+      <li><b>ylim</b> is short for <b>y limits</b>: where the axis starts, where it ends.</li>
+      <li>Same six numbers. Now the fall is almost flat.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The x axis works the same way</b>: <code>plt.xlim(start, end)</code>.</li></ul>
+  <pre class="py" data-file="scale.py" data-hl="8-10">import matplotlib.pyplot as plt
+
+weeks  = [1, 2, 3, 4, 5, 6]
+rating = [4.40, 4.38, 4.37,
+          4.34, 4.32, 4.30]
+
+plt.plot(weeks, rating, marker='o')
+plt.ylim(4, 5)     # y axis: 4 to 5
+plt.xlim(3, 6)     # x axis: 3 to 6
+plt.xticks([3, 4, 5, 6])
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/r6-scale-xlim.png" alt="The same ratings with the x axis from week 3 to week 6 and the y axis from 4 to 5: weeks 1 and 2 are not on the chart" width="430"></div>
+    <ul class="b">
+      <li>Only weeks 3 to 6 are on the chart. Weeks 1 and 2 are still in the list, but <b>the reader cannot see them</b>.</li>
+      <li><code>plt.xticks([...])</code> picks the marks that are written. Without it we get 3.0, 3.5, 4.0.</li>
+    </ul>
+    
+  </div>
+  <div class="ask"><span class="ic">✋</span><div>A bar chart of week 1 (4.40) and week 6 (4.30). Should its y axis start at 0?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>Yes, always for bars</div>
+    <div class="vopt">No, zoom in to show the difference</div>
+    <div class="vopt">It does not matter</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/r7-bars-cut.png" alt="Two bar charts of 4.40 and 4.30: with the y axis from 4.28 the first bar is six times as tall, with the y axis from 0 the bars are almost equal" width="640"><div class="cap">The same two numbers in both charts.</div></div>
+    <ul class="b">
+      <li><b>Yes.</b> We read a bar by its <b>height</b>. Cut the bottom off, and 4.40 looks six times as big as 4.30.</li>
+      <li>A line is read by its direction, so a line may zoom in.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Before you show a chart to anyone:</b></li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Check</th><th>Why</th></tr>
+    <tr><td>Bars: start the y axis at 0</td><td>the height is the message</td></tr>
+    <tr><td>A line that zooms in: say the range in the title</td><td>or a small fall looks like a crash</td></tr>
+    <tr><td>Two charts to compare: the same <code>ylim</code> on both</td><td>or the same height means two different numbers</td></tr>
+    <tr><td><code>xlim</code> leaves something out: say so</td><td>the missing weeks may tell a different story</td></tr>
+    <tr><td>Write <code>ylim</code> and <code>xlim</code> before <code>plt.show()</code></td><td>after it, the chart is already drawn</td></tr>
+  </table>
+  <div class="take">The scale is <b>your</b> choice. Choose the one that shows the true size of the change.</div>
+</section>
+
+<section class="step" data-nav="Our table" data-tag="The data">
+  <h2>Our table so far, in one cell</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The analytics team:</b> same store, same data. Bring back the table, with everything we have done to it.</div></div>
+  <ul class="b"><li>A new Colab session starts empty. This cell downloads the two files again.</li></ul>
+  <pre class="py" data-file="colab cell" data-plain data-wide>url = "https://d2beiqkhq929f0.cloudfront.net/public_assets/"
+url += "assets/000/101/214/original/amazon_data4.zip"
+!wget -q $url
+!unzip -o -q amazon_data4.zip</pre>
+  <ul class="b" data-brk><li>And this cell does <b>everything we have done to the table so far</b>, in one place. It also brings in the two chart libraries.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>import numpy as np  # np.nan marks an empty cell
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+orders = pd.read_csv('orders.csv')
+products = pd.read_csv('products.csv')
+df = pd.merge(orders, products, on='product_id', how='left')
+
+def to_number(price):
+    price = str(price).replace('₹', '').replace(',', '')
+    return float(price)
+
+df['actual_price'] = df['actual_price'].apply(to_number)
+df['discounted_price'] = df['discounted_price'].apply(to_number)
+
+def discount_percent(row):
+    saved = row['actual_price'] - row['discounted_price']
+    return saved / row['actual_price'] * 100
+
+df['calculated_discount'] = df.apply(discount_percent, axis=1)
+
+df['contains_durable'] = df['about_product'].str.contains(
+    'durable', case=False, na=False)  # ignore capitals
+
+df['order_timestamp'] = pd.to_datetime(df['order_timestamp'])
+df['day_name'] = df['order_timestamp'].dt.day_name()  # weekday
+df['month'] = df['order_timestamp'].dt.month  # month number
+
+big = df.groupby('category').filter(
+    lambda g: len(g) &gt;= 30)        # the 4 large categories
+print(df.shape, big.shape)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">(1737, 20) (1717, 20)</div>
+    <ul class="b">
+      <li><code>df</code>: 1,737 rows and 20 columns, the same table as last class.</li>
+      <li><code>big</code>: only the four large categories, 1,717 rows. Five categories have 1 or 2 rows; a chart of them says nothing.</li>
+      <li><code>plt</code> is Matplotlib, <code>sns</code> is Seaborn. Seaborn draws, Matplotlib finishes: the title, the names, <code>plt.show()</code>.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> real analysis runs over many days. The first cell of each day rebuilds the table, so everyone starts from the same place.</div>
+</section>
+
+<section class="step" data-nav="The problem" data-tag="Groups">
+  <h2>Four categories, almost the same median</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> which category has the most uneven ratings? Where are the badly rated products?</div></div>
+  <ul class="b"><li><b>The way we know</b>: one number per category.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>print(big.groupby('category')['rating'].median())</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">category
+Computers&amp;Accessories    4.2
+Electronics              4.1
+Home&amp;Kitchen             4.1
+OfficeProducts           4.3
+Name: rating, dtype: float64</div>
+    <ul class="b">
+      <li>Almost the same: 4.1 to 4.3. So are all four equally good?</li>
+      <li>A median is <b>one</b> value, the middle one. It says nothing about the bad products.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>More numbers, then</b>: <code>describe()</code> for each category.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>print(big.groupby('category')['rating'].describe().round(2))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">                       count  mean   std  min  25%  50%  75%  max
+category                                                         
+Computers&amp;Accessories  638.0  4.16  0.24  3.0  4.0  4.2  4.3  5.0
+Electronics            590.0  4.09  0.26  2.8  4.0  4.1  4.3  4.7
+Home&amp;Kitchen           438.0  4.05  0.32  2.3  3.9  4.1  4.2  4.8
+OfficeProducts          31.0  4.31  0.15  4.0  4.2  4.3  4.4  4.5</div>
+    <ul class="b">
+      <li>32 numbers. The answer is in there, but nobody <b>sees</b> it.</li>
+      <li>How many products are badly rated? Is the lowest one alone, or one of many? The table does not say.</li>
+    </ul>
+    
+  </div>
+  <div class="take">We need a <b>picture</b> of the spread: a <b>box plot</b>. First we learn to read one, on nine numbers. Then we come back to the managers.</div>
+</section>
+
+<section class="step" data-nav="Box plot" data-tag="Groups">
+  <h2>A box plot: five numbers as a picture</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The operations team:</b> most deliveries are quick. But how late are the late ones? Nine orders, in minutes.</div></div>
+  <ul class="b"><li><b>The way we know</b>: <code>describe()</code>.</li></ul>
+  <pre class="py" data-file="box.py" data-wide>mins = pd.Series([25, 23, 45, 34, 21, 23, 26, 67, 89])
+print(mins.describe())</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">count     9.000000
+mean     39.222222
+std      23.836830
+min      21.000000
+25%      23.000000
+50%      26.000000
+75%      45.000000
+max      89.000000
+dtype: float64</div>
+    <ul class="b">
+      <li><code>50%</code> is the <b>median</b>, the middle value (Class 10): 26 minutes.</li>
+      <li><code>25%</code> and <code>75%</code>: a quarter of the orders took 23 or less, three quarters took 45 or less.</li>
+      <li>The mean, 39, is pulled up by the two slow orders.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The tool: a box plot.</b> It draws these numbers.</li></ul>
+  <pre class="py" data-file="box.py" data-wide>plt.figure(figsize=(4, 6))
+plt.boxplot(mins)            # five numbers, drawn
+plt.ylabel('Minutes')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>One order took 89 minutes. How will the chart show it?</div></div>
+  <div class="vote">
+    <div class="vopt">As the top of the box</div>
+    <div class="vopt" data-win>As a separate circle, above the rest</div>
+    <div class="vopt">It is left out</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/01-boxplot-tiny.png" alt="A box plot of nine delivery times: a box from 23 to 45, a line at 26, a whisker up to 67 and one circle at 89" width="300"></div>
+    <ul class="b">
+      <li><b>As a separate circle.</b> A value far from the rest is drawn on its own: an outlier.</li>
+    </ul>
+    
+  </div>
+  <div class="diag plot"><img src="img/02-boxplot-parts.png" alt="The same box plot lying down, with labels: smallest 21, 25 percent 23, median 26, 75 percent 45, whisker end 67, outlier 89" width="660"><div class="cap">The same nine numbers, lying down, with a name on each part.</div></div>
+  <table class="tbl" data-cells>
+    <tr><th>The part</th><th>What it shows</th></tr>
+    <tr><td>The box</td><td>the middle half of the values: from the 25% mark to the 75% mark (23 to 45)</td></tr>
+    <tr><td>The line in the box</td><td>the median (26)</td></tr>
+    <tr><td>The two whiskers</td><td>how far the other values reach (down to 21, up to 67)</td></tr>
+    <tr><td>A circle</td><td>a value far from the rest: more than one and a half box-lengths beyond the box (89)</td></tr>
+  </table>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "usually 26 minutes, half the orders between 23 and 45, one took 89": a box plot says all of it at once. The circle is the order to investigate.</div>
+</section>
+
+<section class="step" data-nav="Whisker or outlier?" data-tag="Groups">
+  <h2>Whisker or outlier: where is the line?</h2>
+  <ul class="b"><li>A <b>whisker</b> is the thin line that comes out of the box. The name comes from a cat: the long hairs on its face.</li><li>67 is far. 89 is far. Why is one on the whisker, and the other a circle?</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>What decides it?</div></div>
+  <div class="vote">
+    <div class="vopt">The largest value is always the circle</div>
+    <div class="vopt" data-win>A limit: one and a half box-lengths from the box</div>
+    <div class="vopt">We choose it by eye</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/02b-whisker-rule.png" alt="The box plot of the nine times with a dashed line at 78: the box is 22 long, one and a half boxes is 33, the whisker ends at 67 inside the limit and 89 is a circle outside it" width="720"><div class="cap">The whisker does not go up to 78. It stops at the last real value before it: 67.</div></div>
+    <ul class="b">
+      <li>The box is 45 − 23 = <b>22</b> long. One and a half boxes: 1.5 × 22 = <b>33</b>.</li>
+      <li>The limit is 45 + 33 = <b>78</b>.</li>
+      <li>67 is <b>inside</b> the limit. 89 is <b>outside</b>.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The same rule in code:</b></li></ul>
+  <pre class="py" data-file="box.py" data-wide>q1 = mins.quantile(0.25)      # the 25% mark
+q3 = mins.quantile(0.75)      # the 75% mark
+box = q3 - q1                 # how long the box is
+limit = q3 + 1.5 * box
+
+print(box, limit)
+print(mins[mins &lt;= limit].max())     # the whisker ends here
+print(mins[mins &gt; limit].tolist())   # the circles</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">22.0 78.0
+67
+[89]</div>
+    <ul class="b">
+      <li>On the low side: 23 − 33 = −10. No order is below that, so the whisker stops at the smallest value, 21.</li>
+    </ul>
+    
+  </div>
+  <div class="ask"><span class="ic">✋</span><div>Change one order: 67 becomes 75. The box stays the same. What happens to the chart?</div></div>
+  <div class="vote">
+    <div class="vopt">75 becomes a circle</div>
+    <div class="vopt">The box gets longer</div>
+    <div class="vopt" data-win>The whisker stretches to 75</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>The whisker stretches to 75.</b> 75 is still below the limit, 78.</li>
+    </ul>
+    
+  </div>
+  <div class="take"><b>Whisker</b>: the last value inside the limit. <b>Outlier</b>: any value past the limit.</div>
+</section>
+
+<section class="step" data-nav="Why 1.5?" data-tag="Groups">
+  <h2>Why one and a half boxes? Why not 1, or 2?</h2>
+  <ul class="b"><li>Take <b>1,000 ordinary delivery times</b>. Nothing went wrong with any of them.</li><li>A good limit should raise almost no alarm here.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>We draw the limit at 1 box, at 1.5 boxes and at 2 boxes. Which one gives the most circles?</div></div>
+  <div class="vote">
+    <div class="vopt">2 boxes</div>
+    <div class="vopt" data-win>1 box</div>
+    <div class="vopt">All the same</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/02d-why-one-and-a-half.png" alt="The same 1,000 made-up delivery times drawn three times: 43 circles with a limit of 1 box, 7 with 1.5 boxes, 1 with 2 boxes" width="720"><div class="cap">Made-up times, the same 1,000 in all three charts.</div></div>
+    <ul class="b">
+      <li><b>1 box: 43 circles.</b> Too strict: 43 false alarms on ordinary orders.</li>
+      <li><b>2 boxes: 1 circle.</b> Too loose: an order must be very strange to be noticed.</li>
+      <li><b>1.5 boxes: 7 circles in 1,000.</b> Few false alarms, and strange orders still stand out.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li>No formula proves 1.5. It is a <b>balance</b> that people agreed on.</li><li>You can change it: <code>plt.boxplot(mins, whis=2)</code>.</li></ul>
+  <div class="take">1.5 is a balance: not too many false alarms, not too many missed.</div>
+</section>
+
+<section class="step" data-nav="Boxes by category" data-tag="Groups">
+  <h2>Ratings by category: four boxes side by side</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Category managers:</b> which category has the most uneven ratings? Where are the badly rated products?</div></div>
+  <ul class="b"><li><b>Back to the managers.</b> Now we can read a box plot, so draw one box per category. <code>x</code> is the category, <code>y</code> is the number.</li></ul>
+  <div class="anat"><div class="a"><code>x='category',</code><div class="m">one box for each value</div></div><div class="a"><code>y='rating',</code><div class="m">the numbers inside each box</div></div><div class="a"><code>data=big</code><div class="m">the four large categories</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(10, 6))
+sns.boxplot(data=big, x='category',   # one box per category
+            y='rating',               # of this number
+            color='skyblue')
+plt.title('Ratings by category')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Which category has the longest tail of low ratings?</div></div>
+  <div class="vote">
+    <div class="vopt">Electronics</div>
+    <div class="vopt" data-win>Home&amp;Kitchen</div>
+    <div class="vopt">OfficeProducts</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/03-boxplot-by-category.png" alt="Four box plots of rating, one per category: similar medians, Home and Kitchen with the lowest box and many low circles down to 2.3" width="660"></div>
+    <ul class="b">
+      <li><b>Home&amp;Kitchen.</b> Its box sits lowest (3.9 to 4.2), and its circles go furthest down, to 2.3: its quality is uneven.</li>
+      <li>The four middle lines are close together. The medians did not show the difference; the circles do.</li>
+      <li>OfficeProducts: a small, tight box, the highest median (4.3), nothing below 4.0. But it has only 31 rows.</li>
+      <li>Each circle is one row far from the rest: a product to open and check.</li>
+      <li>The boxes stand in the order the categories first appear in the table, not from A to Z.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 1</span>In a box plot, what does the line inside the box show?</div>
+    
+    <div class="opts">
+      <button class="opt">The mean of the values</button>
+      <button class="opt">The most common value</button>
+      <button class="opt">The largest value</button>
+      <button class="opt" data-ok>The median: half the values are below it, half above</button>
+    </div>
+    <div class="expl"><b>The median.</b> The box runs from the 25% mark to the 75% mark, and the line inside is the 50% mark: the middle value. The mean is not drawn.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the quality team now knows where to look first: the low circles of Home&Kitchen. An average per category would have sent them nowhere.</div>
+  <div class="take" data-brk><b>When to use a box plot:</b> you have <b>one number</b> and <b>several groups</b>, and you ask "which group is uneven, and what is far from the rest?" For one group and its shape, use a histogram.</div>
+</section>
+
+<section class="step" data-nav="Extra: violin plot" data-tag="Groups">
+  <h2>Extra: a violin plot, a box plot with a shape</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The quality team:</b> the same ratings. Where exactly do they pile up inside each category?</div></div>
+  <ul class="b"><li>A box plot shows five numbers. It does not show <b>where the values crowd</b>.</li><li><b>A violin plot</b> is a KDE curve for each group, turned on its side and mirrored. Wide means many rows there.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(10, 6))
+sns.violinplot(data=big, x='category', y='rating',
+               inner='quartile',     # lines at 25, 50, 75%
+               color='skyblue')
+plt.title('Ratings by category')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/04-violin-by-category.png" alt="Four violin plots of rating by category: wide near 4.1 to 4.3, Home and Kitchen with a long thin neck down to about 2.3" width="660"></div>
+    <ul class="b">
+      <li>Each violin is widest near 4.1 to 4.3: that is where the ratings crowd.</li>
+      <li>The dashed lines inside are the 25%, 50% and 75% marks: the box, drawn as lines.</li>
+      <li>Home&amp;Kitchen has a long thin neck going down: a few very low ratings. The box plot showed them as circles.</li>
+      <li>The tips go a little past the real values (the smoothing again).</li>
+    </ul>
+    
+  </div>
+  <table class="tbl">
+    <tr><th></th><th>Box plot</th><th>Violin plot</th></tr>
+    <tr><td>Shows</td><td>the median, the middle half, the outliers one by one</td><td>the shape: where the values crowd</td></tr>
+    <tr><td>Best for</td><td>a report: clear numbers, clear outliers</td><td>comparing shapes, with many rows per group</td></tr>
+    <tr><td>Weak when</td><td>two groups have the same box but different shapes</td><td>a group has very few rows: the curve is a guess</td></tr>
+  </table>
+  <div class="take biz"><b class="who">Why the business needs this:</b> two categories can have the same median and the same box, and still look different inside. The violin shows it.</div>
+</section>
+
+<section class="step" data-nav="Extra: bell curve" data-tag="Groups">
+  <h2>Extra: the bell curve and the box plot</h2>
+  <ul class="b"><li>Many things pile up near the middle, with few values far away: heights, or delivery times on a normal day. Drawn as a curve, that is a <b>bell</b>: the <b>normal distribution</b>.</li><li><b>Standard deviation</b> (<code>std</code>, Class 3): how far from the mean the values usually are.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>Put the box plot on top of the bell. Where do the whiskers end?</div></div>
+  <div class="vote">
+    <div class="vopt">At the mean</div>
+    <div class="vopt">At 1 standard deviation</div>
+    <div class="vopt" data-win>Near 2.7 standard deviations</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/02c-bell-and-box.png" alt="A box plot drawn above a bell curve with mean 30 and standard deviation 5: the box from 26.6 to 33.4 covers the middle half, the limits are at 16.5 and 43.5, and the small red tails outside them are the outliers" width="760"><div class="cap">Made-up orders: mean 30 minutes, standard deviation 5.</div></div>
+    <ul class="b">
+      <li><b>Near 2.7 standard deviations</b> on each side.</li>
+      <li>Between the two limits: <b>99.3%</b> of the values. Outside: about <b>7 in 1,000</b>.</li>
+      <li>So on bell-shaped data a circle means: <b>this almost never happens</b>.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Does a box plot need a bell?</b> No. It uses positions (the 25% and 75% marks), not the mean or <code>std</code>.</li><li>Try the bell rule on our nine orders:</li></ul>
+  <pre class="py" data-file="box.py" data-wide>print(mins.mean(), mins.std())
+print(mins.mean() + 2.7 * mins.std())</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">39.22222222222222 23.836829580387665
+103.58166208926892</div>
+    <ul class="b">
+      <li>This limit is about 104, so <b>89 would look normal</b>.</li>
+      <li>Why: 89 itself pulls the mean and the <code>std</code> up. It hides itself.</li>
+      <li>The box hardly moves for one huge value. That is why a box plot finds it.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Why it matters: an outlier is a question, not a mistake.</b></li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>We find</th><th>We do</th></tr>
+    <tr><td>A typing mistake: 890 minutes for 89</td><td>correct it, or remove it and say so</td></tr>
+    <tr><td>A real, rare event: rain, a lost rider</td><td>keep it, and find the reason</td></tr>
+    <tr><td>Another kind of order: from a far city</td><td>study it as its own group</td></tr>
+  </table>
+  <div class="take biz"><b class="who">Why the business needs this:</b> banks look twice at a payment far outside your usual range. A delivery team looks first at the orders past the limit.</div>
+</section>
+
+<section class="step" data-nav="Grouped bars" data-tag="Groups">
+  <h2>Grouped bars: two categories at once</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The marketing team:</b> do products that say "durable" get better ratings? Show it category by category.</div></div>
+  <ul class="b"><li>One number (the rating), split by <b>two</b> categories: the category, and whether the description says "durable".</li><li><b>The way we know</b> has two moves: <b>split</b> the rows into two tables, then take the <b>average per category</b> in each.</li></ul>
+  <div class="diag plot"><img src="img/05a-split-then-average.png" alt="Five rows split by the durable column into two tables, then the average rating per category in each" width="760"><div class="cap">Five made-up rows. In Kitchen, durable: (4.0 + 3.8) / 2 = 3.9.</div></div>
+  <ul class="b" data-brk><li><b>First, the durable ones:</b></li></ul>
+  <pre class="py" data-file="amazon.py" data-wide># the rows where contains_durable is True
+durable = big[big['contains_durable'] == True]
+
+# their average rating, per category
+print(durable.groupby('category')['rating'].mean().round(2))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">category
+Computers&amp;Accessories    4.15
+Electronics              4.13
+Home&amp;Kitchen             3.94
+Name: rating, dtype: float64</div>
+    <ul class="b">
+      <li>Three rows only: no OfficeProducts row says "durable".</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Then the others.</b> The same code, with <code>False</code>:</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide># the rows where contains_durable is False
+others = big[big['contains_durable'] == False]
+
+# their average rating, per category
+print(others.groupby('category')['rating'].mean().round(2))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">category
+Computers&amp;Accessories    4.17
+Electronics              4.09
+Home&amp;Kitchen             4.06
+OfficeProducts           4.31
+Name: rating, dtype: float64</div>
+    <ul class="b">
+      <li>Now compare the two lists, line against line: 4.15 and 4.17, 4.13 and 4.09 ... Slow. A chart does it at a glance.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The tool: <code>sns.barplot</code> with <code>hue</code>.</b> It takes the <b>mean</b> of <code>y</code> for each bar. No groupby needed.</li><li><code>hue</code> takes one more column and gives each of its values a <b>colour</b>.</li></ul>
+  <div class="anat"><div class="a"><code>x='category', y='rating',</code><div class="m">one group of bars per category; height: the mean rating</div></div><div class="a"><code>hue='contains_durable',</code><div class="m">inside each group: one bar per value</div></div><div class="a"><code>errorbar=None</code><div class="m">no extra marks on the bars</div></div></div>
+  <ul class="b"><li>A styling tip: <code>loc=</code> says where the legend goes. The tops of the bars carry the answer, so we keep the legend away from them.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(10, 6))
+sns.barplot(data=big, x='category', y='rating',
+            hue='contains_durable',   # two bars per category
+            errorbar=None)            # plain bars
+plt.legend(title='Says durable?',
+           loc='lower right')         # off the bar tops
+plt.title('Average rating: durable or not')
+plt.ylabel('Average rating')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Do the "durable" bars stand taller?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes, clearly taller</div>
+    <div class="vopt" data-win>No: about the same height</div>
+    <div class="vopt">Much shorter</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/05-grouped-bars.png" alt="Grouped bars of average rating per category, one bar for products that say durable and one for the others: all near 4.1, OfficeProducts has one bar only" width="660"></div>
+    <ul class="b">
+      <li><b>About the same height.</b> Every bar is near 4.1.</li>
+      <li>Saying "durable" does not go with a higher rating. In Home&amp;Kitchen it is a little lower: 3.94 against 4.06.</li>
+      <li>OfficeProducts has one bar: none of its rows says "durable".</li>
+      <li>The "durable" bars stand on 262, 70 and 48 ratings. A small gap on 48 ratings is weak evidence.</li>
+      <li>A chart shows what goes together. It does not show what causes what.</li>
+    </ul>
+    
+  </div>
+  <div class="take blk"><b>Block recap:</b> A number by a category: <code>sns.boxplot</code> (or <code>sns.violinplot</code>). Add <code>hue</code> for one more category: grouped bars. That is two columns, and sometimes three. Next: many columns at once.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the word "durable" in a description does not lift the rating. Marketing should not expect the word alone to do it.</div>
+  <div class="take" data-brk><b>When to use a bar plot:</b> to compare <b>one number</b> (an average, a total) across <b>groups</b>. One bar per group: the taller the bar, the bigger the number.</div>
+</section>
+
+<section class="step" data-nav="Bar plot basics" data-tag="Groups">
+  <h2>Bar plot: average or total? And is it a histogram?</h2>
+  <ul class="b"><li><b>The code.</b> <code>x</code>: the groups. <code>y</code>: the number. Seaborn takes the <b>average</b> by itself.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 4))
+sns.barplot(data=big, x='category',
+            y='discounted_price',    # the number
+            errorbar=None, color='skyblue')
+plt.title('Average price')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/05b-bar-average.png" alt="A bar plot of the average price paid per category: Electronics is by far the tallest" width="560"></div>
+    <ul class="b">
+      <li>An average Electronics order: about ₹5,550. An average Computers&amp;Accessories order: about ₹690.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>I want the total.</b> Add one line: <code>estimator='sum'</code>.</li></ul>
+  <pre class="py" data-file="amazon.py" data-hl="4" data-wide>plt.figure(figsize=(8, 4))
+sns.barplot(data=big, x='category',
+            y='discounted_price',
+            estimator='sum',         # total, not average
+            errorbar=None, color='skyblue')
+plt.title('Total sales')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/05c-bar-total.png" alt="The same bar plot with the total per category" width="560"></div>
+    <ul class="b">
+      <li>Electronics brings in the most: about ₹32.6 lakh. The small <code>1e6</code> at the top means: times 10 lakh (1,000,000).</li>
+      <li>Average answers "how costly is one order?". Total answers "where does the money come from?".</li>
+    </ul>
+    
+  </div>
+  <div class="ask"><span class="ic">🎤</span><div>A bar plot and a histogram both have bars. What is the difference?</div></div>
+  <button class="rv" data-reveal="next">Compare</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/05d-bar-or-histogram.png" alt="Left: a bar plot with four separate bars, one per category. Right: a histogram of ratings, bars side by side along a number line" width="760"></div>
+    
+  </div>
+  <table class="tbl">
+    <tr><th></th><th>Count plot</th><th>Bar plot</th><th>Histogram</th></tr>
+    <tr><td>You give</td><td>a group</td><td>a group and a number</td><td>a number</td></tr>
+    <tr><td>Height is</td><td>how many rows</td><td>the average or the total</td><td>how many rows in each range</td></tr>
+    <tr><td>It answers</td><td>how many orders per category?</td><td>what is the average price per category?</td><td>where do most ratings sit?</td></tr>
+    <tr><td>Code</td><td><code>sns.countplot(x=)</code></td><td><code>sns.barplot(x=, y=)</code></td><td><code>sns.histplot(x=)</code></td></tr>
+  </table>
+  <div class="take"><b>Count plot</b>: how many in each group. <b>Bar plot</b>: how much in each group. <b>Histogram</b>: how the numbers are spread.</div>
+</section>
+
+<section class="step" data-nav="Pair plot" data-tag="Many columns">
+  <h2>A pair plot: every pair of columns, in one grid</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> price paid, label price, discount, rating. Which of these move together? I do not want six separate charts.</div></div>
+  <ul class="b"><li>Four number columns make <b>six pairs</b>. <b>The way we know</b>: one scatter plot for each pair. Six cells.</li><li><b>The tool: <code>sns.pairplot</code>.</b> Give it the columns. It draws every pair.</li></ul>
+  <div class="anat"><div class="a"><code>cols = [...]</code><div class="m">the number columns to compare</div></div><div class="a"><code>df[cols]</code><div class="m">the table with only those columns (Class 6)</div></div><div class="a"><code>sns.pairplot(data=...)</code><div class="m">one small chart for every pair</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>cols = ['discounted_price', 'actual_price',
+        'calculated_discount', 'rating']
+
+sns.pairplot(data=df[cols])   # every pair, in one grid
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Four columns. How many small charts will it draw?</div></div>
+  <div class="vote">
+    <div class="vopt">4</div>
+    <div class="vopt">6</div>
+    <div class="vopt" data-win>16</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/06-pairplot.png" alt="A grid of 16 small charts for four columns: histograms on the diagonal, scatter plots everywhere else; the two prices form a rising band, the ratings stay near 4 in every chart" width="700"></div>
+    <ul class="b">
+      <li><b>16: a grid of 4 by 4.</b> Each row is one column of the table, and each column of the grid is one too.</li>
+      <li>On the diagonal a column meets itself. A scatter plot would be a straight line, so Seaborn draws its <b>histogram</b> there.</li>
+      <li>Every pair appears twice: above the diagonal, and below it with the two axes swapped. Six pairs, drawn twice, plus four histograms.</li>
+      <li><b>Read one chart:</b> the name on its left is the y axis, the name under it is the x axis.</li>
+      <li><code>actual_price</code> against <code>discounted_price</code>: a tight rising band. A higher label price goes with a higher price paid.</li>
+      <li>The <code>rating</code> row: nothing rises and nothing falls. The ratings sit near 4 at every price and at every discount.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>A cleaner version.</b> Three switches.</li></ul>
+  <div class="anat"><div class="a"><code>corner=True</code><div class="m">draw only the lower half: no repeats</div></div><div class="a"><code>diag_kind='kde'</code><div class="m">a smooth curve in place of each histogram</div></div><div class="a"><code>plot_kws={'alpha': 0.5}</code><div class="m">switches for the small scatter plots: see-through dots</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>sns.pairplot(data=df[cols],
+             corner=True,              # the lower half only
+             diag_kind='kde',          # curves on the diagonal
+             plot_kws={'alpha': 0.5})  # see-through dots
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/07-pairplot-corner.png" alt="The same pair plot with only the lower half of the grid, smooth curves on the diagonal and see-through dots" width="700"></div>
+    <ul class="b">
+      <li>Ten charts in place of sixteen. Nothing is lost: the upper half was a mirror.</li>
+      <li>The see-through dots show the crowd: dark where many rows overlap. Most rows are cheap products.</li>
+      <li>The curves on the diagonal are the KDE plots of last class: one tall peak for each price, a hill near 60 for the discount.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> one line of code shows which pairs deserve a closer look. Here: the two prices move together, and the rating moves with nothing.</div>
+</section>
+
+<section class="step" data-nav="Correlation" data-tag="Many columns">
+  <h2>Correlation: "they move together", as one number</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> "a tight rising band" is a feeling. Give me a number that I can put in a report.</div></div>
+  <ul class="b"><li>Six products from last class: the price, and the units sold. The dots went down to the right.</li><li><b>The tool: <code>.corr()</code>.</b> It takes two number columns and gives <b>one number</b>, from -1 to +1. The number is called the <b>correlation</b>.</li></ul>
+  <pre class="py" data-file="corr.py" data-wide>t = pd.DataFrame({'price': [200, 500, 800, 1500, 3000, 4000],
+                  'sold': [90, 70, 65, 40, 20, 12]})
+print(round(t['price'].corr(t['sold']), 2))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Costlier products sold fewer. Where will the number be?</div></div>
+  <div class="vote">
+    <div class="vopt">Near +1</div>
+    <div class="vopt">Near 0</div>
+    <div class="vopt" data-win>Near -1</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">-0.96</div>
+    <ul class="b">
+      <li><b>-0.96: near -1.</b> The minus sign says: when one goes up, the other goes down.</li>
+      <li>The size, 0.96 of 1, says: the dots are close to a straight line.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>How to read the number.</b></li></ul>
+  <div class="diag plot"><img src="img/08-correlation-scale.png" alt="Five small scatter plots with their correlation: plus 1 is a rising straight line, plus 0.7 a rising cloud, 0 a cloud with no direction, minus 0.7 a falling cloud, minus 1 a falling straight line" width="860"><div class="cap">Made-up dots. The number above each picture is its correlation.</div></div>
+  <table class="tbl">
+    <tr><th>The number</th><th>Read it as</th></tr>
+    <tr><td>Near <b>+1</b></td><td>they rise together, close to a straight line</td></tr>
+    <tr><td>Near <b>0</b></td><td>no straight-line link: knowing one tells you little about the other</td></tr>
+    <tr><td>Near <b>-1</b></td><td>one rises, the other falls, close to a straight line</td></tr>
+    <tr><td>In between</td><td>a rule of thumb: 0.7 and more is strong, under 0.3 is weak. The sign gives the direction</td></tr>
+  </table>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a number can be compared and ranked. "Price and sales: -0.96" goes into a report; "the dots go down" does not.</div>
+</section>
+
+<section class="step" data-nav="Correlation table" data-tag="Many columns">
+  <h2>Every pair of our columns, as a number</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> now our own table. One number for every pair of columns.</div></div>
+  <ul class="b"><li>Called on a <b>table</b>, <code>.corr()</code> takes every pair of its columns. The result is a table too.</li><li><code>rating_count</code> is new here: how many ratings the product has.</li></ul>
+  <div class="anat"><div class="a"><code>df[corr_cols]</code><div class="m">five number columns</div></div><div class="a"><code>.corr()</code><div class="m">the correlation of every pair</div></div><div class="a"><code>.round(2)</code><div class="m">two decimals, to read it</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>corr_cols = ['rating', 'discounted_price', 'actual_price',
+             'rating_count', 'calculated_discount']
+corr_matrix = df[corr_cols].corr()
+corr_matrix.round(2)</pre>
+  <div class="ask"><span class="ic">✋</span><div>The first number is <code>rating</code> with <code>rating</code>. What is the correlation of a column with itself?</div></div>
+  <div class="vote">
+    <div class="vopt">0</div>
+    <div class="vopt" data-win>1</div>
+    <div class="vopt">5</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>1.</b> A column moves exactly with itself. So the diagonal is all 1.</li>
+      <li>The table is a mirror: <code>rating</code> with <code>actual_price</code> is the same number as <code>actual_price</code> with <code>rating</code>.</li>
+      <li>The largest one off the diagonal: <b>0.96</b>, the label price with the price paid.</li>
+      <li>The <code>rating</code> row: 0.10, 0.11, 0.11, -0.15. All weak.</li>
+      <li>25 numbers. Finding the large ones takes reading. A picture is faster.</li>
+    </ul>
+    <div class="dfout"><table class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>rating</th>
+      <th>discounted_price</th>
+      <th>actual_price</th>
+      <th>rating_count</th>
+      <th>calculated_discount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>rating</th>
+      <td>1.00</td>
+      <td>0.10</td>
+      <td>0.11</td>
+      <td>0.11</td>
+      <td>-0.15</td>
+    </tr>
+    <tr>
+      <th>discounted_price</th>
+      <td>0.10</td>
+      <td>1.00</td>
+      <td>0.96</td>
+      <td>-0.03</td>
+      <td>-0.25</td>
+    </tr>
+    <tr>
+      <th>actual_price</th>
+      <td>0.11</td>
+      <td>0.96</td>
+      <td>1.00</td>
+      <td>-0.04</td>
+      <td>-0.13</td>
+    </tr>
+    <tr>
+      <th>rating_count</th>
+      <td>0.11</td>
+      <td>-0.03</td>
+      <td>-0.04</td>
+      <td>1.00</td>
+      <td>0.01</td>
+    </tr>
+    <tr>
+      <th>calculated_discount</th>
+      <td>-0.15</td>
+      <td>-0.25</td>
+      <td>-0.13</td>
+      <td>0.01</td>
+      <td>1.00</td>
+    </tr>
+  </tbody>
+</table></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> this table ranks every pair at once. The pricing team reads one row to see what moves with the rating: almost nothing.</div>
+</section>
+
+<section class="step" data-nav="Heatmap" data-tag="Many columns">
+  <h2>A heatmap: the numbers, as colours</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The pricing team:</b> 25 numbers again. Colour them, so that my eye finds the strong ones.</div></div>
+  <ul class="b"><li><b>The tool: <code>sns.heatmap</code>.</b> Give it a table of numbers. It draws one coloured square per number.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>sns.heatmap(corr_matrix)      # one coloured square per number
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/09-heatmap-plain.png" alt="A heatmap of the correlation table with no numbers: a light diagonal, one more light pair of squares for the two prices, the rest dark" width="520"></div>
+    <ul class="b">
+      <li>Light squares are high, dark squares are low. The bar on the right is the scale.</li>
+      <li>The light diagonal is the row of 1s. One more pair is light: the two prices.</li>
+      <li>But what is the exact value of a square? The colour alone does not say.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Finish it.</b> Three switches, and a title.</li></ul>
+  <div class="anat"><div class="a"><code>annot=True</code><div class="m">write the number in each square</div></div><div class="a"><code>fmt='.2f'</code><div class="m">the format: two decimals</div></div><div class="a"><code>cmap='Blues'</code><div class="m">the colour map: light is low, dark is high</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.heatmap(corr_matrix,
+            annot=True,       # write the number in each square
+            fmt='.2f',        # with two decimals
+            cmap='Blues')     # light is low, dark is high
+plt.title('How our number columns move together')
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Leave out the diagonal. Which pair has the darkest square?</div></div>
+  <div class="vote">
+    <div class="vopt"><code>rating</code> and <code>actual_price</code></div>
+    <div class="vopt" data-win><code>actual_price</code> and <code>discounted_price</code></div>
+    <div class="vopt"><code>rating_count</code> and <code>rating</code></div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/10-heatmap-blues.png" alt="The correlation heatmap in blues with the number in each square: the diagonal and the two prices (0.96) are dark, everything else is pale" width="640"></div>
+    <ul class="b">
+      <li><b>The two prices: 0.96.</b> A higher label price goes with a higher price paid, almost on a line.</li>
+      <li><code>rating</code> with the two prices: 0.10 and 0.11. Costlier products are not rated higher. The scatter plot of last class said the same.</li>
+      <li><code>rating</code> with the discount: -0.15. A bigger discount goes with a slightly lower rating. It is weak.</li>
+      <li><code>rating_count</code>: near 0 with everything. A much-rated product is not a better-rated product.</li>
+    </ul>
+    
+  </div>
+  <div class="ai"><b>AI moment:</b> ask the AI in Colab to explain the heatmap. Then check each sentence against the numbers. Does it say "causes" anywhere?<div class="pr">"Explain this correlation heatmap to a manager in three plain sentences."</div></div>
+  <ul class="b" data-brk><li><b>Your turn: another colour map.</b> <code>coolwarm</code> gives negative numbers their own colour.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>plt.figure(figsize=(8, 6))
+sns.heatmap(corr_matrix, annot=True, fmt='.2f',
+            cmap='coolwarm',  # blue below 0, red above 0
+            vmin=-1, vmax=1)  # the colours cover -1 to +1
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/11-heatmap-coolwarm.png" alt="The same heatmap with a blue to red colour map from minus 1 to plus 1: positive squares are red, negative squares are light blue, squares near 0 are grey" width="640"></div>
+    <ul class="b">
+      <li>Red is above 0, blue is below 0, grey is near 0. The sign is visible at once.</li>
+      <li><code>vmin=-1, vmax=1</code> fixes the scale to the full range of a correlation. Without it, the colours stretch to the numbers in this table.</li>
+      <li><code>plt.colormaps()</code> lists every colour map by name.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt"><span class="pq">Quiz 2</span>Two columns have a correlation of -0.9. What does this say?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>A strong link: when one goes up, the other goes down, close to a straight line</button>
+      <button class="opt">A weak link between the two</button>
+      <button class="opt">No link between the two</button>
+      <button class="opt">A strong link that follows a curve</button>
+    </div>
+    <div class="expl"><b>A strong link, going opposite ways.</b> 0.9 is close to 1: strong. The minus sign: one rises while the other falls. Correlation measures how close the dots are to a straight line, not to a curve.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> discounts do not buy better ratings, and neither does a high price. To lift ratings the store must work on the product and the service.</div>
+  <div class="take hw"><b>In class (16 December) we reached this point.</b> The next three parts finish the charts: read them on your own. The next class starts with <b>probability</b>.</div>
+</section>
+
+<section class="step" data-nav="Number or picture?" data-tag="Many columns">
+  <h2>Can we trust the number without the picture?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The store head:</b> if the number says it all, why draw anything? Just send me the correlations.</div></div>
+  <ul class="b"><li>A statistician, Francis Anscombe, made <b>four small tables</b>, each with 11 rows of x and y.</li><li>In all four the correlation of x and y is <b>0.82</b>. The averages are the same too.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>The four correlations are equal. Will the four scatter plots look alike?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes: the same number, the same picture</div>
+    <div class="vopt" data-win>No: they can look very different</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/12-anscombe.png" alt="Four scatter plots with the same correlation, 0.82: a rising cloud, a curve, a straight line with one point far above it, and a column of points with one point far to the right" width="860"><div class="cap">Four tables of 11 rows each. The same correlation. Four different stories.</div></div>
+    <ul class="b">
+      <li><b>They look nothing alike.</b></li>
+      <li>Table 1: a rising cloud. Here 0.82 is a fair summary.</li>
+      <li>Table 2: a clean curve. A straight-line number is the wrong tool for it.</li>
+      <li>Table 3: a perfect line and one outlier, which pulls the number down.</li>
+      <li>Table 4: no link at all. One far point makes the whole 0.82.</li>
+    </ul>
+    
+  </div>
+  <div class="case"><div class="tag">Real case · 1973</div><h4>Anscombe's quartet: same numbers, different pictures</h4><ul><li>Francis Anscombe published the four tables in 1973, in a paper called "Graphs in Statistical Analysis".</li><li>The mean of x, the mean of y and the correlation agree across all four tables.</li><li>His point: a calculation and a graph should be read together.</li></ul><div class="lesson">First the pair plot, then the number. A correlation is a summary of a picture you have looked at.</div><div class="src">Read: <a href="https://en.wikipedia.org/wiki/Anscombe%27s_quartet">Anscombe's quartet (Wikipedia)</a></div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> one outlier can create a "strong link" or hide a real one. A decision on prices should never rest on a number nobody has drawn.</div>
+</section>
+
+<section class="step" data-nav="Stacked bars" data-tag="Many columns">
+  <h2>Stacked bars: the parts of a whole</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The quality team:</b> take each price band. Inside it, how are the ratings split: below 4, around 4, above 4.2?</div></div>
+  <ul class="b"><li>Two <b>category</b> columns now. We make both with <code>pd.cut</code> (Class 9): a price band and a rating band.</li><li><b><code>pd.crosstab</code></b> counts the rows for every pair of the two: a <code>pivot_table</code> that counts.</li></ul>
+  <div class="anat"><div class="a"><code>pd.crosstab(</code><div class="m">count the rows for each pair</div></div><div class="a"><code>df['price_range'],</code><div class="m">the rows of the result</div></div><div class="a"><code>df['rating_category'])</code><div class="m">the columns of the result</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>df['price_range'] = pd.cut(df['actual_price'],  # a new column
+    bins=[0, 5000, 20000, 50000, 140000],
+    labels=['Low', 'Medium', 'High', 'Very High'])
+
+df['rating_category'] = pd.cut(df['rating'],
+    bins=[0, 3.9, 4.2, 5.0],
+    labels=['Below 4', '4.0 to 4.2', 'Above 4.2'])
+
+counts = pd.crosstab(df['price_range'],
+                     df['rating_category'])
+print(counts)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">rating_category  Below 4  4.0 to 4.2  Above 4.2
+price_range                                    
+Low                  318         612        428
+Medium                57         135         58
+High                   5          38         39
+Very High              0           7         12</div>
+    <ul class="b">
+      <li>One row per price band, one column per rating band. 318 rows are Low priced <b>and</b> rated below 4.</li>
+      <li>Twelve numbers. To compare the bands you would add up each row first.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The tool: stacked bars.</b> One bar per row of the table. Its parts are stacked on top of each other.</li><li>A table draws itself with <code>.plot</code>. Matplotlib does the drawing, so the <code>plt</code> lines work as before.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>counts.plot(kind='bar',       # a table can draw itself
+            stacked=True,     # the parts on top of each other
+            figsize=(10, 6))
+plt.title('Ratings inside each price band')
+plt.xlabel('Price band')
+plt.ylabel('Number of rows')
+plt.legend(title='Rating')
+plt.xticks(rotation=0)        # the names stay level
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>Which bar will be the tallest?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>Low</div>
+    <div class="vopt">Medium</div>
+    <div class="vopt">Very High</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/15-stacked-counts.png" alt="Stacked bars of the number of rows per price band, split by rating band: the Low bar is far the tallest (1,358 rows), Medium is short, High and Very High are tiny" width="660"></div>
+    <ul class="b">
+      <li><b>Low: 1,358 rows.</b> The height of a bar is the number of rows in that price band.</li>
+      <li>The colours split each bar by rating. In Low all three colours are thick.</li>
+      <li>High (82 rows) and Very High (19) are so short that their split cannot be read.</li>
+      <li>A stacked bar of counts answers "how many?" first. For "what share?" the bars must be made equal.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Each bar to 100.</b> <code>normalize='index'</code> turns each row into shares of that row.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>share = pd.crosstab(df['price_range'],
+                    df['rating_category'],
+                    normalize='index') * 100   # each row: 100
+print(share.round(1))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">rating_category  Below 4  4.0 to 4.2  Above 4.2
+price_range                                    
+Low                 23.4        45.1       31.5
+Medium              22.8        54.0       23.2
+High                 6.1        46.3       47.6
+Very High            0.0        36.8       63.2</div>
+    <ul class="b">
+      <li>Each row now adds up to 100. In the Low band, 23.4 percent of the rows are rated below 4.</li>
+    </ul>
+    
+  </div>
+  <pre class="py" data-file="amazon.py" data-wide>share.plot(kind='bar', stacked=True, figsize=(10, 6))
+plt.title('Ratings inside each price band, in percent')
+plt.xlabel('Price band')
+plt.ylabel('Percent of the rows of the band')
+plt.legend(title='Rating',
+           bbox_to_anchor=(1, 1))   # outside, on the right
+plt.xticks(rotation=0)
+plt.show()</pre>
+  <div class="ask"><span class="ic">✋</span><div>In which price bands is a rating below 4 rare?</div></div>
+  <div class="vote">
+    <div class="vopt">Low and Medium</div>
+    <div class="vopt" data-win>High and Very High</div>
+    <div class="vopt">It is the same in every band</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/16-stacked-percent.png" alt="The same stacked bars with every bar 100 percent tall: the share of ratings below 4 shrinks from about 23 percent in Low and Medium to 6 percent in High and 0 in Very High" width="700"></div>
+    <ul class="b">
+      <li><b>High and Very High.</b> Below 4: about 23 percent in Low and Medium, 6 percent in High, none in Very High.</li>
+      <li>Above 4.2: 31.5 percent in Low, 63.2 percent in Very High.</li>
+      <li>So the low ratings sit in the cheap products. The correlation of 0.11 was too coarse to show that.</li>
+      <li>Careful: Very High has only 19 rows. Its bar is as tall as the others, and far less sure.</li>
+      <li>With many groups a stacked bar gets hard to read. Then use grouped bars.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> complaints and refunds will come mostly from products under ₹20,000. That is where the quality checks should start.</div>
+</section>
+
+<section class="step" data-nav="Which chart, again" data-tag="Many columns">
+  <h2>Which chart? The map, with today's rows</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">Every team:</b> I have seen a dozen charts in two classes. Give me the short list.</div></div>
+  <ul class="b"><li>Last class the map ended at two columns. Today's rows: <b>say the chart</b>, then click the cell.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The business question uses</th><th>It asks</th><th>The chart</th></tr>
+    <tr><td>Several number columns</td><td>which pairs move together?</td><td>A pair plot</td></tr>
+    <tr><td>The same, as one number per pair</td><td>which links are strong?</td><td><code>.corr()</code>, drawn as a heatmap</td></tr>
+    <tr><td>A number and two categories</td><td>how does it differ, group by group?</td><td>Grouped bars: <code>hue</code></td></tr>
+    <tr><td>Two category columns</td><td>how is each group split?</td><td>Stacked bars</td></tr>
+    <tr><td>Two or more charts for one report</td><td>how do I put them on one page?</td><td>Subplots (on your own: after the Recap)</td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>Four habits</b>, whatever the chart:</li></ul>
+  <ul class="b"><li><b>One story per chart.</b> Decide what the chart must show, then draw.</li><li><b>Keep it simple.</b> A title, names on the axes, few colours.</li><li><b>Know your reader.</b> A manager reads bars faster than a violin.</li><li><b>Try more than one.</b> The stacked counts hid what the percent bars showed.</li></ul>
+  <ul class="b" data-brk><li><b>Keep this open while you work:</b> <a href="https://drive.google.com/file/d/1EDV3aiBRzw8zgGD7i0wj3mmCWOt541P4/view" target="_blank" rel="noopener">Data Visualization Cheat Sheet (PDF)</a>. Every chart with its code, on a few pages.</li><li>It writes <code>df.corr()</code>. If the table also has text columns, write <code>df.corr(numeric_only=True)</code>.</li></ul>
+  <div class="quiz" data-level="t" data-wide>
+    <div class="qt"><span class="pq">Quiz 3</span>Which of these is <b>not</b> a correct reading during data exploration?</div>
+    
+    <div class="opts">
+      <button class="opt">A high standard deviation means that the values are more spread out</button>
+      <button class="opt">If the mean and the median differ, the values may have a long tail on one side</button>
+      <button class="opt" data-ok>If the correlation is 0, the two columns have nothing to do with each other</button>
+      <button class="opt">Outliers move the mean a lot, and the median much less</button>
+    </div>
+    <div class="expl"><b>A correlation of 0 does not mean "no link".</b> It means no <b>straight-line</b> link. The two columns can still be tied together by a curve. The other three readings are correct.
+<div class="diag plot"><img src="img/17-zero-correlation-curve.png" alt="Seven points on a U-shaped curve, y equals x squared; the correlation is exactly 0" width="440"><div class="cap">y is fully decided by x here (y = x × x), and the correlation is 0. Zero means "no straight line", not "no link".</div></div></div>
+  </div>
+  <div class="take blk"><b>Block recap:</b> Many columns. Pictures of every pair: <code>sns.pairplot</code>. One number per pair: <code>.corr()</code>, coloured with <code>sns.heatmap</code>. Two categories: <code>pd.crosstab</code> and stacked bars.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a chart is only as good as the question it answers. Pick the question first, then the chart, then check the picture against the numbers.</div>
+</section>
+
+<section class="step" data-nav="Why probability" data-tag="Probability">
+  <h2>A new topic: why probability?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The mail app team:</b> a new mail has arrived. Spam, or not? The model cannot be sure. So what should it tell us?</div></div>
+  <div class="diag"><svg viewBox="0 0 840 94" xmlns="http://www.w3.org/2000/svg"><defs><marker id="rd12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="rd12r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker><marker id="rd12g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker></defs><rect x="6" y="12" width="148" height="46" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="80" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">NumPy</text><text x="80" y="80" text-anchor="middle" font-size="13" fill="#0f172a">fast arrays</text><line x1="158" y1="35" x2="172" y2="35" stroke="#64748b" stroke-width="2" marker-end="url(#rd12)"/><rect x="176" y="12" width="148" height="46" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="250" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Pandas</text><text x="250" y="80" text-anchor="middle" font-size="13" fill="#0f172a">tables</text><line x1="328" y1="35" x2="342" y2="35" stroke="#64748b" stroke-width="2" marker-end="url(#rd12)"/><rect x="346" y="12" width="148" height="46" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="420" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Charts</text><text x="420" y="80" text-anchor="middle" font-size="13" fill="#0f172a">pictures of tables</text><line x1="498" y1="35" x2="512" y2="35" stroke="#64748b" stroke-width="2" marker-end="url(#rd12)"/><rect x="516" y="12" width="148" height="46" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><text x="590" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Probability</text><text x="590" y="80" text-anchor="middle" font-size="13" fill="#0f172a">how likely?</text><line x1="668" y1="35" x2="682" y2="35" stroke="#64748b" stroke-width="2" marker-end="url(#rd12)"/><rect x="686" y="12" width="148" height="46" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="760" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Machine learning</text><text x="760" y="80" text-anchor="middle" font-size="13" fill="#0f172a">models that predict</text></svg><div class="cap">Where we are. The first three are done. Probability comes next, as a short refresher before machine learning.</div></div>
+  <ul class="b" data-brk><li>A model almost never answers "yes" or "no". It answers with a number: <b>how likely</b>.</li><li><b>Probability</b> is that number. It runs from 0 (never) to 1 (always). 0.7 is the same as 70 percent.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>The spam model says 0.7 for a mail. What does 0.7 mean?</div></div>
+  <div class="vote">
+    <div class="vopt">70 percent of its words are spam words</div>
+    <div class="vopt" data-win>Of 100 mails like this one, about 70 are spam</div>
+    <div class="vopt">The mail is 70 percent read</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>Of 100 mails like this one, about 70 are spam.</b> The model learnt that from old mails.</li>
+      <li>The app then needs a rule: above 0.5, or above 0.9, send it to the spam folder. That choice is a business decision.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>You meet probabilities every day.</b> Click a row.</li></ul>
+  <table class="tbl">
+    <tr><th>Where</th><th>What the number says</th></tr>
+    <tr><td>A keyboard, and an LLM</td><td>after "How are", the most likely next word is "you". An LLM picks every word it writes this way</td></tr>
+    <tr><td>A live cricket match</td><td>the win predictor on the screen: "India 64%"</td></tr>
+    <tr><td>A waitlisted train ticket</td><td>IRCTC shows a "CNF Probability", worked out from the bookings of earlier years (added in 2018)</td></tr>
+    <tr><td>A weather app</td><td>"80% chance of rain": on 10 days like this one, it rained on about 8</td></tr>
+  </table>
+  <div class="diag plot"><img src="img/18-next-word.png" alt="Four bars for the next word after &quot;How are&quot;: you 0.71, things 0.14, they 0.09, we 0.06" width="480"><div class="cap">Made-up numbers. A keyboard, and an LLM, gives every possible next word a probability. The four add up to 1.</div></div>
+  <div class="src" style="font-size:.8rem;color:#64748b">Read: <a href="https://www.business-standard.com/article/current-affairs/irctc-railway-passengers-know-probability-of-confirmation-of-wait-listed-tickets-top-5-facts-irctc-co-in-118052801340_1.html">IRCTC's confirmation probability (Business Standard, 2018)</a></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> every prediction a business uses is a probability: will this customer leave, is this payment a fraud, will this ticket confirm. To use a model you must read its number.</div>
+</section>
+
+<section class="step" data-nav="Samples" data-tag="Probability">
+  <h2>Nobody can test everything</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A food company's quality head:</b> lakhs of packets leave our factory every day. Are they all safe? We cannot open each one.</div></div>
+  <div class="ask"><span class="ic">✋</span><div>In 2015, Maggi noodles were ordered off the shelves across India: tests had found too much lead. Did the food regulator test every packet in the country?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes, every packet</div>
+    <div class="vopt" data-win>No: a few samples</div>
+    <div class="vopt">No test was done</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>A few samples.</b> Testing destroys the packet, and there are crores of packets.</li>
+      <li>So a decision about <b>all</b> packets was made from <b>some</b> packets.</li>
+    </ul>
+    
+  </div>
+  <div class="case"><div class="tag">Real case · 2015</div><h4>Maggi noodles: a decision from a sample</h4><ul><li>A sample picked up in Barabanki, Uttar Pradesh, was tested at the Central Food Laboratory in Kolkata: <b>17.2 ppm</b> of lead.</li><li>The limit was <b>2.5 ppm</b>. (ppm: parts in a million.)</li><li>5 June 2015: the food regulator, FSSAI, ordered the noodles off the shelves.</li><li>13 August 2015: the Bombay High Court set that order aside and asked for fresh tests. The company had questioned the lab results.</li></ul><div class="lesson">The fight was about the samples: how many, from where, tested how. When you judge the whole from a part, probability tells you how far to trust the part.</div><div class="src">Read: <a href="https://en.wikipedia.org/wiki/Maggi_noodles_safety_concerns_in_India">Maggi noodles safety concerns in India (Wikipedia)</a> · <a href="https://mail.fssai.gov.in/upload/advisories/2018/02/5a93f6a4ded6dOrder_Nestle.pdf">the FSSAI order</a></div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> quality checks, surveys, exit polls and A/B tests all judge the whole from a sample. Probability is the tool that says how sure the sample makes us.</div>
+</section>
+
+<section class="step" data-nav="A coin" data-tag="Probability">
+  <h2>A coin: ten tosses, and ten thousand</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The match referee:</b> before the final the two captains toss a coin. How do we know the coin is fair?</div></div>
+  <div class="ask"><span class="ic">✋</span><div>You toss the coin 10 times: 6 heads, 4 tails. Is the coin unfair?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes: heads came more often</div>
+    <div class="vopt" data-win>We cannot say from 10 tosses</div>
+    <div class="vopt">No: it is surely fair</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>We cannot say.</b> A fair coin gives 6 or more heads in 10 tosses more than one time in three.</li>
+      <li>Ten tosses are too few. The result is still mostly luck.</li>
+    </ul>
+    
+  </div>
+  <div class="ask"><span class="ic">✋</span><div>Now 10,000 tosses: 9,000 heads, 1,000 tails. Is the coin unfair?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>Yes</div>
+    <div class="vopt">We cannot say</div>
+    <div class="vopt">No</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/19-coin-tosses.png" alt="The share of heads of a fair coin over 10,000 tosses: it jumps up and down in the first tosses and settles on the dashed line at 0.5" width="700"><div class="cap">Simulated tosses. The share of heads is wild at first and then settles at 0.5.</div></div>
+    <ul class="b">
+      <li><b>Yes.</b> A fair coin lands near 5,000 heads in 10,000 tosses. 9,000 is far too many to be luck.</li>
+      <li>The computer tossed a fair coin 10,000 times. After 10 tosses: 6 heads. After 10,000: 4,977 heads.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The probability of an event is its share in the long run.</b> For heads on a fair coin: 1 in 2, or 0.5.</li><li>A few tries can land anywhere. Many tries settle near the probability.</li></ul>
+  <div class="take biz"><b class="who">Why the business needs this:</b> ten customer reviews say little, ten thousand say a lot. The same rule tells a business how much data it needs before it trusts a number.</div>
+</section>
+
+<section class="step" data-nav="The data" data-tag="Probability">
+  <h2>A new dataset: 360 innings of Sachin Tendulkar</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> at the auction we may bid crores for a batter. How often did he score big? And did his team win when he did?</div></div>
+  <ul class="b"><li>To learn the method we use a record everyone knows: Sachin Tendulkar in one-day internationals (ODIs).</li><li>One more download cell, then <code>read_csv</code>.</li></ul>
+  <pre class="py" data-file="colab cell" data-plain data-wide>url = "https://d2beiqkhq929f0.cloudfront.net/public_assets/"
+url += "assets/000/101/397/original/Sachin_ODI.csv"
+!wget -q $url</pre>
+  <pre class="py" data-file="sachin.py" data-wide>sachin_data = pd.read_csv('Sachin_ODI.csv')
+print(sachin_data.shape)
+sachin_data.head()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">(360, 14)</div>
+    <ul class="b">
+      <li><b>One row is one innings.</b> 360 innings, 14 columns, from February 1995 to March 2012.</li>
+      <li>This is a part of his ODI career, not all of it: he played 463 ODIs and made 49 centuries. This file has 46 of them.</li>
+    </ul>
+    <div class="dfout"><table class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>runs</th>
+      <th>NotOut</th>
+      <th>mins</th>
+      <th>bf</th>
+      <th>fours</th>
+      <th>sixes</th>
+      <th>sr</th>
+      <th>Inns</th>
+      <th>Opp</th>
+      <th>Ground</th>
+      <th>Date</th>
+      <th>Winner</th>
+      <th>Won</th>
+      <th>century</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>13</td>
+      <td>0</td>
+      <td>30</td>
+      <td>15</td>
+      <td>3</td>
+      <td>0</td>
+      <td>86.66</td>
+      <td>1</td>
+      <td>New Zealand</td>
+      <td>Napier</td>
+      <td>1995-02-16</td>
+      <td>New Zealand</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>37</td>
+      <td>0</td>
+      <td>75</td>
+      <td>51</td>
+      <td>3</td>
+      <td>1</td>
+      <td>72.54</td>
+      <td>2</td>
+      <td>South Africa</td>
+      <td>Hamilton</td>
+      <td>1995-02-18</td>
+      <td>South Africa</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>47</td>
+      <td>0</td>
+      <td>65</td>
+      <td>40</td>
+      <td>7</td>
+      <td>0</td>
+      <td>117.50</td>
+      <td>2</td>
+      <td>Australia</td>
+      <td>Dunedin</td>
+      <td>1995-02-22</td>
+      <td>India</td>
+      <td>True</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>48</td>
+      <td>0</td>
+      <td>37</td>
+      <td>30</td>
+      <td>9</td>
+      <td>1</td>
+      <td>160.00</td>
+      <td>2</td>
+      <td>Bangladesh</td>
+      <td>Sharjah</td>
+      <td>1995-04-05</td>
+      <td>India</td>
+      <td>True</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>4</td>
+      <td>0</td>
+      <td>13</td>
+      <td>9</td>
+      <td>1</td>
+      <td>0</td>
+      <td>44.44</td>
+      <td>2</td>
+      <td>Pakistan</td>
+      <td>Sharjah</td>
+      <td>1995-04-07</td>
+      <td>Pakistan</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table></div>
+  </div>
+  <ul class="b" data-brk><li><b>The columns we use.</b> Say what each holds, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The column</th><th>What it holds</th></tr>
+    <tr><td><code>runs</code></td><td>the runs he scored in that innings</td></tr>
+    <tr><td><code>Opp</code>, <code>Ground</code>, <code>Date</code></td><td>the other team, the place, the day</td></tr>
+    <tr><td><code>Inns</code></td><td>1 if India batted first, 2 if India batted second</td></tr>
+    <tr><td><code>Won</code></td><td><code>True</code> if India won the match</td></tr>
+    <tr><td><code>century</code></td><td><code>True</code> if he scored 100 or more</td></tr>
+  </table>
+  <div class="src" style="font-size:.8rem;color:#64748b">Career figures: <a href="https://www.espncricinfo.com/story/sachin-tendulkar-odi-stats-analysis-way-ahead-of-the-pack-598341">ESPNcricinfo</a></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a team that bids on feelings overpays. A team that knows how often a batter delivers, and what that did for the result, bids with a number.</div>
+</section>
+
+<section class="step" data-nav="Mean or median" data-tag="Probability">
+  <h2>His usual innings: the mean, or the median?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> give me one number: how many runs does he make in a usual innings?</div></div>
+  <ul class="b"><li>Two candidates. The <b>mean</b>: add all the runs, divide by 360. The <b>median</b>: sort the 360 scores, take the middle one.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>print(sachin_data['runs'].mean().round(1))
+print(sachin_data['runs'].median())</pre>
+  <div class="ask"><span class="ic">✋</span><div>The mean is 43.2. Did he reach 43 in half of his innings?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes: that is what a mean says</div>
+    <div class="vopt" data-win>No: in fewer than half</div>
+    <div class="vopt">No: in more than half</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">43.2
+30.0</div>
+    <ul class="b">
+      <li><b>In fewer than half.</b> The median is 30: in half of the innings he scored 30 or less.</li>
+      <li>He scored more than the mean in only 138 of the 360 innings.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The picture</b>, with last class's tools: a histogram and two lines.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>plt.figure(figsize=(8, 5))
+sns.histplot(data=sachin_data, x='runs', bins=20)
+plt.axvline(sachin_data['runs'].mean(), color='red',
+            linestyle='--', label='Mean: 43.2')
+plt.axvline(sachin_data['runs'].median(), color='green',
+            label='Median: 30')
+plt.legend()
+plt.title('Runs per innings')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/20-runs-histogram.png" alt="A histogram of the runs per innings: the tallest bar is at 0 to 10, then the bars fall away in a long tail to 200; the median line at 30 is left of the mean line at 43.2" width="600"></div>
+    <ul class="b">
+      <li>The tallest bar is on the left: in 101 innings he scored under 10.</li>
+      <li>A long tail runs to the right, up to 200. The 46 centuries pull the mean up, away from the median.</li>
+      <li><b>An interview point:</b> outliers move the mean. The median hardly moves.</li>
+      <li>The same trap, elsewhere: one very large salary lifts the "average package" of a batch. Ask for the median.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a team that plans for 43 runs every innings will be let down more often than not. The honest "usual" figure is the median, 30, with a real chance of a big score.</div>
+</section>
+
+<section class="step" data-nav="Sample space" data-tag="Probability">
+  <h2>Three words: experiment, outcome, sample space</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> before he walks in to bat: what can happen?</div></div>
+  <ul class="b"><li>Probability has three starting words. A coin first, then an innings.</li></ul>
+  <table class="tbl">
+    <tr><th>The word</th><th>It means</th><th>A coin</th><th>An innings</th></tr>
+    <tr><td><b>Experiment</b></td><td>an action whose result we cannot know before</td><td>toss it once</td><td>he bats in one ODI</td></tr>
+    <tr><td><b>Outcome</b></td><td>one result</td><td>heads</td><td>47 runs</td></tr>
+    <tr><td><b>Sample space</b></td><td>all the results that can happen</td><td>heads, tails</td><td>0, 1, 2, 3, and so on</td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>The outcomes in our data.</b> <code>.unique()</code> gives each different score once (Class 6).</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>sample_space = sachin_data['runs'].unique()
+print(len(sample_space))
+print(np.sort(sample_space)[:12])
+print(56 in sample_space)</pre>
+  <div class="ask"><span class="ic">✋</span><div>360 innings. How many <b>different</b> scores?</div></div>
+  <div class="vote">
+    <div class="vopt">360</div>
+    <div class="vopt">200</div>
+    <div class="vopt" data-win>122</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">122
+[ 0  1  2  3  4  5  6  7  8  9 10 11]
+False</div>
+    <ul class="b">
+      <li><b>122.</b> Many scores came more than once: he was out for 0 in 14 innings.</li>
+      <li>The last line: he never scored exactly 56 in these innings.</li>
+      <li>Could he have scored 56? Yes. So 56 is in the sample space. <b>The data shows the outcomes that did happen. The sample space holds all that can happen.</b></li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> listing what can happen comes before asking how likely it is. A risk that is missing from the list is never planned for.</div>
+</section>
+
+<section class="step" data-nav="Events" data-tag="Probability">
+  <h2>An event: the outcomes we care about</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> I do not care whether he makes 47 or 48. I care about one thing: does he make a century?</div></div>
+  <ul class="b"><li>An <b>event</b> is a group of outcomes: the ones that answer our question.</li><li>Event A, "a century": the outcomes 100, 101, 102, and so on. Event B, "a duck": the one outcome 0.</li><li>In code an event is a <b>mask</b>: <code>True</code> for the innings where it happened (Class 6).</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>A = sachin_data['runs'] &gt;= 100     # event A: a century
+B = sachin_data['runs'] == 0       # event B: a duck
+print(A.sum(), B.sum(), len(sachin_data))
+print(round(A.sum() / len(sachin_data), 2))</pre>
+  <div class="ask"><span class="ic">✋</span><div>In about how many of 100 innings did he make a century?</div></div>
+  <div class="vote">
+    <div class="vopt">About 5</div>
+    <div class="vopt" data-win>About 13</div>
+    <div class="vopt">About 46</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">46 14 360
+0.13</div>
+    <ul class="b">
+      <li><b>About 13.</b> A century in 46 of the 360 innings: 46 / 360 = 0.13.</li>
+      <li><code>.sum()</code> on a mask counts the <code>True</code> values.</li>
+      <li>That share is our first probability from data: the number of innings where the event happened, divided by all innings.</li>
+      <li>A duck: 14 of 360, about 4 in 100.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a business question is almost always an event: "the order is late", "the customer leaves", "the batter makes a century". Naming the event is the first step to measuring it.</div>
+</section>
+
+<section class="step" data-nav="Kinds of events" data-tag="Probability">
+  <h2>Two events together: four words</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> a century, a win, a duck. Can two of these happen in the same match?</div></div>
+  <ul class="b"><li>Take two events. Four words describe how they sit together. Say an example, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The word</th><th>It means</th><th>In our data</th></tr>
+    <tr><td><b>Mutually exclusive</b></td><td>they cannot both happen in one try</td><td>a century and a duck, in one innings</td></tr>
+    <tr><td><b>Joint</b></td><td>they can both happen in one try</td><td>he scores more than 50, and India wins</td></tr>
+    <tr><td><b>Exhaustive</b></td><td>together they cover every outcome</td><td>under 50 runs (239 innings), and 50 or more (121): 360 in all</td></tr>
+    <tr><td><b>Independent</b></td><td>one happening does not change the chance of the other</td><td>his score, and a coin you toss at home</td></tr>
+  </table>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt"><span class="pq">Quiz 4</span>A die is rolled once. Event A: an even number. Event B: a number above 3. The two events are:</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>Joint: 4 and 6 are in both</button>
+      <button class="opt">Mutually exclusive</button>
+      <button class="opt">Exhaustive: they cover all six numbers</button>
+      <button class="opt">Impossible</button>
+    </div>
+    <div class="expl"><b>Joint.</b> A is 2, 4, 6. B is 4, 5, 6. A roll of 4 or 6 makes both happen. They are not exhaustive: 1 and 3 are in neither.
+</div>
+  </div>
+  <div class="quiz" data-level="t" data-wide>
+    <div class="qt">India won 184 of the 360 matches. Are "India won" and "the other team won" <b>exhaustive</b> events?</div>
+    <pre class="py" data-file="x.py" data-nocopy>print(sachin_data['Won'].value_counts())</pre>
+    <div class="opts">
+      <button class="opt">Yes: one of the two always happens</button>
+      <button class="opt" data-ok>No: a match can also be tied, or have no result</button>
+      <button class="opt">Yes, because they are mutually exclusive</button>
+      <button class="opt">No, because both can happen in one match</button>
+    </div>
+    <div class="expl"><b>No.</b> In this file 13 matches had no result and 3 were tied. <code>Won</code> is <code>False</code> for 176 matches, and only 160 of them were lost. Mutually exclusive and exhaustive are two different checks.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> these four words decide which rule of probability applies. Next class each rule starts with one of them.</div>
+</section>
+
+<section class="step" data-nav="And" data-tag="Probability">
+  <h2>A and B: both happen</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> he scored more than 50, <b>and</b> India won. In how many matches?</div></div>
+  <ul class="b"><li>Two events, two masks. <b>A and B</b> is the part where both are <code>True</code>.</li><li>In code: <code>&amp;</code> between the two masks (Class 3). In maths it is written A ∩ B and called the <b>intersection</b>.</li></ul>
+  <div class="diag"><svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="600" height="220" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="62" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All 360 innings</text><circle cx="255" cy="150" r="88" fill="#f8fafc"/><circle cx="385" cy="150" r="88" fill="#f8fafc"/><circle cx="255" cy="150" r="88" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="150" r="88" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="215" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: more than 50 runs (119)</text><text x="425" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">B: India won (184)</text><text x="211" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">46</text><text x="320.0" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">73</text><text x="429" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">111</text><text x="600" y="244" text-anchor="end" font-size="13" fill="#475569">neither: 130</text></svg><div class="cap">The two events, drawn as circles inside all 360 innings. Where the circles overlap, both happened.</div></div>
+  <div class="anat"><div class="a"><code>event_A &amp; event_B</code><div class="m">True only where both masks are True</div></div><div class="a"><code>sachin_data[...]</code><div class="m">keep those rows</div></div><div class="a"><code>== True</code><div class="m">True with no quote marks: a Boolean, not the text "True"</div></div></div>
+  <pre class="py" data-file="sachin.py" data-wide>event_A = sachin_data['runs'] &gt; 50       # A: more than 50
+event_B = sachin_data['Won'] == True     # B: India won
+
+both = sachin_data[event_A &amp; event_B]    # A and B
+print(event_A.sum(), event_B.sum(), len(both))</pre>
+  <div class="ask"><span class="ic">✋</span><div>119 innings with more than 50 runs. 184 wins. How many innings are in both?</div></div>
+  <div class="vote">
+    <div class="vopt">303</div>
+    <div class="vopt">119</div>
+    <div class="vopt" data-win>73</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">119 184 73</div>
+    <ul class="b">
+      <li><b>73.</b> In 73 innings he scored more than 50 and India won.</li>
+      <li>It cannot be more than 119: "both" is a part of each circle.</li>
+    </ul>
+    <div class="diag"><svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="600" height="220" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="62" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All 360 innings</text><circle cx="255" cy="150" r="88" fill="#f8fafc"/><circle cx="385" cy="150" r="88" fill="#f8fafc"/><defs><clipPath id="v12c2"><circle cx="255" cy="150" r="88"/></clipPath></defs><circle cx="385" cy="150" r="88" fill="#bbf7d0" clip-path="url(#v12c2)"/><circle cx="255" cy="150" r="88" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="150" r="88" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="215" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: more than 50 runs (119)</text><text x="425" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">B: India won (184)</text><text x="211" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">46</text><text x="320.0" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">73</text><text x="429" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">111</text><text x="600" y="244" text-anchor="end" font-size="13" fill="#475569">neither: 130</text></svg><div class="cap">A and B: the overlap, 73 innings.</div></div>
+  </div>
+  <pre class="py" data-file="sachin.py" data-wide>both[['Opp', 'Ground', 'runs', 'century']].head()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li>The first five of the 73 rows. Each is a match to show in a highlights reel.</li>
+    </ul>
+    <div class="dfout"><table class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Opp</th>
+      <th>Ground</th>
+      <th>runs</th>
+      <th>century</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>5</th>
+      <td>Sri Lanka</td>
+      <td>Sharjah</td>
+      <td>112</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Kenya</td>
+      <td>Cuttack</td>
+      <td>127</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>West Indies</td>
+      <td>Gwalior</td>
+      <td>70</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>Pakistan</td>
+      <td>Sharjah</td>
+      <td>118</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>Pakistan</td>
+      <td>Toronto</td>
+      <td>89</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table></div>
+  </div>
+  <ul class="b" data-brk><li><b>Another way you will see:</b> filter two tables, then keep the rows found in both with an inner <code>merge</code> (Class 8).</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>rows_A = sachin_data[sachin_data['runs'] &gt; 50]
+rows_B = sachin_data[sachin_data['Won'] == True]
+print(len(pd.merge(rows_A, rows_B, how='inner')))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">73</div>
+    <ul class="b">
+      <li>The same 73. With no <code>on=</code>, the merge matches on every column, so it works only while no two rows of the table are identical.</li>
+      <li>The mask with <code>&amp;</code> is shorter and safer. Use it.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "a big score and a win" is the event the owner pays for. 73 of 360 is the count to start from. Is 73 a lot? Next class answers that.</div>
+</section>
+
+<section class="step" data-nav="Or" data-tag="Probability">
+  <h2>A or B: at least one happens</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A sports channel:</b> now the wider list: he scored more than 50, <b>or</b> India won. Any match worth a place in the highlights.</div></div>
+  <ul class="b"><li><b>A or B</b>: at least one of the two is <code>True</code>. Both together also counts.</li><li>In code: <code>|</code> between the two masks. In maths: A ∪ B, the <b>union</b>.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>either = sachin_data[event_A | event_B]   # A or B
+print(len(either))</pre>
+  <div class="ask"><span class="ic">✋</span><div>A has 119 innings, B has 184. How many are in "A or B"?</div></div>
+  <div class="vote">
+    <div class="vopt">303</div>
+    <div class="vopt" data-win>230</div>
+    <div class="vopt">73</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">230</div>
+    <ul class="b">
+      <li><b>230, not 303.</b> Adding 119 and 184 counts the 73 innings of the overlap twice.</li>
+      <li>119 + 184 - 73 = 230. Count the overlap once.</li>
+    </ul>
+    <div class="diag"><svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="600" height="220" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="62" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All 360 innings</text><circle cx="255" cy="150" r="88" fill="#bbf7d0"/><circle cx="385" cy="150" r="88" fill="#bbf7d0"/><defs><clipPath id="v12c3"><circle cx="255" cy="150" r="88"/></clipPath></defs><circle cx="385" cy="150" r="88" fill="#bbf7d0" clip-path="url(#v12c3)"/><circle cx="255" cy="150" r="88" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="150" r="88" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="215" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: more than 50 runs (119)</text><text x="425" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">B: India won (184)</text><text x="211" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">46</text><text x="320.0" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">73</text><text x="429" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">111</text><text x="600" y="244" text-anchor="end" font-size="13" fill="#475569">neither: 130</text></svg><div class="cap">A or B: everything inside the two circles. 46 + 73 + 111 = 230.</div></div>
+  </div>
+  <ul class="b" data-brk><li><b>Another way you will see:</b> glue the two filtered tables with <code>pd.concat</code>, then drop the repeats (Class 7).</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>stacked = pd.concat([rows_A, rows_B])     # 119 + 184 rows
+print(len(stacked), len(stacked.drop_duplicates()))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">303 230</div>
+    <ul class="b">
+      <li>303 rows after the glue: the 73 are in it twice. <code>drop_duplicates()</code> brings it to 230.</li>
+      <li>Forget that step and every later count is wrong. The <code>|</code> mask cannot make this mistake.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt"><span class="pq">Quiz 5</span>A café had 40 customers this morning. 20 bought tea, 15 bought coffee, and 5 of them bought both. How many bought tea <b>or</b> coffee?</div>
+    
+    <div class="opts">
+      <button class="opt">35</button>
+      <button class="opt">20</button>
+      <button class="opt">15</button>
+      <button class="opt" data-ok>30</button>
+    </div>
+    <div class="expl"><b>30.</b> 20 + 15 counts the 5 who bought both twice. 20 + 15 - 5 = 30. The other 10 customers bought neither.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "or" lists are how a business builds an audience: bought last month or opened the app this week. Counting the overlap twice inflates the audience and the budget.</div>
+</section>
+
+<section class="step" data-nav="Not" data-tag="Probability">
+  <h2>Not A: the event does not happen</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> and the other side: in how many innings did he <b>not</b> make a century?</div></div>
+  <ul class="b"><li><b>Not A</b>: every outcome outside A. In maths: A′, the <b>complement</b>.</li><li>In code: <code>~</code> in front of a mask. It turns every <code>True</code> into <code>False</code>, and every <code>False</code> into <code>True</code>.</li></ul>
+  <div class="diag"><svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="16" width="480" height="204" rx="12" fill="#bbf7d0" stroke="#94a3b8" stroke-width="2"/><text x="34" y="40" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All 360 innings</text><circle cx="170" cy="126" r="70" fill="#f8fafc" stroke="#6366f1" stroke-width="2.5"/><text x="170" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: a century</text><text x="170" y="144" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">46</text><text x="370" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">not A: no century</text><text x="370" y="144" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">314</text></svg><div class="cap">A and "not A" never overlap, and together they fill the box: 46 + 314 = 360.</div></div>
+  <pre class="py" data-file="sachin.py" data-wide>century = sachin_data['runs'] &gt;= 100
+no_century = sachin_data[~century]        # not a century
+print(len(no_century))</pre>
+  <div class="ask"><span class="ic">✋</span><div>46 centuries in 360 innings. How many rows will <code>no_century</code> have?</div></div>
+  <div class="vote">
+    <div class="vopt">46</div>
+    <div class="vopt" data-win>314</div>
+    <div class="vopt">360</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">314</div>
+    <ul class="b">
+      <li><b>314.</b> 360 - 46. An event and its complement always add up to everything.</li>
+      <li>Here <code>runs &lt; 100</code> gives the same rows. <code>~</code> earns its place when the event is long: <code>~(event_A &amp; event_B)</code> is "not both".</li>
+      <li>A and "not A" are mutually exclusive <b>and</b> exhaustive.</li>
+    </ul>
+    
+  </div>
+  <div class="take blk"><b>Block recap:</b> Events are masks. <b>And</b>: <code>A &amp; B</code>, the overlap. <b>Or</b>: <code>A | B</code>, count the overlap once. <b>Not</b>: <code>~A</code>, everything else.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the misses matter as much as the hits. An owner who looks only at the 46 centuries forgets the 314 innings without one.</div>
+</section>
+
+<section class="step" data-nav="Recap">
+  <h2>Recap</h2>
+  <div class="ask"><span class="ic">✍️</span><div>Two minutes. Three points you would tell a friend who missed today. <span class="timer" data-sec="120"></span></div></div>
+  <button class="rv" data-reveal="next">Compare</button>
+  <div class="reveal">
+    
+    <ul class="b"><li>A box plot draws five numbers: the median, the middle half, the reach, and the outliers as circles.</li><li>Many columns: a pair plot shows every pair, <code>.corr()</code> gives each pair one number, a heatmap colours the numbers.</li><li>A correlation is a straight-line summary. Look at the picture before you trust it.</li><li>Probability is a share in the long run, from 0 to 1. A few tries say little.</li><li>An event is a mask. <code>&amp;</code> is "and", <code>|</code> is "or", <code>~</code> is "not".</li></ul>
+  </div>
+  <ul class="b" data-brk><li><b>Which tool answered each question?</b> Say the tool, then click the cell.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Who asked</th><th>The question</th><th>The tool</th></tr>
+    <tr><td>The pricing team</td><td>Prices, discount, rating: which of them move together? Every pair, in one picture</td><td>A pair plot: <code>sns.pairplot</code></td></tr>
+    <tr><td>The operations team</td><td>Most deliveries are quick. How late are the late ones?</td><td>A box plot: <code>plt.boxplot</code></td></tr>
+    <tr><td>The quality team</td><td>Inside each price band, how are the ratings split?</td><td>Stacked bars: <code>pd.crosstab</code>, then <code>.plot(kind='bar', stacked=True)</code></td></tr>
+    <tr><td>Category managers</td><td>Which category has the most uneven ratings?</td><td>One box per category: <code>sns.boxplot</code></td></tr>
+    <tr><td>An IPL team owner</td><td>Before we bid for a batter: how often did he score big, and did his team win then?</td><td>Events, with <b>and</b> (<code>&amp;</code>), <b>or</b> (<code>|</code>), <b>not</b> (<code>~</code>)</td></tr>
+    <tr><td>The pricing team</td><td>The same answer as numbers, with a colour for each</td><td><code>.corr()</code> and a heatmap: <code>sns.heatmap</code></td></tr>
+    <tr><td>The marketing team</td><td>Do products that say "durable" rate higher, category by category?</td><td>Grouped bars: <code>sns.barplot</code> with <code>hue</code></td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>The business questions, answered</b>:</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The question</th><th>Our answer</th></tr>
+    <tr><td>How late are the late deliveries?</td><td>Usually 26 minutes, half of them between 23 and 45. One took 89: the circle to investigate.</td></tr>
+    <tr><td>Which category has the most uneven ratings?</td><td>Home&amp;Kitchen: the lowest box, and low ratings down to 2.3.</td></tr>
+    <tr><td>Do "durable" products rate higher?</td><td>No. The bars are almost equal in every category.</td></tr>
+    <tr><td>Which columns move together?</td><td>The label price and the price paid: 0.96. The rating moves with nothing: 0.10, 0.11, -0.15.</td></tr>
+    <tr><td>Inside each price band, how are the ratings split?</td><td>Ratings below 4 are about 23 percent of the rows under ₹20,000, 6 percent in the High band, and none in Very High.</td></tr>
+    <tr><td>How often did he score big, and did his team win then?</td><td>A century in 46 of 360 innings (0.13). More than 50 runs and a win: 73 innings. More than 50, or a win: 230.</td></tr>
+  </table>
+  <div class="take">Next class: probability from its first step, then its rules, on the same 360 innings. "Given that he scored more than 50, how often did India win?"</div>
+  <ul class="b" data-brk><li><b>Homework for everyone:</b> get the Sachin data ready and explore it (the next two parts).</li><li><b>On your own:</b> how to put <b>several charts on one page</b> (the last two parts).</li></ul>
+</section>
+
+<section class="step" data-nav="Homework 1: get the data" data-tag="Homework">
+  <h2>Homework 1: download the Sachin data, and keep it</h2>
+  <div class="take hw"><b>Homework before the next class.</b> The whole next class uses this data. We have not opened it in class yet: this part works on its own.</div>
+  <ul class="b"><li>Open a new Colab notebook. Name it <b>Sachin ODI</b>. Run these two cells.</li></ul>
+  <pre class="py" data-file="colab cell" data-plain data-wide>url = "https://d2beiqkhq929f0.cloudfront.net/public_assets/"
+url += "assets/000/101/397/original/Sachin_ODI.csv"
+!wget -q $url</pre>
+  <pre class="py" data-file="sachin.py" data-wide>import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sachin_data = pd.read_csv('Sachin_ODI.csv')
+print(sachin_data.shape)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">(360, 14)</div>
+    <ul class="b">
+      <li>You see <code>(360, 14)</code>? The data is ready: 360 innings, 14 columns.</li>
+      <li>You see <code>FileNotFoundError</code>? Run the download cell again.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Keep a copy.</b> Colab deletes its files when the session ends. This cell saves the file on your own computer:</li></ul>
+  <pre class="py" data-file="colab cell" data-plain data-wide>from google.colab import files
+files.download('Sachin_ODI.csv')</pre>
+  <ul class="b"><li>Next time: upload it with the folder icon on the left, or run the download cell again.</li></ul>
+  <div class="take">Come to the next class with the notebook open and <code>(360, 14)</code> on the screen.</div>
+</section>
+
+<section class="step" data-nav="Homework 2: explore it" data-tag="Homework">
+  <h2>Homework 2: explore it, ten minutes a part</h2>
+  <div class="take hw"><b>Homework before the next class.</b> The whole next class uses this data. We have not opened it in class yet: this part works on its own.</div>
+  <ul class="b"><li>Write the code first. Stuck? Click the last column for a hint. Then open the answer.</li></ul>
+  <ul class="b" data-brk><li><b>Part A. Count.</b></li></ul>
+  <table class="tbl" data-cells>
+    <tr><th></th><th>Find out</th><th>Start with</th></tr>
+    <tr><td>1</td><td>In how many innings did he score 0?</td><td>a mask, then <code>.sum()</code></td></tr>
+    <tr><td>2</td><td>In how many did he score more than 50?</td><td>a mask</td></tr>
+    <tr><td>3</td><td>How many matches did India win? What share is that?</td><td><code>.sum()</code>, then <code>.mean()</code> on <code>Won</code></td></tr>
+    <tr><td>4</td><td>In how many innings did he hit a six?</td><td>the column <code>sixes</code></td></tr>
+    <tr><td>5</td><td>Which three teams did he face most?</td><td><code>value_counts</code></td></tr>
+  </table>
+  <button class="rv" data-reveal="next">Show the answers</button>
+  <div class="reveal">
+    
+    <pre class="py" data-file="sachin.py" data-wide>s = sachin_data.copy()             # work on a copy
+
+print((s['runs'] == 0).sum())                  # 1
+print((s['runs'] &gt; 50).sum())                  # 2
+print(s['Won'].sum(), s['Won'].mean().round(2))  # 3
+print((s['sixes'] &gt; 0).sum())                  # 4
+print(s['Opp'].value_counts().head(3))         # 5</pre>
+    <div class="out">14
+119
+184 0.51
+92
+Opp
+Sri Lanka    63
+Australia    61
+Pakistan     59
+Name: count, dtype: int64</div>
+  </div>
+  <ul class="b" data-brk><li><b>Part B. Clean and group.</b></li></ul>
+  <table class="tbl" data-cells>
+    <tr><th></th><th>Find out</th><th>Start with</th></tr>
+    <tr><td>6</td><td>In which year did he score the most runs?</td><td><code>pd.to_datetime</code>, <code>.dt.year</code>, <code>groupby</code></td></tr>
+    <tr><td>7</td><td><code>mins</code> (minutes at the crease) is stored as text. Why? What is its median?</td><td><code>value_counts</code>, then <code>pd.to_numeric</code></td></tr>
+  </table>
+  <button class="rv" data-reveal="next">Show the answers</button>
+  <div class="reveal">
+    
+    <pre class="py" data-file="sachin.py" data-wide>s = sachin_data.copy()
+
+s['Date'] = pd.to_datetime(s['Date'])          # 6
+s['year'] = s['Date'].dt.year
+total = s.groupby('year')['runs'].sum()
+print(total.sort_values(ascending=False).head(2))
+
+print((s['mins'] == '-').sum())                # 7
+mins = pd.to_numeric(s['mins'], errors='coerce')
+print(mins.median())</pre>
+    <div class="out">year
+1998    1894
+1996    1580
+Name: runs, dtype: int64
+22
+55.0</div><ul class="b"><li>In 22 innings the minutes are missing, and a <code>-</code> is written there. One dash makes the whole column text.</li></ul>
+  </div>
+  <ul class="b" data-brk><li><b>Part C. Draw.</b> 8: his runs when India won, and when India did not win. One box for each.</li></ul>
+  <button class="rv" data-reveal="next">Show the answer</button>
+  <div class="reveal">
+    
+    <pre class="py" data-file="sachin.py" data-wide>print(sachin_data.groupby('Won')['runs'].median())
+
+sns.boxplot(data=sachin_data, x='Won', y='runs',
+            color='skyblue')
+plt.title('His runs: India did not win, India won')
+plt.show()</pre>
+    <div class="out">Won
+False    18.0
+True     39.0
+Name: runs, dtype: float64</div><div class="diag plot"><img src="img/21-homework-runs-won.png" alt="Two box plots of his runs: in matches India did not win the median is 18, in matches India won it is 39" width="520"></div><ul class="b"><li>The median is 39 when India won, and 18 when India did not. The two go together. The chart does not say that one caused the other.</li></ul>
+  </div>
+  <ul class="b" data-brk><li><b>Part D. The question for the next class.</b> 9: make this table.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>s = sachin_data.copy()
+s['over_50'] = s['runs'] &gt; 50
+print(pd.crosstab(s['over_50'], s['Won']))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">Won      False  True 
+over_50              
+False      130    111
+True        46     73</div>
+    <ul class="b">
+      <li>He scored more than 50 in 46 + 73 = 119 innings.</li>
+      <li><b>10: look only at those 119.</b> In what share of them did India win? Compare it with question 3. Bring your answer to class.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Want to read further?</b> We start with events, and, or, not. After them come four rules: the <b>addition rule</b> (A or B), the <b>multiplication rule</b> (A and B), <b>conditional probability</b> ("given that"), and <b>Bayes' theorem</b>.</li><li><a href="https://seeing-theory.brown.edu/compound-probability/index.html" target="_blank" rel="noopener">Seeing Theory, chapter 2</a> shows them with pictures you can move.</li></ul>
+  <div class="take">Question 10 is conditional probability. You will have done it before you learn its name.</div>
+</section>
+
+<section class="step" data-nav="On your own: subplots" data-tag="On your own">
+  <h2>On your own 1: two charts on one page (subplots)</h2>
+  <div class="take hw"><b>On your own.</b> We did not cover this in class. Read it, run each cell in Colab, and answer the question.</div>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The store head:</b> for the monthly report I want the ratings by category and the ratings by month. Side by side, on one page.</div></div>
+  <ul class="b"><li>A <b>figure</b> is the page. It can hold several charts: <b>subplots</b>.</li><li><code>plt.subplot(rows, columns, which)</code>: cut the page into a grid, and pick one place. The places are counted from 1, row by row.</li></ul>
+  <div class="diag"><svg viewBox="0 0 760 96" xmlns="http://www.w3.org/2000/svg"><g transform="translate(230,0)"><text x="150.0" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">plt.subplot(1, 2, ...)</text><rect x="10" y="26" width="136" height="56" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="78" y="61.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">1</text><rect x="154" y="26" width="136" height="56" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="222" y="61.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">2</text></g></svg><div class="cap">One row, two columns: place 1 and place 2.</div></div>
+  <div class="anat"><div class="a"><code>plt.subplot(1, 2, 1)</code><div class="m">a grid of 1 row and 2 columns: draw in place 1</div></div><div class="a"><code>plt.subplot(1, 2, 2)</code><div class="m">the same grid: now place 2</div></div><div class="a"><code>plt.tight_layout()</code><div class="m">space the charts so that nothing overlaps</div></div></div>
+  <ul class="b"><li>Every <code>plt</code> or <code>sns</code> line goes to the place picked last.</li></ul>
+  <pre class="py" data-file="amazon.py" data-wide>monthly = df.groupby('month')['rating'].mean()
+
+plt.figure(figsize=(14, 6))        # one wide page
+
+plt.subplot(1, 2, 1)               # 1 row, 2 columns: chart 1
+sns.boxplot(data=big, x='category', y='rating',
+            color='skyblue')
+plt.xticks(rotation=45)
+plt.title('Ratings by category')
+
+plt.subplot(1, 2, 2)               # the same grid: chart 2
+plt.bar(monthly.index, monthly.values, color='skyblue')
+plt.xticks(monthly.index)
+plt.title('Average rating by month')
+
+plt.tight_layout()                 # keep the charts apart
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/13-subplots.png" alt="One figure with two charts side by side: four box plots of rating by category on the left, twelve bars of the average rating by month on the right, all near 4.1" width="860"></div>
+    <ul class="b">
+      <li>One page, two charts. Each has its own title and its own axes.</li>
+      <li>Left: the box plot of ratings by category. Right: the twelve monthly averages as bars.</li>
+      <li>The bars start at 0, so all twelve look equal: 4.0 to 4.2. The line chart of last class zoomed in and showed the small slide. Read the axis.</li>
+    </ul>
+    
+  </div>
+  <div class="ask"><span class="ic">✋</span><div>A bigger report: <code>plt.subplot(2, 3, 5)</code>. Where does this chart go?</div></div>
+  <div class="vote">
+    <div class="vopt">Row 1, the last place</div>
+    <div class="vopt" data-win>Row 2, the middle place</div>
+    <div class="vopt">Row 2, the first place</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>Row 2, the middle place.</b> Two rows of three: 1, 2, 3 in the first row, then 4, 5, 6.</li>
+    </ul>
+    <div class="diag"><svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg"><g transform="translate(190,0)"><text x="190.0" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">plt.subplot(2, 3, 5)</text><rect x="10" y="26" width="115" height="56" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="67" y="61.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">1</text><rect x="133" y="26" width="115" height="56" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="190" y="61.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">2</text><rect x="255" y="26" width="115" height="56" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="313" y="61.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">3</text><rect x="10" y="90" width="115" height="56" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="67" y="125.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">4</text><rect x="133" y="90" width="115" height="56" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="190" y="125.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">5</text><rect x="255" y="90" width="115" height="56" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="313" y="125.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">6</text></g></svg><div class="cap">Two rows, three columns. The places are counted row by row.</div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a report page compares charts side by side. One figure with subplots keeps them the same size and prints as one picture.</div>
+</section>
+
+<section class="step" data-nav="On your own: two colourings" data-tag="On your own">
+  <h2>On your own 2: the same dots, coloured two ways</h2>
+  <div class="take hw"><b>On your own.</b> We did not cover this in class. Read it, run each cell in Colab, and answer the question.</div>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The marketing team:</b> price against rating again. Colour the dots by category, and next to it by "durable".</div></div>
+  <ul class="b"><li>A second way to make subplots: <code>plt.subplots(1, 2)</code> gives back the figure and a list of its chart areas, the <b>axes</b>.</li><li>A Seaborn chart takes <code>ax=</code>: the place to draw in. The title is then set on that place: <code>axes[0].set_title(...)</code>.</li></ul>
+  <div class="anat"><div class="a"><code>fig, axes = plt.subplots(1, 2)</code><div class="m">the page, and its two chart areas</div></div><div class="a"><code>ax=axes[0]</code><div class="m">draw this chart in the first area</div></div><div class="a"><code>axes[0].set_title(...)</code><div class="m">the title of that area</div></div></div>
+  <pre class="py" data-file="amazon.py" data-wide>fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+
+sns.scatterplot(data=big, x='discounted_price', y='rating',
+                hue='category', ax=axes[0])        # left
+axes[0].set_title('Colour: the category')
+
+sns.scatterplot(data=big, x='discounted_price', y='rating',
+                hue='contains_durable', ax=axes[1])   # right
+axes[1].set_title('Colour: says durable?')
+
+plt.tight_layout()
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/14-subplots-two-hues.png" alt="Two scatter plots of price against rating side by side: the left one coloured by category, the right one coloured by whether the description says durable" width="860"></div>
+    <ul class="b">
+      <li>The same dots twice. Only the colour changes, so the eye can compare.</li>
+      <li>Left: the costly dots are Electronics. Right: the two colours are mixed everywhere, so "durable" marks no special group.</li>
+      <li>Cheap products have high ratings and low ratings: the widest spread is on the left edge of each chart.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> colouring one chart two ways tests two ideas at once. Here it shows quickly that "durable" explains nothing, and the category explains the price.</div>
+</section>
+
+</div></main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>
