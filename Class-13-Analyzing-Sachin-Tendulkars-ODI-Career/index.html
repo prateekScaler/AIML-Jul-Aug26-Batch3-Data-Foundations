@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 13 · Analyzing Sachin Tendulkar's ODI Career</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<style>
+.ask.biz,.take.biz{border-left-color:var(--amber)!important}
+.biz .who{color:var(--amber)}
+.take.biz::before,.take.blk::before{content:""!important}
+.take.blk{border-left-color:var(--indigo)!important}
+</style><style>
+.mmv{margin:18px auto 4px;max-width:640px;text-align:center;font-size:.95rem;color:var(--text)}
+.mmv-title{font-weight:700;margin-bottom:8px}
+.mmv-presets button,.mmv-ctl button{font:inherit;font-size:.85rem;background:none;border:1.5px solid var(--border,#cbd5e1);border-radius:6px;padding:4px 10px;margin:0 4px;cursor:pointer;color:var(--text)}
+.mmv-presets button.on{border-color:#6366f1;color:#4338ca;font-weight:700}
+.mmv-ctl button.mmv-next{border-color:#10b981;color:#047857;font-weight:700}
+.mmv-grids{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 10px;flex-wrap:wrap}
+.mmv-g{display:grid;gap:4px}
+.mmv-g .lbl{font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.mmv-c{min-width:46px;height:32px;line-height:28px;border:2px solid #94a3b8;border-radius:6px;background:#fff;color:#0f172a;font-family:Menlo,monospace;font-size:.9rem;transition:background .25s,border-color .25s}
+.mmv-c.row{background:#dcfce7;border-color:#10b981}
+.mmv-c.col{background:#fef3c7;border-color:#f59e0b}
+.mmv-c.res{cursor:pointer;color:#94a3b8}
+.mmv-c.res.done{color:#0f172a}
+.mmv-c.res.cur{background:#dcfce7;border-color:#10b981;color:#0f172a;font-weight:700}
+.mmv-op{font-size:1.3rem;font-weight:700}
+.mmv-sum{min-height:2.6em;font-size:1rem;margin:4px 0 10px}
+.mmv-sum .g{color:#047857;font-weight:700} .mmv-sum .y{color:#b45309;font-weight:700}
+</style>
+<style>
+.pq{display:none;font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.dfout{overflow-x:auto;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:var(--bg2,#fff)}
+.dfout table{border-collapse:collapse;font-family:"JetBrains Mono","Fira Code",Menlo,monospace;font-size:.8rem;white-space:nowrap}
+.dfout th,.dfout td{padding:6px 12px;text-align:left;border-bottom:1px solid var(--border);color:var(--text)}
+.dfout thead th{background:var(--bg3);position:sticky;top:0}
+.dfout tbody th{color:var(--muted)}
+.extra{display:none}
+body.review .extra{display:block;margin-top:48px;border-top:2px dashed var(--border);padding-top:24px}
+body.review .extra .xclose{display:none}
+.extra.on{display:block;position:fixed;inset:0;z-index:950;overflow:auto;background:var(--bg);padding:84px max(24px,8vw) 60px}
+.extra .xhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px}
+.extra .xclose{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer}
+.extra details.xq{margin:14px 0}
+.extra details.xq summary{cursor:pointer;font-weight:700;color:var(--text)}
+.sidenav .xlink{display:flex;gap:8px;align-items:center;width:100%;margin-top:12px;padding:6px;border:1px dashed var(--border);border-radius:7px;background:none;color:var(--text2);font:inherit;line-height:1.3;cursor:pointer;text-align:left}
+.sidenav .xlink:hover{background:var(--bg3)}
+.sidenav .xlink .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--bg3);color:var(--muted);font-weight:800;font-size:.7rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+</style>
+<style>
+.diag.plot{text-align:center}
+.src{display:none}   /* sources and credits stay in the notes (README), not on the class page */
+.diag.plot img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+.pair{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pair .diag.plot{flex:1 1 300px;margin:8px 0}
+</style>
+</head>
+<body data-key="aiml3-df-c13" data-class="Class 13" data-title="Analyzing Sachin Tendulkar's ODI Career" data-course="Data Foundations · AIML Jul-Aug26 Batch 3" data-date="2026-12-18" data-tool-url="https://colab.research.google.com/" data-tool-label="Colab">
+
+<div class="cover" id="cover">
+  <h1><small>Class 13</small>Analyzing Sachin Tendulkar's ODI Career</h1>
+  <div class="by">Prateek Vijay</div>
+</div>
+
+<main class="main"><div class="wrap">
+
+<section class="step" data-nav="Last class: 3 questions" data-tag="Recap">
+  <h2>Last class: three quick questions</h2>
+  <ul class="b"><li>Last class: the box plot, bars, and many columns at once. Three questions. Say the answer, then pick.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">A box plot of delivery times has one circle above the top whisker. What is the circle?</div>
+    
+    <div class="opts">
+      <button class="opt">The highest value in the data, always</button>
+      <button class="opt" data-ok>An outlier: more than one and a half box-lengths above the box</button>
+      <button class="opt">The mean</button>
+      <button class="opt">A mistake in the data</button>
+    </div>
+    <div class="expl"><b>An outlier.</b> The whisker stops at the last value inside the limit. A value beyond it is drawn alone. It may be a real, late delivery: look at it before you call it a mistake.
+<div class="diag"><svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg"><line x1="60" y1="150" x2="660" y2="150" stroke="#94a3b8" stroke-width="1.5"/><line x1="60" y1="150" x2="60" y2="156" stroke="#94a3b8"/><text x="60" y="172" text-anchor="middle" font-size="12" fill="#475569">0</text><line x1="180" y1="150" x2="180" y2="156" stroke="#94a3b8"/><text x="180" y="172" text-anchor="middle" font-size="12" fill="#475569">20</text><line x1="300" y1="150" x2="300" y2="156" stroke="#94a3b8"/><text x="300" y="172" text-anchor="middle" font-size="12" fill="#475569">40</text><line x1="420" y1="150" x2="420" y2="156" stroke="#94a3b8"/><text x="420" y="172" text-anchor="middle" font-size="12" fill="#475569">60</text><line x1="540" y1="150" x2="540" y2="156" stroke="#94a3b8"/><text x="540" y="172" text-anchor="middle" font-size="12" fill="#475569">80</text><line x1="660" y1="150" x2="660" y2="156" stroke="#94a3b8"/><text x="660" y="172" text-anchor="middle" font-size="12" fill="#475569">100</text><text x="360" y="192" text-anchor="middle" font-size="12" fill="#475569">minutes to deliver</text><line x1="186" y1="80" x2="198" y2="80" stroke="#0f172a" stroke-width="2"/><line x1="186" y1="68" x2="186" y2="92" stroke="#0f172a" stroke-width="2"/><rect x="198" y="58" width="132" height="44" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><line x1="216" y1="58" x2="216" y2="102" stroke="#0f172a" stroke-width="3"/><line x1="330" y1="80" x2="462" y2="80" stroke="#0f172a" stroke-width="2"/><line x1="462" y1="68" x2="462" y2="92" stroke="#0f172a" stroke-width="2"/><line x1="528" y1="44" x2="528" y2="140" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/><circle cx="594" cy="80" r="8" fill="#fee2e2" stroke="#ef4444" stroke-width="2.5"/><text x="264" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">the box: the middle half, 23 to 45</text><text x="528" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">the limit: 45 + 1.5 × 22 = 78</text><text x="216" y="124" text-anchor="middle" font-size="13" fill="#0f172a">median 26</text><text x="432" y="124" text-anchor="middle" font-size="13" fill="#0f172a">whisker ends at 67</text><text x="594" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">89: an outlier</text></svg><div class="cap">Nine delivery times. The box is 22 minutes long. The whisker stops at 67, the last time inside the limit of 78. 89 is past the limit, so it is drawn alone.</div></div></div>
+  </div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt">A manager wants one bar per city. The height must be the <b>number of orders</b> from that city. Which chart?</div>
+    
+    <div class="opts">
+      <button class="opt">A histogram</button>
+      <button class="opt">A bar plot</button>
+      <button class="opt" data-ok>A count plot</button>
+      <button class="opt">A box plot</button>
+    </div>
+    <div class="expl"><b>A count plot.</b> You give it a group, and it counts the rows. A bar plot needs a number column for the height, and it shows the <b>average</b> of that number, not how many rows. Below: six orders. The bar plot makes Mumbai look biggest, but Mumbai has only one order. (A histogram cuts a number into ranges.)
+<div class="diag"><svg viewBox="0 0 860 262" xmlns="http://www.w3.org/2000/svg"><text x="120" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">orders: 6 rows</text><rect x="30" y="36" width="180" height="182" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="30" y="36" width="180" height="26" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/><text x="80" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">city</text><text x="165" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">amount</text><text x="80" y="80" text-anchor="middle" font-size="13" fill="#0f172a">Pune</text><text x="165" y="80" text-anchor="middle" font-size="13" fill="#0f172a">₹200</text><line x1="30" y1="88" x2="210" y2="88" stroke="#e2e8f0"/><text x="80" y="106" text-anchor="middle" font-size="13" fill="#0f172a">Delhi</text><text x="165" y="106" text-anchor="middle" font-size="13" fill="#0f172a">₹300</text><line x1="30" y1="114" x2="210" y2="114" stroke="#e2e8f0"/><text x="80" y="132" text-anchor="middle" font-size="13" fill="#0f172a">Pune</text><text x="165" y="132" text-anchor="middle" font-size="13" fill="#0f172a">₹250</text><line x1="30" y1="140" x2="210" y2="140" stroke="#e2e8f0"/><text x="80" y="158" text-anchor="middle" font-size="13" fill="#0f172a">Mumbai</text><text x="165" y="158" text-anchor="middle" font-size="13" fill="#0f172a">₹900</text><line x1="30" y1="166" x2="210" y2="166" stroke="#e2e8f0"/><text x="80" y="184" text-anchor="middle" font-size="13" fill="#0f172a">Pune</text><text x="165" y="184" text-anchor="middle" font-size="13" fill="#0f172a">₹150</text><line x1="30" y1="192" x2="210" y2="192" stroke="#e2e8f0"/><text x="80" y="210" text-anchor="middle" font-size="13" fill="#0f172a">Delhi</text><text x="165" y="210" text-anchor="middle" font-size="13" fill="#0f172a">₹350</text><text x="415" y="24" text-anchor="middle" font-size="13" font-family="Menlo,monospace" font-weight="700" fill="#0f172a">sns.countplot(x='city')</text><line x1="290" y1="200" x2="540" y2="200" stroke="#94a3b8" stroke-width="1.5"/><rect x="310" y="65" width="56" height="135" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="338" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3</text><text x="338" y="220" text-anchor="middle" font-size="13" fill="#0f172a">Pune</text><rect x="385" y="110" width="56" height="90" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="413" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2</text><text x="413" y="220" text-anchor="middle" font-size="13" fill="#0f172a">Delhi</text><rect x="460" y="155" width="56" height="45" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="488" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1</text><text x="488" y="220" text-anchor="middle" font-size="13" fill="#0f172a">Mumbai</text><text x="415" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">rows per city: Pune has most</text><text x="715" y="24" text-anchor="middle" font-size="13" font-family="Menlo,monospace" font-weight="700" fill="#0f172a">sns.barplot(x='city', y='amount')</text><line x1="590" y1="200" x2="840" y2="200" stroke="#94a3b8" stroke-width="1.5"/><rect x="610" y="170" width="56" height="30" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="638" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">₹200</text><text x="638" y="220" text-anchor="middle" font-size="13" fill="#0f172a">Pune</text><rect x="685" y="151" width="56" height="49" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="713" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">₹325</text><text x="713" y="220" text-anchor="middle" font-size="13" fill="#0f172a">Delhi</text><rect x="760" y="65" width="56" height="135" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/><text x="788" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">₹900</text><text x="788" y="220" text-anchor="middle" font-size="13" fill="#0f172a">Mumbai</text><text x="715" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">average amount: Mumbai looks biggest</text></svg><div class="cap">The same six orders, two charts. The count plot answers "how many orders?": Pune 3, Delhi 2, Mumbai 1. The bar plot answers "how big is an average order?", so one large Mumbai order makes the tallest bar.</div></div></div>
+  </div>
+  <div class="quiz" data-level="t" data-wide>
+    <div class="qt">The correlation of the discount with the rating is -0.15. What do you tell the marketing team?</div>
+    
+    <div class="opts">
+      <button class="opt">Bigger discounts cause lower ratings</button>
+      <button class="opt">A strong link, going opposite ways</button>
+      <button class="opt">The two columns have no rows in common</button>
+      <button class="opt" data-ok>A weak link: the discount says almost nothing about the rating</button>
+    </div>
+    <div class="expl"><b>A weak link.</b> -0.15 is close to 0. And a correlation never says "causes": it says how close the dots are to a straight line.
+</div>
+  </div>
+  <div class="take">Charts are done. Today: a new question. Not "what happened?" but <b>"how likely is it?"</b></div>
+</section>
+
+<section class="step" data-nav="Why probability" data-tag="First steps">
+  <h2>A new topic: why probability?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The mail app team:</b> a new mail has arrived. Spam, or not? The model cannot be sure. So what should it tell us?</div></div>
+  <div class="diag"><svg viewBox="0 0 840 94" xmlns="http://www.w3.org/2000/svg"><defs><marker id="rd12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="rd12r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker><marker id="rd12g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker></defs><rect x="6" y="12" width="148" height="46" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="80" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">NumPy</text><text x="80" y="80" text-anchor="middle" font-size="13" fill="#0f172a">fast arrays</text><line x1="158" y1="35" x2="172" y2="35" stroke="#64748b" stroke-width="2" marker-end="url(#rd12)"/><rect x="176" y="12" width="148" height="46" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="250" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Pandas</text><text x="250" y="80" text-anchor="middle" font-size="13" fill="#0f172a">tables</text><line x1="328" y1="35" x2="342" y2="35" stroke="#64748b" stroke-width="2" marker-end="url(#rd12)"/><rect x="346" y="12" width="148" height="46" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="420" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Charts</text><text x="420" y="80" text-anchor="middle" font-size="13" fill="#0f172a">pictures of tables</text><line x1="498" y1="35" x2="512" y2="35" stroke="#64748b" stroke-width="2" marker-end="url(#rd12)"/><rect x="516" y="12" width="148" height="46" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><text x="590" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Probability</text><text x="590" y="80" text-anchor="middle" font-size="13" fill="#0f172a">how likely?</text><line x1="668" y1="35" x2="682" y2="35" stroke="#64748b" stroke-width="2" marker-end="url(#rd12)"/><rect x="686" y="12" width="148" height="46" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="760" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Machine learning</text><text x="760" y="80" text-anchor="middle" font-size="13" fill="#0f172a">models that predict</text></svg><div class="cap">Where we are. The first three are done. Probability starts today, as a short refresher before machine learning.</div></div>
+  <ul class="b" data-brk><li>A model almost never answers "yes" or "no". It answers with a number: <b>how likely</b>.</li><li><b>Probability</b> is that number. It runs from 0 (never) to 1 (always). 0.7 is the same as 70 percent.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>The spam model says 0.7 for a mail. What does 0.7 mean?</div></div>
+  <div class="vote">
+    <div class="vopt">70 percent of its words are spam words</div>
+    <div class="vopt" data-win>Of 100 mails like this one, about 70 are spam</div>
+    <div class="vopt">The mail is 70 percent read</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>Of 100 mails like this one, about 70 are spam.</b> The model learnt that from old mails.</li>
+      <li>The app then needs a rule: above 0.5, or above 0.9, send it to the spam folder. That choice is a business decision.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>You meet probabilities every day.</b> What does each number tell us? Say it, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>Where</th><th>The number</th><th>What it tells us</th></tr>
+    <tr><td>A keyboard, after "How are"</td><td><svg viewBox="0 0 250 30" width="250" height="30" xmlns="http://www.w3.org/2000/svg" role="img" aria-label=""you" 71%"><rect x="0" y="6" width="150" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="0" y="6" width="106" height="18" rx="4" fill="#c7d2fe" stroke="#6366f1"/><text x="160" y="20" font-size="14" font-weight="700" fill="#0f172a">"you" 71%</text></svg></td><td>71 times in 100, the next word is "you".</td></tr>
+    <tr><td>A live cricket match</td><td><svg viewBox="0 0 250 30" width="250" height="30" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="India 64%"><rect x="0" y="6" width="150" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="0" y="6" width="96" height="18" rx="4" fill="#c7d2fe" stroke="#6366f1"/><text x="160" y="20" font-size="14" font-weight="700" fill="#0f172a">India 64%</text></svg></td><td>Of 100 matches like this, India wins about 64.</td></tr>
+    <tr><td>A waitlisted train ticket (IRCTC)</td><td><svg viewBox="0 0 250 30" width="250" height="30" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CNF 75%"><rect x="0" y="6" width="150" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="0" y="6" width="112" height="18" rx="4" fill="#c7d2fe" stroke="#6366f1"/><text x="160" y="20" font-size="14" font-weight="700" fill="#0f172a">CNF 75%</text></svg></td><td>Of 100 tickets like this, about 75 get confirmed.</td></tr>
+    <tr><td>A weather app</td><td><svg viewBox="0 0 250 30" width="250" height="30" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rain 80%"><rect x="0" y="6" width="150" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="0" y="6" width="120" height="18" rx="4" fill="#c7d2fe" stroke="#6366f1"/><text x="160" y="20" font-size="14" font-weight="700" fill="#0f172a">Rain 80%</text></svg></td><td>Of 10 days like this, it rains on about 8.</td></tr>
+  </table>
+  <div class="take">Each one counts the past: <b>how often it happened, out of how many like it</b>.</div>
+  <div class="diag plot"><img src="img/03-next-word.png" alt="Four bars for the next word after &quot;How are&quot;: you 0.71, things 0.14, they 0.09, we 0.06" width="480"><div class="cap">Made-up numbers. A keyboard, and an LLM, gives every possible next word a probability. The four add up to 1.</div></div>
+  <div class="src" style="font-size:.8rem;color:#64748b">Read: <a href="https://www.business-standard.com/article/current-affairs/irctc-railway-passengers-know-probability-of-confirmation-of-wait-listed-tickets-top-5-facts-irctc-co-in-118052801340_1.html">IRCTC's confirmation probability (Business Standard, 2018)</a></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> every prediction a business uses is a probability: will this customer leave, is this payment a fraud, will this ticket confirm. To use a model you must read its number.</div>
+</section>
+
+<section class="step" data-nav="Today's questions" data-tag="First steps">
+  <h2>Today: six questions about one batter</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> before the auction, I have six questions about this batter. Give me numbers, not feelings.</div></div>
+  <ul class="b"><li>Our data: <b>Sachin Tendulkar's 360 one-day innings</b>. Each question needs one idea of probability.</li><li>Read the question. Guess the idea, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th></th><th>The question</th><th>The idea we will use</th></tr>
+    <tr><td>1</td><td>How often does he score a century?</td><td>a probability: a share of the innings</td></tr>
+    <tr><td>2</td><td>A century and a duck: can both happen in one innings?</td><td>kinds of events: mutually exclusive or joint</td></tr>
+    <tr><td>3</td><td>How likely is "more than 50 runs" <b>or</b> "India wins"?</td><td>the addition rule</td></tr>
+    <tr><td>4</td><td><b>Given</b> he scored more than 50, how likely is an India win?</td><td>conditional probability</td></tr>
+    <tr><td>5</td><td>How likely is "more than 50 runs" <b>and</b> "India wins"?</td><td>the multiplication rule</td></tr>
+    <tr><td>6</td><td><b>Given</b> India bats first, how likely is a century?</td><td>Bayes' theorem</td></tr>
+  </table>
+  <div class="take">By the end, each question gets a number from one or two lines of code. If we do not reach one in class, it is yours to work out at home with these notes.</div>
+</section>
+
+<section class="step" data-nav="Samples" data-tag="First steps">
+  <h2>Nobody can test everything</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A food company's quality head:</b> lakhs of packets leave our factory every day. Are they all safe? We cannot open each one.</div></div>
+  <div class="ask"><span class="ic">✋</span><div>In 2015, Maggi noodles were ordered off the shelves across India: tests had found too much lead. Did the food regulator test every packet in the country?</div></div>
+  <div class="diag plot"><img src="img/02-maggi-chai.jpg" alt="A bowl of Maggi noodles and a glass of masala chai" width="230" title="Photo: Gannu03, Wikimedia Commons, CC BY-SA 4.0"></div>
+  <div class="vote">
+    <div class="vopt">Yes, every packet</div>
+    <div class="vopt" data-win>No: a few samples</div>
+    <div class="vopt">No test was done</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>A few samples.</b> Testing destroys the packet, and there are crores of packets.</li>
+      <li>So a decision about <b>all</b> packets was made from <b>some</b> packets.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> quality checks, surveys, exit polls and A/B tests all judge the whole from a sample. Probability is the tool that says how sure the sample makes us.</div>
+</section>
+
+<section class="step" data-nav="A coin" data-tag="First steps">
+  <h2>A coin: ten tosses, and ten thousand</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">The match referee:</b> before the final the two captains toss a coin. How do we know the coin is fair?</div></div>
+  <div class="ask"><span class="ic">✋</span><div>You toss the coin 10 times: 6 heads, 4 tails. Is the coin unfair?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes: heads came more often</div>
+    <div class="vopt" data-win>We cannot say from 10 tosses</div>
+    <div class="vopt">No: it is surely fair</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>We cannot say.</b> A fair coin gives 6 or more heads in 10 tosses more than one time in three.</li>
+      <li>Ten tosses are too few. The result is still mostly luck.</li>
+    </ul>
+    
+  </div>
+  <div class="ask"><span class="ic">✋</span><div>Now 10,000 tosses: 9,000 heads, 1,000 tails. Is the coin unfair?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>Yes</div>
+    <div class="vopt">We cannot say</div>
+    <div class="vopt">No</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/04-coin-tosses.png" alt="The share of heads of a fair coin over 10,000 tosses: it jumps up and down in the first tosses and settles on the dashed line at 0.5" width="700"><div class="cap">Simulated tosses. The share of heads is wild at first and then settles at 0.5.</div></div>
+    <ul class="b">
+      <li><b>Yes.</b> A fair coin lands near 5,000 heads in 10,000 tosses. 9,000 is far too many to be luck.</li>
+      <li>The computer tossed a fair coin 10,000 times. After 10 tosses: 6 heads. After 10,000: 4,977 heads.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The probability of an event is its share in the long run.</b> For heads on a fair coin: 1 in 2, or 0.5.</li><li>A few tries can land anywhere. Many tries settle near the probability.</li></ul>
+  <div class="take biz"><b class="who">Why the business needs this:</b> ten customer reviews say little, ten thousand say a lot. The same rule tells a business how much data it needs before it trusts a number.</div>
+</section>
+
+<section class="step" data-nav="The data" data-tag="First steps">
+  <h2>A new dataset: 360 innings of Sachin Tendulkar</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> at the auction we may bid crores for a batter. How often did he score big? And did his team win when he did?</div></div>
+  <ul class="b"><li>To learn the method we use a record everyone knows: Sachin Tendulkar in one-day internationals (ODIs).</li><li>You have the file from the homework? Open your notebook. If not, run the download cell first.</li></ul>
+  <pre class="py" data-file="colab cell" data-plain data-wide>url = "https://d2beiqkhq929f0.cloudfront.net/public_assets/"
+url += "assets/000/101/397/original/Sachin_ODI.csv"
+!wget -q $url</pre>
+  <pre class="py" data-file="sachin.py" data-wide>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sachin_data = pd.read_csv('Sachin_ODI.csv')
+print(sachin_data.shape)
+sachin_data.head()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">(360, 14)</div>
+    <ul class="b">
+      <li><b>One row is one innings.</b> 360 innings, 14 columns, from February 1995 to March 2012.</li>
+      <li>This is a part of his ODI career, not all of it: he played 463 ODIs and made 49 centuries. This file has 46 of them.</li>
+    </ul>
+    <div class="dfout"><table class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>runs</th>
+      <th>NotOut</th>
+      <th>mins</th>
+      <th>bf</th>
+      <th>fours</th>
+      <th>sixes</th>
+      <th>sr</th>
+      <th>Inns</th>
+      <th>Opp</th>
+      <th>Ground</th>
+      <th>Date</th>
+      <th>Winner</th>
+      <th>Won</th>
+      <th>century</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>13</td>
+      <td>0</td>
+      <td>30</td>
+      <td>15</td>
+      <td>3</td>
+      <td>0</td>
+      <td>86.66</td>
+      <td>1</td>
+      <td>New Zealand</td>
+      <td>Napier</td>
+      <td>1995-02-16</td>
+      <td>New Zealand</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>37</td>
+      <td>0</td>
+      <td>75</td>
+      <td>51</td>
+      <td>3</td>
+      <td>1</td>
+      <td>72.54</td>
+      <td>2</td>
+      <td>South Africa</td>
+      <td>Hamilton</td>
+      <td>1995-02-18</td>
+      <td>South Africa</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>47</td>
+      <td>0</td>
+      <td>65</td>
+      <td>40</td>
+      <td>7</td>
+      <td>0</td>
+      <td>117.50</td>
+      <td>2</td>
+      <td>Australia</td>
+      <td>Dunedin</td>
+      <td>1995-02-22</td>
+      <td>India</td>
+      <td>True</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>48</td>
+      <td>0</td>
+      <td>37</td>
+      <td>30</td>
+      <td>9</td>
+      <td>1</td>
+      <td>160.00</td>
+      <td>2</td>
+      <td>Bangladesh</td>
+      <td>Sharjah</td>
+      <td>1995-04-05</td>
+      <td>India</td>
+      <td>True</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>4</td>
+      <td>0</td>
+      <td>13</td>
+      <td>9</td>
+      <td>1</td>
+      <td>0</td>
+      <td>44.44</td>
+      <td>2</td>
+      <td>Pakistan</td>
+      <td>Sharjah</td>
+      <td>1995-04-07</td>
+      <td>Pakistan</td>
+      <td>False</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table></div>
+  </div>
+  <ul class="b" data-brk><li><b>The columns we use.</b> Say what each holds, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The column</th><th>What it holds</th></tr>
+    <tr><td><code>runs</code></td><td>the runs he scored in that innings</td></tr>
+    <tr><td><code>Opp</code>, <code>Ground</code>, <code>Date</code></td><td>the other team, the place, the day</td></tr>
+    <tr><td><code>Inns</code></td><td>1 if India batted first, 2 if India batted second</td></tr>
+    <tr><td><code>Won</code></td><td><code>True</code> if India won the match</td></tr>
+    <tr><td><code>century</code></td><td><code>True</code> if he scored 100 or more</td></tr>
+  </table>
+  <div class="src" style="font-size:.8rem;color:#64748b">Career figures: <a href="https://www.espncricinfo.com/story/sachin-tendulkar-odi-stats-analysis-way-ahead-of-the-pack-598341">ESPNcricinfo</a></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a team that bids on feelings overpays. A team that knows how often a batter delivers, and what that did for the result, bids with a number.</div>
+</section>
+
+<section class="step" data-nav="Homework check" data-tag="First steps">
+  <h2>Homework check: what did you find?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> you had the file for two days. Tell me about this batter.</div></div>
+  <ul class="b"><li>Say your number first. Then click the cell.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th></th><th>The question</th><th>The answer</th></tr>
+    <tr><td>1</td><td>In how many innings did he score 0?</td><td>14</td></tr>
+    <tr><td>2</td><td>In how many did he score more than 50?</td><td>119</td></tr>
+    <tr><td>3</td><td>How many matches did India win?</td><td>184 of 360. That is 0.51: about half</td></tr>
+    <tr><td>4</td><td>In how many innings did he hit a six?</td><td>92</td></tr>
+    <tr><td>5</td><td>Which team did he face most?</td><td>Sri Lanka, 63 times</td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>The code for each answer.</b> A mask, then <code>.sum()</code>: every True counts as 1.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide># 1. In how many innings did he score 0?
+print((sachin_data['runs'] == 0).sum())
+
+# 2. In how many did he score more than 50?
+print((sachin_data['runs'] &gt; 50).sum())
+
+# 3. How many matches did India win?
+print(sachin_data['Won'].sum())
+
+# 3b. Out of all 360 matches, what part did India win?
+print(round(sachin_data['Won'].sum() / len(sachin_data), 2))
+
+# 4. In how many innings did he hit a six?
+print((sachin_data['sixes'] &gt; 0).sum())
+
+# 5. Which team did he face most?
+print(sachin_data['Opp'].value_counts().head(1))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">14
+119
+184
+0.51
+92
+Opp
+Sri Lanka    63
+Name: count, dtype: int64</div>
+    <ul class="b">
+      <li>3b: 184 wins out of 360 matches. 184 / 360 = 0.51, so India won about half. This is the first probability of today.</li>
+      <li>Question 5 counts the rows for each team, biggest first. <code>.head(1)</code> keeps the top one.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>His runs when India won, and when India did not.</b></li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>sns.boxplot(data=sachin_data, x='Won', y='runs',
+            color='skyblue')
+plt.title('His runs: India did not win, India won')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/05-runs-won.png" alt="Two box plots of his runs: in matches India did not win the median is 18, in matches India won it is 39" width="520"></div>
+    <ul class="b">
+      <li>The median is 39 when India won, and 18 when India did not.</li>
+      <li>The two go together. The chart does not say that one caused the other.</li>
+      <li>Question 10 of the homework comes back later, with its proper name.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the owner now has counts. A count becomes useful when we can say how <b>likely</b> something is. That is the work of this class.</div>
+</section>
+
+<section class="step" data-nav="Mean or median" data-tag="First steps">
+  <h2>His usual innings: the mean, or the median?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> give me one number: how many runs does he make in a usual innings?</div></div>
+  <ul class="b"><li>Two candidates. The <b>mean</b>: add all the runs, divide by 360. The <b>median</b>: sort the 360 scores, take the middle one.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>print(sachin_data['runs'].mean().round(1))
+print(sachin_data['runs'].median())</pre>
+  <div class="ask"><span class="ic">✋</span><div>The mean is 43.2. Did he reach 43 in half of his innings?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes: that is what a mean says</div>
+    <div class="vopt" data-win>No: in fewer than half</div>
+    <div class="vopt">No: in more than half</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">43.2
+30.0</div>
+    <ul class="b">
+      <li><b>In fewer than half.</b> The median is 30: in half of the innings he scored 30 or less.</li>
+      <li>He scored more than the mean in only 138 of the 360 innings.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The picture</b>, with our chart tools: a histogram and two lines.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>plt.figure(figsize=(8, 5))
+sns.histplot(data=sachin_data, x='runs', bins=20)
+plt.axvline(sachin_data['runs'].mean(), color='red',
+            linestyle='--', label='Mean: 43.2')
+plt.axvline(sachin_data['runs'].median(), color='green',
+            label='Median: 30')
+plt.legend()
+plt.title('Runs per innings')
+plt.show()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="diag plot"><img src="img/06-runs-histogram.png" alt="A histogram of the runs per innings: the tallest bar is at 0 to 10, then the bars fall away in a long tail to 200; the median line at 30 is left of the mean line at 43.2" width="600"></div>
+    <ul class="b">
+      <li>The tallest bar is on the left: in 101 innings he scored under 10.</li>
+      <li>A long tail runs to the right, up to 200. The 46 centuries pull the mean up, away from the median.</li>
+      <li><b>An interview point:</b> outliers move the mean. The median hardly moves.</li>
+      <li>The same trap, elsewhere: one very large salary lifts the "average package" of a batch. Ask for the median.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a team that plans for 43 runs every innings will be let down more often than not. The honest "usual" figure is the median, 30, with a real chance of a big score.</div>
+</section>
+
+<section class="step" data-nav="Die: three words" data-tag="First steps">
+  <h2>Roll a die: three words</h2>
+  <ul class="b"><li>First on a die: six faces. Then the same words on Sachin's data.</li></ul>
+  <div data-md="A die: six faces, 1 to 6." class="diag"><svg viewBox="0 0 520 104" xmlns="http://www.w3.org/2000/svg"><rect x="32" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="60" cy="42" r="5" fill="#0f172a"/><text x="60" y="92" text-anchor="middle" font-size="15" fill="#0f172a">1</text><rect x="110" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="125" cy="29" r="5" fill="#0f172a"/><circle cx="151" cy="55" r="5" fill="#0f172a"/><text x="138" y="92" text-anchor="middle" font-size="15" fill="#0f172a">2</text><rect x="188" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="203" cy="29" r="5" fill="#0f172a"/><circle cx="216" cy="42" r="5" fill="#0f172a"/><circle cx="229" cy="55" r="5" fill="#0f172a"/><text x="216" y="92" text-anchor="middle" font-size="15" fill="#0f172a">3</text><rect x="266" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="281" cy="29" r="5" fill="#0f172a"/><circle cx="307" cy="29" r="5" fill="#0f172a"/><circle cx="281" cy="55" r="5" fill="#0f172a"/><circle cx="307" cy="55" r="5" fill="#0f172a"/><text x="294" y="92" text-anchor="middle" font-size="15" fill="#0f172a">4</text><rect x="344" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="359" cy="29" r="5" fill="#0f172a"/><circle cx="385" cy="29" r="5" fill="#0f172a"/><circle cx="372" cy="42" r="5" fill="#0f172a"/><circle cx="359" cy="55" r="5" fill="#0f172a"/><circle cx="385" cy="55" r="5" fill="#0f172a"/><text x="372" y="92" text-anchor="middle" font-size="15" fill="#0f172a">5</text><rect x="422" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="437" cy="29" r="5" fill="#0f172a"/><circle cx="463" cy="29" r="5" fill="#0f172a"/><circle cx="437" cy="42" r="5" fill="#0f172a"/><circle cx="463" cy="42" r="5" fill="#0f172a"/><circle cx="437" cy="55" r="5" fill="#0f172a"/><circle cx="463" cy="55" r="5" fill="#0f172a"/><text x="450" y="92" text-anchor="middle" font-size="15" fill="#0f172a">6</text></svg></div>
+  <table class="tbl" data-cells>
+    <tr><th>The word</th><th>On the die</th></tr>
+    <tr><td><b>Experiment</b>: something with an uncertain result</td><td>roll the die once</td></tr>
+    <tr><td><b>Outcome</b>: one possible result</td><td>a 4</td></tr>
+    <tr><td><b>Sample space</b> (S): all the outcomes</td><td>S = {1, 2, 3, 4, 5, 6}</td></tr>
+  </table>
+  <div class="take" data-brk style="font-family:Menlo,monospace;font-size:1.05em">P(something) = outcomes we want / all outcomes</div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">You roll a die once. What is the chance of a 4?</div>
+    
+    <div class="opts">
+      <button class="opt">1/4</button>
+      <button class="opt" data-ok>1/6</button>
+      <button class="opt">4/6</button>
+      <button class="opt">1/2</button>
+    </div>
+    <div class="expl"><b>1/6.</b> One outcome we want (the 4), six outcomes in all.
+</div>
+  </div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">You toss a coin once. What is the sample space?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>{H, T}</button>
+      <button class="opt">{H}</button>
+      <button class="opt">{H, T, H}</button>
+      <button class="opt">{1, 2}</button>
+    </div>
+    <div class="expl"><b>{H, T}.</b> Two outcomes: heads or tails. Each is listed once.
+</div>
+  </div>
+</section>
+
+<section class="step" data-nav="Sample space" data-tag="First steps">
+  <h2>Back to Sachin: his sample space</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> before he walks in to bat: what can happen?</div></div>
+  <ul class="b"><li>The same three words, now for one innings.</li></ul>
+  <table class="tbl">
+    <tr><th>The word</th><th>On a die</th><th>An innings</th></tr>
+    <tr><td><b>Experiment</b></td><td>roll it once</td><td>he bats in one ODI</td></tr>
+    <tr><td><b>Outcome</b></td><td>a 4</td><td>47 runs</td></tr>
+    <tr><td><b>Sample space</b></td><td>{1, 2, 3, 4, 5, 6}</td><td>0, 1, 2, 3, and so on</td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>The outcomes in our data.</b> <code>.unique()</code> gives each different score once (Class 6).</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>sample_space = sachin_data['runs'].unique()
+print(len(sample_space))
+print(np.sort(sample_space)[:12])
+print(56 in sample_space)</pre>
+  <div class="ask"><span class="ic">✋</span><div>360 innings. How many <b>different</b> scores?</div></div>
+  <div class="vote">
+    <div class="vopt">360</div>
+    <div class="vopt">200</div>
+    <div class="vopt" data-win>122</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">122
+[ 0  1  2  3  4  5  6  7  8  9 10 11]
+False</div>
+    <ul class="b">
+      <li><b>122.</b> Many scores came more than once: he was out for 0 in 14 innings.</li>
+      <li>The last line: he never scored exactly 56 in these innings.</li>
+      <li>Could he have scored 56? Yes. So 56 is in the sample space. <b>The data shows the outcomes that did happen. The sample space holds all that can happen.</b></li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> listing what can happen comes before asking how likely it is. A risk that is missing from the list is never planned for.</div>
+</section>
+
+<section class="step" data-nav="Die: events" data-tag="First steps">
+  <h2>An event: a group of outcomes</h2>
+  <ul class="b"><li>An <b>event</b> is the outcomes we care about. We give it a capital letter.</li></ul>
+  <div data-md="A die: six faces, 1 to 6. A: an even number = {2, 4, 6}." class="diag"><svg viewBox="0 0 520 136" xmlns="http://www.w3.org/2000/svg"><rect x="32" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="60" cy="42" r="5" fill="#0f172a"/><text x="60" y="92" text-anchor="middle" font-size="15" fill="#0f172a">1</text><rect x="110" y="14" width="56" height="56" rx="10" fill="#bbf7d0" stroke="#10b981" stroke-width="3"/><circle cx="125" cy="29" r="5" fill="#0f172a"/><circle cx="151" cy="55" r="5" fill="#0f172a"/><text x="138" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">2</text><rect x="188" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="203" cy="29" r="5" fill="#0f172a"/><circle cx="216" cy="42" r="5" fill="#0f172a"/><circle cx="229" cy="55" r="5" fill="#0f172a"/><text x="216" y="92" text-anchor="middle" font-size="15" fill="#0f172a">3</text><rect x="266" y="14" width="56" height="56" rx="10" fill="#bbf7d0" stroke="#10b981" stroke-width="3"/><circle cx="281" cy="29" r="5" fill="#0f172a"/><circle cx="307" cy="29" r="5" fill="#0f172a"/><circle cx="281" cy="55" r="5" fill="#0f172a"/><circle cx="307" cy="55" r="5" fill="#0f172a"/><text x="294" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">4</text><rect x="344" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="359" cy="29" r="5" fill="#0f172a"/><circle cx="385" cy="29" r="5" fill="#0f172a"/><circle cx="372" cy="42" r="5" fill="#0f172a"/><circle cx="359" cy="55" r="5" fill="#0f172a"/><circle cx="385" cy="55" r="5" fill="#0f172a"/><text x="372" y="92" text-anchor="middle" font-size="15" fill="#0f172a">5</text><rect x="422" y="14" width="56" height="56" rx="10" fill="#bbf7d0" stroke="#10b981" stroke-width="3"/><circle cx="437" cy="29" r="5" fill="#0f172a"/><circle cx="463" cy="29" r="5" fill="#0f172a"/><circle cx="437" cy="42" r="5" fill="#0f172a"/><circle cx="463" cy="42" r="5" fill="#0f172a"/><circle cx="437" cy="55" r="5" fill="#0f172a"/><circle cx="463" cy="55" r="5" fill="#0f172a"/><text x="450" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">6</text><text x="260.0" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">A: an even number = {2, 4, 6}</text></svg></div>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">P(A) = 3 / 6 = 0.5</div>
+  <ul class="b" data-brk><li><b>More events on the same die.</b> Say the chance, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The event</th><th>Its outcomes</th><th>The chance</th></tr>
+    <tr><td>More than 4</td><td>{5, 6}</td><td>2/6</td></tr>
+    <tr><td>A 7</td><td>{ } nothing</td><td>0: <b>impossible</b></td></tr>
+    <tr><td>A number from 1 to 6</td><td>{1, 2, 3, 4, 5, 6}</td><td>6/6 = 1: <b>sure</b></td></tr>
+  </table>
+  <div class="take">Every chance is between <b>0</b> (never) and <b>1</b> (always).</div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt">You roll a die. What is the chance of a number less than 3?</div>
+    
+    <div class="opts">
+      <button class="opt">1/6</button>
+      <button class="opt" data-ok>2/6</button>
+      <button class="opt">3/6</button>
+      <button class="opt">4/6</button>
+    </div>
+    <div class="expl"><b>2/6.</b> Less than 3 is {1, 2}: two outcomes out of six. (3 is not less than 3.)
+<div data-md="A die: six faces, 1 to 6. Green: 1, 2." class="diag"><svg viewBox="0 0 520 104" xmlns="http://www.w3.org/2000/svg"><rect x="32" y="14" width="56" height="56" rx="10" fill="#bbf7d0" stroke="#10b981" stroke-width="3"/><circle cx="60" cy="42" r="5" fill="#0f172a"/><text x="60" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">1</text><rect x="110" y="14" width="56" height="56" rx="10" fill="#bbf7d0" stroke="#10b981" stroke-width="3"/><circle cx="125" cy="29" r="5" fill="#0f172a"/><circle cx="151" cy="55" r="5" fill="#0f172a"/><text x="138" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">2</text><rect x="188" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="203" cy="29" r="5" fill="#0f172a"/><circle cx="216" cy="42" r="5" fill="#0f172a"/><circle cx="229" cy="55" r="5" fill="#0f172a"/><text x="216" y="92" text-anchor="middle" font-size="15" fill="#0f172a">3</text><rect x="266" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="281" cy="29" r="5" fill="#0f172a"/><circle cx="307" cy="29" r="5" fill="#0f172a"/><circle cx="281" cy="55" r="5" fill="#0f172a"/><circle cx="307" cy="55" r="5" fill="#0f172a"/><text x="294" y="92" text-anchor="middle" font-size="15" fill="#0f172a">4</text><rect x="344" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="359" cy="29" r="5" fill="#0f172a"/><circle cx="385" cy="29" r="5" fill="#0f172a"/><circle cx="372" cy="42" r="5" fill="#0f172a"/><circle cx="359" cy="55" r="5" fill="#0f172a"/><circle cx="385" cy="55" r="5" fill="#0f172a"/><text x="372" y="92" text-anchor="middle" font-size="15" fill="#0f172a">5</text><rect x="422" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="437" cy="29" r="5" fill="#0f172a"/><circle cx="463" cy="29" r="5" fill="#0f172a"/><circle cx="437" cy="42" r="5" fill="#0f172a"/><circle cx="463" cy="42" r="5" fill="#0f172a"/><circle cx="437" cy="55" r="5" fill="#0f172a"/><circle cx="463" cy="55" r="5" fill="#0f172a"/><text x="450" y="92" text-anchor="middle" font-size="15" fill="#0f172a">6</text></svg></div></div>
+  </div>
+</section>
+
+<section class="step" data-nav="Events" data-tag="First steps">
+  <h2>Sachin: an event is a mask</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> I do not care whether he makes 47 or 48. I care about one thing: does he make a century?</div></div>
+  <ul class="b"><li>Event A, "a century": the outcomes 100, 101, 102, and so on. Event B, "a duck": the one outcome 0.</li><li>In code an event is a <b>mask</b>: <code>True</code> for the innings where it happened (Class 6).</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>A = sachin_data['runs'] &gt;= 100     # event A: a century
+B = sachin_data['runs'] == 0       # event B: a duck
+print(A.sum(), B.sum(), len(sachin_data))
+print(round(A.sum() / len(sachin_data), 2))</pre>
+  <div class="ask"><span class="ic">✋</span><div>In about how many of 100 innings did he make a century?</div></div>
+  <div class="vote">
+    <div class="vopt">About 5</div>
+    <div class="vopt" data-win>About 13</div>
+    <div class="vopt">About 46</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">46 14 360
+0.13</div>
+    <ul class="b">
+      <li><b>About 13.</b> A century in 46 of the 360 innings: 46 / 360 = 0.13.</li>
+      <li><code>.sum()</code> on a mask counts the <code>True</code> values.</li>
+      <li>That share is our first probability from data: the number of innings where the event happened, divided by all innings.</li>
+      <li>A duck: 14 of 360, about 4 in 100.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The short way to write it: P(A) = 0.13.</b> Read it as "the probability of A". P stands for probability, A for the event.</li></ul>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a business question is almost always an event: "the order is late", "the customer leaves", "the batter makes a century". Naming the event is the first step to measuring it.</div>
+</section>
+
+<section class="step" data-nav="Die: and, or, not" data-tag="First steps">
+  <h2>And, or, not: on a die</h2>
+  <ul class="b"><li>Two events on one roll. <b>A</b> = even {2, 4, 6}. <b>B</b> = more than 4 {5, 6}.</li></ul>
+  <div data-md="Venn diagram. A: even: {2, 4, 6}. B: more than 4: {5, 6}. In both: {6}. In neither: {1, 3}." class="diag"><svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="600" height="230" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="240" text-anchor="start" font-size="13" font-weight="700" fill="#475569">S = {1, 2, 3, 4, 5, 6}</text><circle cx="255" cy="150" r="92" fill="#ffffff"/><circle cx="385" cy="150" r="92" fill="#ffffff"/><circle cx="255" cy="150" r="92" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="150" r="92" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="235" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: even</text><text x="405" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">B: more than 4</text><text x="209" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">2</text><text x="209" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">4</text><text x="320.0" y="157" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">6</text><text x="431" y="157" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">5</text><text x="62" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">1</text><text x="62" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">3</text></svg><div class="cap">Each number sits where it belongs. 6 is in both circles.</div></div>
+  <ul class="b" data-brk><li><b>Read the picture.</b> Say the outcomes, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The words</th><th>Written</th><th>Outcomes</th><th>Chance</th></tr>
+    <tr><td>A <b>and</b> B: both happen</td><td>A ∩ B</td><td>{6}</td><td>1/6</td></tr>
+    <tr><td>A <b>or</b> B: at least one happens</td><td>A ∪ B</td><td>{2, 4, 5, 6}</td><td>4/6</td></tr>
+    <tr><td><b>not</b> A: A does not happen</td><td>A′</td><td>{1, 3, 5}</td><td>3/6</td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>The addition rule.</b> The formula for "or":</li></ul>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">P(A or B) = P(A) + P(B) - P(A and B) = 3/6 + 2/6 - 1/6 = 4/6</div>
+  <ul class="b"><li>Why take away 1/6? The 6 is in A <b>and</b> in B. Adding counts it twice.</li></ul>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">P(not A) = 1 - P(A) = 1 - 3/6 = 3/6</div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">You roll a die. What is the chance of <b>not</b> getting a 6?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>5/6</button>
+      <button class="opt">1/6</button>
+      <button class="opt">0</button>
+      <button class="opt">1</button>
+    </div>
+    <div class="expl"><b>5/6.</b> 1 - P(6) = 1 - 1/6. Or count: {1, 2, 3, 4, 5}.
+</div>
+  </div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt">A = an odd number {1, 3, 5}. B = less than 3 {1, 2}. What is P(A or B)?</div>
+    
+    <div class="opts">
+      <button class="opt">5/6</button>
+      <button class="opt">3/6</button>
+      <button class="opt" data-ok>4/6</button>
+      <button class="opt">2/6</button>
+    </div>
+    <div class="expl"><b>4/6.</b> <b>Way 1, count:</b> A or B is {1, 2, 3, 5}. 4 of 6. <b>Way 2, the addition rule:</b> 3/6 + 2/6 - 1/6 = 4/6. The 1 is in both, so take it away once. 5/6 forgets that.
+<div data-md="Venn diagram. A: odd: {1, 3, 5}. B: less than 3: {1, 2}. In both: {1}. In neither: {4, 6}." class="diag"><svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="600" height="230" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="240" text-anchor="start" font-size="13" font-weight="700" fill="#475569">S = {1, 2, 3, 4, 5, 6}</text><circle cx="255" cy="150" r="92" fill="#bbf7d0"/><circle cx="385" cy="150" r="92" fill="#bbf7d0"/><circle cx="255" cy="150" r="92" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="150" r="92" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="235" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: odd</text><text x="405" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">B: less than 3</text><text x="209" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">3</text><text x="209" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">5</text><text x="320.0" y="157" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">1</text><text x="431" y="157" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">2</text><text x="62" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#94a3b8">4</text><text x="62" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#94a3b8">6</text></svg></div></div>
+  </div>
+</section>
+
+<section class="step" data-nav="Cards" data-tag="First steps">
+  <h2>One more: a deck of 52 cards</h2>
+  <ul class="b"><li>52 cards. 4 suits: ♥ hearts, ♦ diamonds, ♣ clubs, ♠ spades. 13 cards in each suit.</li></ul>
+  <div data-md="A deck: 4 suits of 13 cards. 13 hearts, 4 kings, and 1 card in both: the king of hearts." class="diag"><svg viewBox="0 0 656 200" xmlns="http://www.w3.org/2000/svg"><text x="86.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">A</text><text x="130.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">2</text><text x="174.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">3</text><text x="218.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">4</text><text x="262.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">5</text><text x="306.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">6</text><text x="350.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">7</text><text x="394.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">8</text><text x="438.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">9</text><text x="482.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">10</text><text x="526.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">J</text><text x="570.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Q</text><text x="614.0" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">K</text><text x="40" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">♥</text><rect x="64" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="84.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">A♥</text><rect x="108" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="128.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">2♥</text><rect x="152" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="172.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">3♥</text><rect x="196" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="216.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">4♥</text><rect x="240" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="260.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">5♥</text><rect x="284" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="304.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">6♥</text><rect x="328" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="348.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">7♥</text><rect x="372" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="392.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">8♥</text><rect x="416" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="436.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">9♥</text><rect x="460" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="480.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">10♥</text><rect x="504" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="524.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">J♥</text><rect x="548" y="34" width="40" height="28" rx="5" fill="#fee2e2" stroke="#cbd5e1"/><text x="568.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">Q♥</text><rect x="592" y="34" width="40" height="28" rx="5" fill="#bbf7d0" stroke="#cbd5e1"/><text x="612.0" y="53" text-anchor="middle" font-size="12" fill="#dc2626">K♥</text><text x="40" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">♦</text><rect x="64" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="84.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">A♦</text><rect x="108" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="128.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">2♦</text><rect x="152" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="172.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">3♦</text><rect x="196" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="216.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">4♦</text><rect x="240" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="260.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">5♦</text><rect x="284" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="304.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">6♦</text><rect x="328" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="348.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">7♦</text><rect x="372" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="392.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">8♦</text><rect x="416" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="436.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">9♦</text><rect x="460" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="480.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">10♦</text><rect x="504" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="524.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">J♦</text><rect x="548" y="66" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="568.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">Q♦</text><rect x="592" y="66" width="40" height="28" rx="5" fill="#e0e7ff" stroke="#cbd5e1"/><text x="612.0" y="85" text-anchor="middle" font-size="12" fill="#dc2626">K♦</text><text x="40" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">♣</text><rect x="64" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="84.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">A♣</text><rect x="108" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="128.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">2♣</text><rect x="152" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="172.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">3♣</text><rect x="196" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="216.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">4♣</text><rect x="240" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="260.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">5♣</text><rect x="284" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="304.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">6♣</text><rect x="328" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="348.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">7♣</text><rect x="372" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="392.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">8♣</text><rect x="416" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="436.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">9♣</text><rect x="460" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="480.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">10♣</text><rect x="504" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="524.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">J♣</text><rect x="548" y="98" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="568.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">Q♣</text><rect x="592" y="98" width="40" height="28" rx="5" fill="#e0e7ff" stroke="#cbd5e1"/><text x="612.0" y="117" text-anchor="middle" font-size="12" fill="#0f172a">K♣</text><text x="40" y="152" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">♠</text><rect x="64" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="84.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">A♠</text><rect x="108" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="128.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">2♠</text><rect x="152" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="172.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">3♠</text><rect x="196" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="216.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">4♠</text><rect x="240" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="260.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">5♠</text><rect x="284" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="304.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">6♠</text><rect x="328" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="348.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">7♠</text><rect x="372" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="392.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">8♠</text><rect x="416" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="436.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">9♠</text><rect x="460" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="480.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">10♠</text><rect x="504" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="524.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">J♠</text><rect x="548" y="130" width="40" height="28" rx="5" fill="#ffffff" stroke="#cbd5e1"/><text x="568.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">Q♠</text><rect x="592" y="130" width="40" height="28" rx="5" fill="#e0e7ff" stroke="#cbd5e1"/><text x="612.0" y="149" text-anchor="middle" font-size="12" fill="#0f172a">K♠</text><text x="328.0" y="188" text-anchor="middle" font-size="13" fill="#0f172a">pink row: 13 hearts  ·  blue column: 4 kings  ·  green: the king of hearts, in both</text></svg></div>
+  <ul class="b" data-brk><li><b>Pick one card.</b> Say the chance, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The event</th><th>The chance</th></tr>
+    <tr><td>A heart</td><td>13/52 = 1/4</td></tr>
+    <tr><td>A king</td><td>4/52 = 1/13</td></tr>
+    <tr><td>A heart <b>and</b> a king</td><td>1/52: only the king of hearts</td></tr>
+    <tr><td>A heart <b>or</b> a king</td><td>16/52</td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>A heart or a king: two ways.</b></li><li><b>Count:</b> 13 hearts, plus the 3 kings that are not hearts. 13 + 3 = 16 cards. 16/52.</li><li><b>The addition rule:</b> 13/52 + 4/52 - 1/52 = 16/52. The king of hearts was in both, so take it away once.</li></ul>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">What is the chance of a red card (♥ or ♦)?</div>
+    
+    <div class="opts">
+      <button class="opt">13/52</button>
+      <button class="opt">4/52</button>
+      <button class="opt">1/52</button>
+      <button class="opt" data-ok>26/52</button>
+    </div>
+    <div class="expl"><b>26/52 = 1/2.</b> <b>Way 1, count:</b> 26 red cards out of 52. <b>Way 2, the addition rule:</b> P(heart) + P(diamond) - P(heart and diamond) = 13/52 + 13/52 - 0 = 26/52. No card is both, so nothing is taken away.
+</div>
+  </div>
+  <div class="take">Why learn the formula when counting is easy? A deck is easy: you can see every card. Real data often gives you only the probabilities, not the cards. The rule still gives the right answer.</div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt">A face card is a J, Q or K. What is the chance of a face card?</div>
+    
+    <div class="opts">
+      <button class="opt">3/52</button>
+      <button class="opt" data-ok>12/52</button>
+      <button class="opt">13/52</button>
+      <button class="opt">16/52</button>
+    </div>
+    <div class="expl"><b>12/52.</b> 3 face cards in each of 4 suits: 3 × 4 = 12.
+</div>
+  </div>
+  <div class="quiz" data-level="t" data-wide>
+    <div class="qt">What is the chance of <b>not</b> a face card?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>40/52</button>
+      <button class="opt">12/52</button>
+      <button class="opt">39/52</button>
+      <button class="opt">48/52</button>
+    </div>
+    <div class="expl"><b>40/52.</b> 1 - 12/52. Or count: A and 2 to 10 is 10 cards in each suit, 10 × 4 = 40.
+</div>
+  </div>
+  <div class="take">Now the same and, or, not on Sachin's 360 innings. More outcomes, the same ideas.</div>
+</section>
+
+<section class="step" data-nav="And" data-tag="First steps">
+  <h2>A and B: both happen</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> he scored more than 50, <b>and</b> India won. In how many matches?</div></div>
+  <ul class="b"><li>Two events, two masks. <b>A and B</b> is the part where both are <code>True</code>.</li><li>In code: <code>&amp;</code> between the two masks (Class 3). In maths it is written A ∩ B and called the <b>intersection</b>.</li></ul>
+  <div class="diag"><svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="600" height="220" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="62" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All 360 innings</text><circle cx="255" cy="150" r="88" fill="#f8fafc"/><circle cx="385" cy="150" r="88" fill="#f8fafc"/><circle cx="255" cy="150" r="88" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="150" r="88" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="215" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: more than 50 runs (119)</text><text x="425" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">B: India won (184)</text><text x="211" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">46</text><text x="320.0" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">73</text><text x="429" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">111</text><text x="600" y="244" text-anchor="end" font-size="13" fill="#475569">neither: 130</text></svg><div class="cap">The two events, drawn as circles inside all 360 innings. Where the circles overlap, both happened.</div></div>
+  <div class="anat"><div class="a"><code>event_A &amp; event_B</code><div class="m">True only where both masks are True</div></div><div class="a"><code>sachin_data[...]</code><div class="m">keep those rows</div></div><div class="a"><code>== True</code><div class="m">True with no quote marks: a Boolean, not the text "True"</div></div></div>
+  <pre class="py" data-file="sachin.py" data-wide>event_A = sachin_data['runs'] &gt; 50       # A: more than 50
+event_B = sachin_data['Won'] == True     # B: India won
+
+both = sachin_data[event_A &amp; event_B]    # A and B
+print(event_A.sum(), event_B.sum(), len(both))</pre>
+  <div class="ask"><span class="ic">✋</span><div>119 innings with more than 50 runs. 184 wins. How many innings are in both?</div></div>
+  <div class="vote">
+    <div class="vopt">303</div>
+    <div class="vopt">119</div>
+    <div class="vopt" data-win>73</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">119 184 73</div>
+    <ul class="b">
+      <li><b>73.</b> In 73 innings he scored more than 50 and India won.</li>
+      <li>It cannot be more than 119: "both" is a part of each circle.</li>
+    </ul>
+    <div class="diag"><svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="600" height="220" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="62" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All 360 innings</text><circle cx="255" cy="150" r="88" fill="#f8fafc"/><circle cx="385" cy="150" r="88" fill="#f8fafc"/><defs><clipPath id="v12c2"><circle cx="255" cy="150" r="88"/></clipPath></defs><circle cx="385" cy="150" r="88" fill="#bbf7d0" clip-path="url(#v12c2)"/><circle cx="255" cy="150" r="88" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="150" r="88" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="215" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: more than 50 runs (119)</text><text x="425" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">B: India won (184)</text><text x="211" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">46</text><text x="320.0" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">73</text><text x="429" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">111</text><text x="600" y="244" text-anchor="end" font-size="13" fill="#475569">neither: 130</text></svg><div class="cap">A and B: the overlap, 73 innings.</div></div>
+  </div>
+  <pre class="py" data-file="sachin.py" data-wide>both[['Opp', 'Ground', 'runs', 'century']].head()</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li>The first five of the 73 rows. Each is a match to show in a highlights reel.</li>
+    </ul>
+    <div class="dfout"><table class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Opp</th>
+      <th>Ground</th>
+      <th>runs</th>
+      <th>century</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>5</th>
+      <td>Sri Lanka</td>
+      <td>Sharjah</td>
+      <td>112</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Kenya</td>
+      <td>Cuttack</td>
+      <td>127</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>West Indies</td>
+      <td>Gwalior</td>
+      <td>70</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>Pakistan</td>
+      <td>Sharjah</td>
+      <td>118</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>Pakistan</td>
+      <td>Toronto</td>
+      <td>89</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table></div>
+  </div>
+  <ul class="b" data-brk><li><b>From counts to probabilities.</b> Divide each count by all 360 innings.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>total = len(sachin_data)                  # all 360 innings
+
+print(round(event_A.sum() / total, 2))    # P(A)
+print(round(event_B.sum() / total, 2))    # P(B)
+print(round(len(both) / total, 2))        # P(A and B)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">0.33
+0.51
+0.2</div>
+    <ul class="b">
+      <li>P(A) = 119 / 360 = 0.33. P(B) = 184 / 360 = 0.51.</li>
+      <li><b>P(A and B) = 73 / 360 = 0.2.</b> In 1 innings out of 5, he scored more than 50 and India won.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "a big score and a win" is the event the owner pays for. 73 of 360 is the count to start from. Is 73 a lot? The rules answer that.</div>
+</section>
+
+<section class="step" data-nav="Or" data-tag="First steps">
+  <h2>A or B: at least one happens</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A sports channel:</b> now the wider list: he scored more than 50, <b>or</b> India won. Any match worth a place in the highlights.</div></div>
+  <ul class="b"><li><b>A or B</b>: at least one of the two is <code>True</code>. Both together also counts.</li><li>In code: <code>|</code> between the two masks. In maths: A ∪ B, the <b>union</b>.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>either = sachin_data[event_A | event_B]   # A or B
+print(len(either))</pre>
+  <div class="ask"><span class="ic">✋</span><div>A has 119 innings, B has 184. How many are in "A or B"?</div></div>
+  <div class="vote">
+    <div class="vopt">303</div>
+    <div class="vopt" data-win>230</div>
+    <div class="vopt">73</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">230</div>
+    <ul class="b">
+      <li><b>230, not 303.</b> Adding 119 and 184 counts the 73 innings of the overlap twice.</li>
+      <li>119 + 184 - 73 = 230. Count the overlap once.</li>
+    </ul>
+    <div class="diag"><svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="600" height="220" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="62" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All 360 innings</text><circle cx="255" cy="150" r="88" fill="#bbf7d0"/><circle cx="385" cy="150" r="88" fill="#bbf7d0"/><defs><clipPath id="v12c3"><circle cx="255" cy="150" r="88"/></clipPath></defs><circle cx="385" cy="150" r="88" fill="#bbf7d0" clip-path="url(#v12c3)"/><circle cx="255" cy="150" r="88" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="150" r="88" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="215" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: more than 50 runs (119)</text><text x="425" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">B: India won (184)</text><text x="211" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">46</text><text x="320.0" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">73</text><text x="429" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">111</text><text x="600" y="244" text-anchor="end" font-size="13" fill="#475569">neither: 130</text></svg><div class="cap">A or B: everything inside the two circles. 46 + 73 + 111 = 230.</div></div>
+  </div>
+  <ul class="b" data-brk><li><b>As a probability:</b> divide by 360.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>print(round(len(either) / total, 2))       # P(A or B)</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">0.64</div>
+    <ul class="b">
+      <li><b>P(A or B) = 230 / 360 = 0.64.</b> About 2 innings in 3 are worth a place in the highlights.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt"><span class="pq">Quiz 1</span>A café had 40 customers this morning. 20 bought tea, 15 bought coffee, and 5 of them bought both. How many bought tea <b>or</b> coffee?</div>
+    
+    <div class="opts">
+      <button class="opt">35</button>
+      <button class="opt">20</button>
+      <button class="opt">15</button>
+      <button class="opt" data-ok>30</button>
+    </div>
+    <div class="expl"><b>30.</b> 20 + 15 counts the 5 who bought both twice. 20 + 15 - 5 = 30. The other 10 customers bought neither.
+<div data-md="Venn diagram. tea only: 15. Both: 5. coffee only: 10. Neither: 10." class="diag"><svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="600" height="230" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="240" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All 40 customers</text><circle cx="255" cy="145" r="92" fill="#e0e7ff" fill-opacity="0.6" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="145" r="92" fill="#fef3c7" fill-opacity="0.6" stroke="#f59e0b" stroke-width="2.5"/><text x="225" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">tea</text><text x="415" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">coffee</text><text x="207" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">15</text><text x="207" y="171" text-anchor="middle" font-size="12" fill="#475569">only</text><text x="320.0" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">5</text><text x="320.0" y="171" text-anchor="middle" font-size="12" fill="#047857">both</text><text x="433" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">10</text><text x="433" y="171" text-anchor="middle" font-size="12" fill="#475569">only</text><text x="560" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">10</text><text x="560" y="171" text-anchor="middle" font-size="12" fill="#475569">neither</text></svg><div class="cap">Tea only 15, both 5, coffee only 10: 15 + 5 + 10 = 30. Neither: 10.</div></div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "or" lists are how a business builds an audience: bought last month or opened the app this week. Counting the overlap twice inflates the audience and the budget.</div>
+</section>
+
+<section class="step" data-nav="Not" data-tag="First steps">
+  <h2>Not A: the event does not happen</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> and the other side: in how many innings did he <b>not</b> make a century?</div></div>
+  <ul class="b"><li><b>Not A</b>: every outcome outside A. In maths: A′, the <b>complement</b>.</li><li>In code: <code>~</code> in front of a mask. It turns every <code>True</code> into <code>False</code>, and every <code>False</code> into <code>True</code>.</li></ul>
+  <div class="diag"><svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="16" width="480" height="204" rx="12" fill="#bbf7d0" stroke="#94a3b8" stroke-width="2"/><text x="34" y="40" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All 360 innings</text><circle cx="170" cy="126" r="70" fill="#f8fafc" stroke="#6366f1" stroke-width="2.5"/><text x="170" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: a century</text><text x="170" y="144" text-anchor="middle" font-size="20" font-weight="700" fill="#94a3b8">46</text><text x="370" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">not A: no century</text><text x="370" y="144" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">314</text></svg><div class="cap">A and "not A" never overlap, and together they fill the box: 46 + 314 = 360.</div></div>
+  <pre class="py" data-file="sachin.py" data-wide>century = sachin_data['runs'] &gt;= 100
+no_century = sachin_data[~century]        # not a century
+print(len(no_century))</pre>
+  <div class="ask"><span class="ic">✋</span><div>46 centuries in 360 innings. How many rows will <code>no_century</code> have?</div></div>
+  <div class="vote">
+    <div class="vopt">46</div>
+    <div class="vopt" data-win>314</div>
+    <div class="vopt">360</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">314</div>
+    <ul class="b">
+      <li><b>314.</b> 360 - 46. An event and its complement always add up to everything.</li>
+      <li>Here <code>runs &lt; 100</code> gives the same rows. <code>~</code> earns its place when the event is long: <code>~(event_A &amp; event_B)</code> is "not both".</li>
+      <li>A and "not A" are mutually exclusive <b>and</b> exhaustive.</li>
+    </ul>
+    
+  </div>
+  <div class="take blk"><b>Block recap:</b> Events are masks. <b>And</b>: <code>A &amp; B</code>, the overlap. <b>Or</b>: <code>A | B</code>, count the overlap once. <b>Not</b>: <code>~A</code>, everything else.</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the misses matter as much as the hits. An owner who looks only at the 46 centuries forgets the 314 innings without one.</div>
+</section>
+
+<section class="step" data-nav="Die: kinds" data-tag="First steps">
+  <h2>Two events: three kinds</h2>
+  <ul class="b"><li>Look at two events together. Is there an overlap?</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The kind</th><th>What it means</th><th>On a die</th></tr>
+    <tr><td><b>Mutually exclusive</b></td><td>cannot happen together: no overlap</td><td>{1, 2} and {5, 6}</td></tr>
+    <tr><td><b>Joint</b></td><td>can happen together: they overlap</td><td>even and more than 4: both have 6</td></tr>
+    <tr><td><b>Exhaustive</b></td><td>together they cover all of S</td><td>even {2, 4, 6} and odd {1, 3, 5}</td></tr>
+    <tr><td><b>Independent</b></td><td>one does not change the chance of the other</td><td>a die and a coin, thrown together</td></tr>
+  </table>
+  <div data-md="Venn diagram. A: 1 or 2: {1, 2}. B: 5 or 6: {5, 6}. In both: none. In neither: {3, 4}." class="diag" data-brk><svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="600" height="230" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="240" text-anchor="start" font-size="13" font-weight="700" fill="#475569">S = {1, 2, 3, 4, 5, 6}</text><circle cx="205" cy="150" r="78" fill="#ffffff"/><circle cx="435" cy="150" r="78" fill="#ffffff"/><circle cx="205" cy="150" r="78" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="435" cy="150" r="78" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="185" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: 1 or 2</text><text x="455" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">B: 5 or 6</text><text x="205" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">1</text><text x="205" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">2</text><text x="435" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">5</text><text x="435" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">6</text><text x="62" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">3</text><text x="62" y="172" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">4</text></svg><div class="cap">Mutually exclusive: the circles do not touch. One roll cannot be in both.</div></div>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">Mutually exclusive: P(A and B) = 0, so P(A or B) = P(A) + P(B)</div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt">"Even" {2, 4, 6} and "odd" {1, 3, 5}. These two events are:</div>
+    
+    <div class="opts">
+      <button class="opt">Joint</button>
+      <button class="opt">Mutually exclusive only</button>
+      <button class="opt" data-ok>Mutually exclusive and exhaustive</button>
+      <button class="opt">Neither</button>
+    </div>
+    <div class="expl"><b>Both kinds.</b> No number is even and odd: mutually exclusive. Together they cover 1 to 6: exhaustive.
+<div data-md="Venn diagram. even: {2, 4, 6}. odd: {1, 3, 5}. In both: none. In neither: none." class="diag"><svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="600" height="230" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="240" text-anchor="start" font-size="13" font-weight="700" fill="#475569">S = {1, 2, 3, 4, 5, 6}</text><circle cx="205" cy="150" r="78" fill="#ffffff"/><circle cx="435" cy="150" r="78" fill="#ffffff"/><circle cx="205" cy="150" r="78" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="435" cy="150" r="78" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="185" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">even</text><text x="455" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">odd</text><text x="205" y="127" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">2</text><text x="205" y="157" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">4</text><text x="205" y="187" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">6</text><text x="435" y="127" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">1</text><text x="435" y="157" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">3</text><text x="435" y="187" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">5</text></svg></div></div>
+  </div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt"><span class="pq">Quiz 2</span>A die is rolled once. Event A: an even number. Event B: a number above 3. The two events are:</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>Joint: 4 and 6 are in both</button>
+      <button class="opt">Mutually exclusive</button>
+      <button class="opt">Exhaustive: they cover all six numbers</button>
+      <button class="opt">Impossible</button>
+    </div>
+    <div class="expl"><b>Joint.</b> A is 2, 4, 6. B is 4, 5, 6. A roll of 4 or 6 makes both happen. They are not exhaustive: 1 and 3 are in neither.
+</div>
+  </div>
+</section>
+
+<section class="step" data-nav="Kinds of events" data-tag="First steps">
+  <h2>Sachin: the same kinds, in our data</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> a century, a win, a duck. Can two of these happen in the same match?</div></div>
+  <ul class="b"><li>The kinds from the die, now in our data. Say an example, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The kind</th><th>In our data</th></tr>
+    <tr><td><b>Mutually exclusive</b></td><td>a century and a duck, in one innings</td></tr>
+    <tr><td><b>Joint</b></td><td>he scores more than 50, and India wins</td></tr>
+    <tr><td><b>Exhaustive</b></td><td>under 50 runs (239 innings), and 50 or more (121): 360 in all</td></tr>
+    <tr><td><b>Independent</b></td><td>his score, and a coin you toss at home</td></tr>
+  </table>
+  <div class="quiz" data-level="t" data-wide>
+    <div class="qt">India won 184 of the 360 matches. Are "India won" and "the other team won" <b>exhaustive</b> events?</div>
+    <pre class="py" data-file="x.py" data-nocopy>print(sachin_data['Won'].value_counts())</pre>
+    <div class="opts">
+      <button class="opt">Yes: one of the two always happens</button>
+      <button class="opt" data-ok>No: a match can also be tied, or have no result</button>
+      <button class="opt">Yes, because they are mutually exclusive</button>
+      <button class="opt">No, because both can happen in one match</button>
+    </div>
+    <div class="expl"><b>No.</b> In this file 13 matches had no result and 3 were tied. <code>Won</code> is <code>False</code> for 176 matches, and only 160 of them were lost. Mutually exclusive and exhaustive are two different checks.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> these four words decide which rule of probability applies. Every rule we learn after this starts with one of them.</div>
+</section>
+
+<section class="step" data-nav="One event, two events" data-tag="The rules">
+  <h2>From a count to a probability</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> 73 matches, 119 innings: I cannot compare counts. Give me each one as a chance.</div></div>
+  <ul class="b"><li>A probability from data: <b>the innings where it happened, divided by all innings</b>.</li><li>We have the masks from the last steps: <code>event_A</code> (more than 50 runs) and <code>event_B</code> (India won).</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>total = len(sachin_data)
+
+P_A = event_A.sum() / total        # more than 50 runs
+P_B = event_B.sum() / total        # India won
+P_A_and_B = (event_A &amp; event_B).sum() / total
+
+print(round(P_A, 4), round(P_B, 4), round(P_A_and_B, 4))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">0.3306 0.5111 0.2028</div>
+    <ul class="b">
+      <li>P(A) = 119 / 360 = 0.33. P(B) = 184 / 360 = 0.51. P(A and B) = 73 / 360 = 0.20.</li>
+      <li>In one innings of five he scored more than 50 <b>and</b> India won.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Two names you will hear in interviews.</b></li></ul>
+  <table class="tbl">
+    <tr><th>The name</th><th>It means</th><th>Here</th></tr>
+    <tr><td><b>Marginal</b> probability</td><td>one event, on its own</td><td>P(A) = 0.33, P(B) = 0.51</td></tr>
+    <tr><td><b>Joint</b> probability</td><td>two events together: A <b>and</b> B</td><td>P(A and B) = 0.20</td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>Your turn.</b> A century: marginal or joint? More than 50 runs with at least one six?</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>six = sachin_data['sixes'] &gt; 0      # at least one six
+
+P_C = sachin_data['century'].sum() / total
+P_D = (event_A &amp; six).sum() / total
+print(round(P_C, 4), round(P_D, 4))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Which of the two numbers is a <b>joint</b> probability?</div></div>
+  <div class="vote">
+    <div class="vopt"><code>P_C</code>: a century</div>
+    <div class="vopt" data-win><code>P_D</code>: more than 50, and a six</div>
+    <div class="vopt">Both</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">0.1278 0.1889</div>
+    <ul class="b">
+      <li><b><code>P_D</code>.</b> It needs two things to be true in the same innings. 68 of 360: 0.19.</li>
+      <li><code>P_C</code> is marginal: one event. 46 of 360: 0.13.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a chance can be compared across players, seasons and teams. A count cannot: 46 centuries means little until you know it is 46 of 360.</div>
+</section>
+
+<section class="step" data-nav="Addition rule" data-tag="The rules">
+  <h2>The addition rule: A or B</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A sports channel:</b> he scores more than 50, <b>or</b> India wins. How likely is a match worth showing again?</div></div>
+  <ul class="b"><li>We counted it: 119 + 184 - 73 = 230 innings. Divide every count by 360, and the same line is a rule.</li></ul>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">P(A or B) = P(A) + P(B) - P(A and B)</div>
+  <div class="diag"><svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="600" height="220" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="62" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All 360 innings</text><circle cx="255" cy="150" r="88" fill="#bbf7d0"/><circle cx="385" cy="150" r="88" fill="#bbf7d0"/><defs><clipPath id="v12c4"><circle cx="255" cy="150" r="88"/></clipPath></defs><circle cx="385" cy="150" r="88" fill="#bbf7d0" clip-path="url(#v12c4)"/><circle cx="255" cy="150" r="88" fill="none" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="150" r="88" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="215" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">A: more than 50 runs (119)</text><text x="425" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">B: India won (184)</text><text x="211" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">46</text><text x="320.0" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">73</text><text x="429" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">111</text><text x="600" y="244" text-anchor="end" font-size="13" fill="#475569">neither: 130</text></svg><div class="cap">Add the two circles. The overlap, 73, was counted twice: take it away once.</div></div>
+  <pre class="py" data-file="sachin.py" data-wide>P_A_or_B = P_A + P_B - P_A_and_B     # the addition rule
+print(round(P_A_or_B, 4))
+
+direct = (event_A | event_B).sum() / total
+print(round(direct, 4))</pre>
+  <div class="ask"><span class="ic">✋</span><div>0.33 + 0.51 - 0.20. And the direct count with <code>|</code>. Will the two lines agree?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>Yes: the same number</div>
+    <div class="vopt">No: the rule is only a guess</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">0.6389
+0.6389</div>
+    <ul class="b">
+      <li><b>The same: 0.64.</b> The rule and the count are two roads to one number.</li>
+      <li>Why learn the rule, then? Often you are given only the three probabilities, not the rows.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>When nothing is subtracted.</b> A century and a duck cannot happen together: P(A and B) = 0.</li><li>P(century or duck) = 46 / 360 + 14 / 360 = 0.17. For <b>mutually exclusive</b> events, simply add.</li></ul>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt"><span class="pq">Quiz 3</span>In a college, 45% of students like Mathematics, 40% like Physics, and 20% like both. A student is chosen at random. Which statement is true?</div>
+    
+    <div class="opts">
+      <button class="opt">The chance that the student likes at least one of the two is 85%</button>
+      <button class="opt">The chance that the student likes exactly one is 65%</button>
+      <button class="opt" data-ok>The chance that the student likes neither is 35%</button>
+      <button class="opt">Liking both is as likely as liking neither</button>
+    </div>
+    <div class="expl"><b>Neither: 35%.</b> At least one: 45 + 40 - 20 = 65%, not 85%. So neither is 100 - 65 = 35%. Exactly one is 65 - 20 = 45%.
+<div data-md="Venn diagram. Maths only: 25%. Both: 20%. Physics only: 20%. Neither: 35%." class="diag"><svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="600" height="230" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="34" y="240" text-anchor="start" font-size="13" font-weight="700" fill="#475569">All students: 100%</text><circle cx="255" cy="145" r="92" fill="#e0e7ff" fill-opacity="0.6" stroke="#6366f1" stroke-width="2.5"/><circle cx="385" cy="145" r="92" fill="#fef3c7" fill-opacity="0.6" stroke="#f59e0b" stroke-width="2.5"/><text x="225" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">Maths</text><text x="415" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">Physics</text><text x="207" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">25%</text><text x="207" y="171" text-anchor="middle" font-size="12" fill="#475569">only</text><text x="320.0" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">20%</text><text x="320.0" y="171" text-anchor="middle" font-size="12" fill="#047857">both</text><text x="433" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">20%</text><text x="433" y="171" text-anchor="middle" font-size="12" fill="#475569">only</text><text x="560" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">35%</text><text x="560" y="171" text-anchor="middle" font-size="12" fill="#475569">neither</text></svg><div class="cap">Maths only 25, both 20, Physics only 20: 65% like at least one. Neither: 35%.</div></div></div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a channel that adds 33% and 51% plans for 84% of matches. The true figure is 64%. Counting the overlap twice inflates every plan built on it.</div>
+</section>
+
+<section class="step" data-nav="Two coins" data-tag="The rules">
+  <h2>Two coins, and the word "not"</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A commentator:</b> before the match the umpire tosses two coins for fun. At least one head: how likely?</div></div>
+  <div class="ask"><span class="ic">✋</span><div>Two fair coins. What is the chance of <b>at least one head</b>?</div></div>
+  <div class="vote">
+    <div class="vopt">1/2</div>
+    <div class="vopt" data-win>3/4</div>
+    <div class="vopt">1</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>3/4.</b> Four outcomes, all equally likely: HH, HT, TH, TT. Three of them have a head.</li>
+      <li>With the rule: P(first is H or second is H) = 1/2 + 1/2 - 1/4 = 3/4. The 1/4 is HH, counted twice.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>A shorter road: "not".</b> "At least one head" is the opposite of "no head at all".</li></ul>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">P(not A) = 1 - P(A)</div>
+  <ul class="b"><li>P(no head) = P(TT) = 1/4. So P(at least one head) = 1 - 1/4 = 3/4.</li><li>In our data: P(century) = 0.13, so P(no century) = 1 - 0.13 = 0.87.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>A website is down 2 days in 100. What is the chance that it is up on a day?</div></div>
+  <div class="vote">
+    <div class="vopt">0.02</div>
+    <div class="vopt" data-win>0.98</div>
+    <div class="vopt">0.50</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>0.98.</b> Up is "not down": 1 - 0.02.</li>
+      <li>When "at least one" is hard to count, count "none" and subtract from 1.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "at least one late delivery", "at least one failed payment": these are easier to get from their opposite. The complement saves the counting.</div>
+</section>
+
+<section class="step" data-nav="Die: given" data-tag="First steps">
+  <h2>Given that: on a die</h2>
+  <div class="take hw"><b>In class (18 December) we reached this point.</b> Conditional probability, from this step on, opens the next class.</div>
+  <ul class="b"><li>A friend rolls a die and hides it. "It is even." Now, how likely is a 6?</li></ul>
+  <div data-md="A die: six faces, 1 to 6. Known: even. Only 2, 4, 6 are left. One of them is a 6.." class="diag"><svg viewBox="0 0 520 136" xmlns="http://www.w3.org/2000/svg"><g opacity="0.25"><rect x="32" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="60" cy="42" r="5" fill="#0f172a"/><text x="60" y="92" text-anchor="middle" font-size="15" fill="#0f172a">1</text></g><rect x="110" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="125" cy="29" r="5" fill="#0f172a"/><circle cx="151" cy="55" r="5" fill="#0f172a"/><text x="138" y="92" text-anchor="middle" font-size="15" fill="#0f172a">2</text><g opacity="0.25"><rect x="188" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="203" cy="29" r="5" fill="#0f172a"/><circle cx="216" cy="42" r="5" fill="#0f172a"/><circle cx="229" cy="55" r="5" fill="#0f172a"/><text x="216" y="92" text-anchor="middle" font-size="15" fill="#0f172a">3</text></g><rect x="266" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="281" cy="29" r="5" fill="#0f172a"/><circle cx="307" cy="29" r="5" fill="#0f172a"/><circle cx="281" cy="55" r="5" fill="#0f172a"/><circle cx="307" cy="55" r="5" fill="#0f172a"/><text x="294" y="92" text-anchor="middle" font-size="15" fill="#0f172a">4</text><g opacity="0.25"><rect x="344" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="359" cy="29" r="5" fill="#0f172a"/><circle cx="385" cy="29" r="5" fill="#0f172a"/><circle cx="372" cy="42" r="5" fill="#0f172a"/><circle cx="359" cy="55" r="5" fill="#0f172a"/><circle cx="385" cy="55" r="5" fill="#0f172a"/><text x="372" y="92" text-anchor="middle" font-size="15" fill="#0f172a">5</text></g><rect x="422" y="14" width="56" height="56" rx="10" fill="#bbf7d0" stroke="#10b981" stroke-width="3"/><circle cx="437" cy="29" r="5" fill="#0f172a"/><circle cx="463" cy="29" r="5" fill="#0f172a"/><circle cx="437" cy="42" r="5" fill="#0f172a"/><circle cx="463" cy="42" r="5" fill="#0f172a"/><circle cx="437" cy="55" r="5" fill="#0f172a"/><circle cx="463" cy="55" r="5" fill="#0f172a"/><text x="450" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">6</text><text x="260.0" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">Known: even. Only 2, 4, 6 are left. One of them is a 6.</text></svg></div>
+  <ul class="b" data-brk><li><b>Before and after the news.</b> Say the chance, then click.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The question</th><th>The room</th><th>The chance</th></tr>
+    <tr><td>P(6): nothing known</td><td>all six faces</td><td>1/6</td></tr>
+    <tr><td>P(6 | even): we know it is even</td><td>only {2, 4, 6}</td><td>1/3</td></tr>
+  </table>
+  <ul class="b"><li>The bar <b>|</b> is read "given". This is <b>conditional probability</b>: the news makes the room smaller.</li></ul>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">P(B | A) = P(A and B) / P(A) = (1/6) / (3/6) = 1/3</div>
+  <div class="quiz" data-level="s" data-wide>
+    <div class="qt">A die shows a number more than 3. What is the chance it is a 6?</div>
+    
+    <div class="opts">
+      <button class="opt">1/6</button>
+      <button class="opt">1/2</button>
+      <button class="opt" data-ok>1/3</button>
+      <button class="opt">2/3</button>
+    </div>
+    <div class="expl"><b>1/3.</b> More than 3 is {4, 5, 6}. One of these three is a 6.
+<div data-md="A die: six faces, 1 to 6. Green: 6." class="diag"><svg viewBox="0 0 520 104" xmlns="http://www.w3.org/2000/svg"><g opacity="0.25"><rect x="32" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="60" cy="42" r="5" fill="#0f172a"/><text x="60" y="92" text-anchor="middle" font-size="15" fill="#0f172a">1</text></g><g opacity="0.25"><rect x="110" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="125" cy="29" r="5" fill="#0f172a"/><circle cx="151" cy="55" r="5" fill="#0f172a"/><text x="138" y="92" text-anchor="middle" font-size="15" fill="#0f172a">2</text></g><g opacity="0.25"><rect x="188" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="203" cy="29" r="5" fill="#0f172a"/><circle cx="216" cy="42" r="5" fill="#0f172a"/><circle cx="229" cy="55" r="5" fill="#0f172a"/><text x="216" y="92" text-anchor="middle" font-size="15" fill="#0f172a">3</text></g><rect x="266" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="281" cy="29" r="5" fill="#0f172a"/><circle cx="307" cy="29" r="5" fill="#0f172a"/><circle cx="281" cy="55" r="5" fill="#0f172a"/><circle cx="307" cy="55" r="5" fill="#0f172a"/><text x="294" y="92" text-anchor="middle" font-size="15" fill="#0f172a">4</text><rect x="344" y="14" width="56" height="56" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/><circle cx="359" cy="29" r="5" fill="#0f172a"/><circle cx="385" cy="29" r="5" fill="#0f172a"/><circle cx="372" cy="42" r="5" fill="#0f172a"/><circle cx="359" cy="55" r="5" fill="#0f172a"/><circle cx="385" cy="55" r="5" fill="#0f172a"/><text x="372" y="92" text-anchor="middle" font-size="15" fill="#0f172a">5</text><rect x="422" y="14" width="56" height="56" rx="10" fill="#bbf7d0" stroke="#10b981" stroke-width="3"/><circle cx="437" cy="29" r="5" fill="#0f172a"/><circle cx="463" cy="29" r="5" fill="#0f172a"/><circle cx="437" cy="42" r="5" fill="#0f172a"/><circle cx="463" cy="42" r="5" fill="#0f172a"/><circle cx="437" cy="55" r="5" fill="#0f172a"/><circle cx="463" cy="55" r="5" fill="#0f172a"/><text x="450" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">6</text></svg></div></div>
+  </div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt">You draw a card. It is red. What is the chance it is a heart?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>1/2</button>
+      <button class="opt">1/4</button>
+      <button class="opt">1/26</button>
+      <button class="opt">2/3</button>
+    </div>
+    <div class="expl"><b>1/2.</b> Given red, the room is the 26 red cards. 13 of them are hearts: 13/26. 1/4 forgets the news.
+</div>
+  </div>
+  <div class="quiz" data-level="t" data-wide>
+    <div class="qt">Given a king, the chance of a heart. And given a heart, the chance of a king. The two answers are:</div>
+    
+    <div class="opts">
+      <button class="opt">Both 1/4</button>
+      <button class="opt" data-ok>1/4, then 1/13</button>
+      <button class="opt">1/13, then 1/4</button>
+      <button class="opt">Both 1/13</button>
+    </div>
+    <div class="expl"><b>1/4, then 1/13.</b> Given a king: 4 kings, 1 is a heart. Given a heart: 13 hearts, 1 is a king. Turn the "given" around and the answer changes.
+</div>
+  </div>
+  <div class="take">Next, the same idea on Sachin's data: given that he scored more than 50, how likely is a win?</div>
+</section>
+
+<section class="step" data-nav="Given that" data-tag="Given that">
+  <h2>Given that: the room gets smaller</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> he has just crossed 50. Now tell me: how likely is an India win?</div></div>
+  <ul class="b"><li>This was question 10 of the homework. The owner already <b>knows</b> something: he scored more than 50.</li><li>So we do not look at all 360 innings. We look only at the 119 where that is true.</li></ul>
+  <div class="diag"><svg viewBox="0 0 640 138" xmlns="http://www.w3.org/2000/svg"><text x="30" y="30" text-anchor="start" font-size="15" font-weight="700" fill="#0f172a">The 119 innings with more than 50 runs</text><rect x="30" y="50" width="356" height="54" fill="#dcfce7" stroke="#10b981" stroke-width="3"/><text x="208" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">73</text><text x="208" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">India won</text><rect x="386" y="50" width="224" height="54" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="498" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">46</text><text x="498" y="126" text-anchor="middle" font-size="13" fill="#0f172a">India did not win</text></svg><div class="cap">Given A, the 119 innings are the whole room. 73 of them are wins.</div></div>
+  <pre class="py" data-file="sachin.py" data-wide>given_A = sachin_data[event_A]     # only the 119 innings
+
+P_B_given_A = given_A['Won'].sum() / len(given_A)
+print(len(given_A), round(P_B_given_A, 4))</pre>
+  <div class="ask"><span class="ic">✋</span><div>India won 51 in 100 of all matches. And in the matches where he scored more than 50?</div></div>
+  <div class="vote">
+    <div class="vopt">About 20 in 100</div>
+    <div class="vopt">About 51 in 100</div>
+    <div class="vopt" data-win>About 61 in 100</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">119 0.6134</div>
+    <ul class="b">
+      <li><b>73 / 119 = 0.61.</b> Knowing that he scored more than 50 lifts the chance of a win from 0.51 to 0.61.</li>
+      <li>When he scored 50 or less, India won 46 in 100.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Conditional probability</b>, as on the die: P(B | A).</li><li>The bottom of the fraction is no longer 360. It is the size of the given event.</li></ul>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">P(B | A) = P(A and B) / P(A)</div>
+  <ul class="b"><li>Check: 0.2028 / 0.3306 = 0.6134. The same number, from the probabilities alone.</li></ul>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a live win predictor does exactly this. Every ball adds a "given", and the chance of a win is worked out again on a smaller room.</div>
+</section>
+
+<section class="step" data-nav="Given: the order" data-tag="Given that">
+  <h2>P(B | A) is not P(A | B)</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A commentator:</b> he is past 50 again. Will he go on to a century?</div></div>
+  <div class="ask"><span class="ic">✋</span><div>A bucket has 100 apples. 30 are red. 10 of the red ones are rotten. You pick a <b>red</b> apple. How likely is it rotten?</div></div>
+  <div class="vote">
+    <div class="vopt">10 / 100</div>
+    <div class="vopt" data-win>10 / 30</div>
+    <div class="vopt">30 / 100</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>10 / 30.</b> You are already inside the red apples. The bottom of the fraction is 30, not 100.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>The same on our data.</b> Given more than 50 runs: a century? Then turn it around.</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>P_C_given_A = given_A['century'].sum() / len(given_A)
+print(round(P_C_given_A, 4))
+
+given_C = sachin_data[sachin_data['century']]
+P_A_given_C = (given_C['runs'] &gt; 50).sum() / len(given_C)
+print(len(given_C), round(P_A_given_C, 4))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Given a century, how likely is "more than 50 runs"?</div></div>
+  <div class="vote">
+    <div class="vopt">0.39</div>
+    <div class="vopt">0.13</div>
+    <div class="vopt" data-win>1.0</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">0.3866
+46 1.0</div>
+    <ul class="b">
+      <li><b>1.0.</b> Every century is above 50. But only 46 of the 119 scores above 50 became a century: 0.39.</li>
+      <li><b>P(century | above 50) = 0.39. P(above 50 | century) = 1.</b> Turning a "given" around changes the answer.</li>
+    </ul>
+    <div class="diag"><svg viewBox="0 0 640 138" xmlns="http://www.w3.org/2000/svg"><text x="30" y="30" text-anchor="start" font-size="15" font-weight="700" fill="#0f172a">The 119 innings with more than 50 runs</text><rect x="30" y="50" width="224" height="54" fill="#dcfce7" stroke="#10b981" stroke-width="3"/><text x="142" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">46</text><text x="142" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">a century</text><rect x="254" y="50" width="356" height="54" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="432" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">73</text><text x="432" y="126" text-anchor="middle" font-size="13" fill="#0f172a">51 to 99</text></svg><div class="cap">Given more than 50 runs: 46 of 119 became a century.</div></div>
+  </div>
+  <div class="quiz" data-level="m" data-wide>
+    <div class="qt"><span class="pq">Quiz 4</span>A box has 4 red and 6 blue balls. One ball is drawn, and it is red. It is not put back. What is the chance that the next ball is also red?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>3/9 = 1/3</button>
+      <button class="opt">4/10</button>
+      <button class="opt">6/9</button>
+      <button class="opt">5/9</button>
+    </div>
+    <div class="expl"><b>3/9.</b> Given the first red ball, the box is smaller: 9 balls, 3 of them red. The "given" changed both numbers of the fraction.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> "most centuries come after a fifty" and "most fifties become centuries" are two different claims. A team that mixes them up overpays for a player who starts well and stops.</div>
+</section>
+
+<section class="step" data-nav="Multiplication rule" data-tag="Given that">
+  <h2>The multiplication rule: A and B</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> more than 50 runs <b>and</b> a win. Build that chance from two simpler ones.</div></div>
+  <ul class="b"><li>Take the "given" formula and move one piece across. It becomes a rule for <b>and</b>.</li></ul>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">P(A and B) = P(A) × P(B | A)</div>
+  <ul class="b"><li>In words: first A must happen (0.33). Then, given A, B must happen (0.61).</li></ul>
+  <pre class="py" data-file="sachin.py" data-wide>P_A_and_B = P_A * P_B_given_A       # the multiplication rule
+print(round(P_A_and_B, 4))
+
+print(round(P_A * P_B, 4))          # if they were independent</pre>
+  <div class="ask"><span class="ic">✋</span><div>0.33 × 0.61. Will it match the 73 / 360 we counted?</div></div>
+  <div class="vote">
+    <div class="vopt" data-win>Yes: 0.20</div>
+    <div class="vopt">No: it is smaller</div>
+    <div class="vopt">No: it is larger</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">0.2028
+0.169</div>
+    <ul class="b">
+      <li><b>0.2028 again.</b> The count and the rule agree.</li>
+      <li>The second line multiplies P(A) by plain P(B): 0.17. That is <b>wrong here</b>, because a big score changes the chance of a win.</li>
+    </ul>
+    
+  </div>
+  <ul class="b" data-brk><li><b>Independent events:</b> one does not change the chance of the other. Then P(B | A) = P(B), and the rule is short.</li></ul>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">independent:   P(A and B) = P(A) × P(B)</div>
+  <div class="ask"><span class="ic">✋</span><div>Two dice. The first shows 4 and the second shows 6. How likely?</div></div>
+  <div class="vote">
+    <div class="vopt">1/6</div>
+    <div class="vopt">1/12</div>
+    <div class="vopt" data-win>1/36</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>1/36.</b> One die does not know what the other did: 1/6 × 1/6.</li>
+      <li><b>The test for independence:</b> is P(B | A) equal to P(B)? For our two events: 0.61 against 0.51. Not independent.</li>
+    </ul>
+    
+  </div>
+  <div class="quiz" data-level="t" data-wide>
+    <div class="qt"><span class="pq">Quiz 5</span>A fair coin is tossed twice. A: the first toss is heads. B: the second toss is heads. Which statement is <b>wrong</b>?</div>
+    
+    <div class="opts">
+      <button class="opt">P(A) = P(B) = 0.5</button>
+      <button class="opt">P(A and B) = P(A) × P(B)</button>
+      <button class="opt">P(not A) = 1 - P(A)</button>
+      <button class="opt" data-ok>P(A or B) = P(A) + P(B)</button>
+    </div>
+    <div class="expl"><b>P(A or B) = P(A) + P(B) is wrong.</b> Both tosses can be heads, so the overlap must be taken away: 0.5 + 0.5 - 0.25 = 0.75. The two tosses are independent, so multiplying is right.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> multiply plain chances only when the events are independent. A wrong multiplication can make a likely thing look almost impossible, as the next case shows.</div>
+</section>
+
+<section class="step" data-nav="A court case" data-tag="Given that">
+  <h2>A real case: multiplying what should not be multiplied</h2>
+  <div class="ask"><span class="ic">✋</span><div>A witness describes a robber: a man with a beard and a moustache. One man in 10 has a beard, one in 4 a moustache. Is "beard and moustache" one man in 40?</div></div>
+  <div class="vote">
+    <div class="vopt">Yes: 1/10 × 1/4</div>
+    <div class="vopt" data-win>No: most men with a beard also have a moustache</div>
+    <div class="vopt">It cannot be known at all</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>No.</b> Given a beard, a moustache is very likely. The two are not independent, so plain chances cannot be multiplied.</li>
+    </ul>
+    
+  </div>
+  <div class="case"><div class="tag">Real case · 1968</div><h4>People v. Collins: one chance in 12 million</h4><ul><li>Los Angeles, June 1964: a woman is robbed. Witnesses describe a blond woman with a ponytail, and a man with a beard and a moustache in a yellow car.</li><li>At the trial the prosecutor gave six chances: yellow car 1/10, moustache 1/4, ponytail 1/10, blond hair 1/3, beard 1/10, such a couple in a car 1/1000.</li><li>He multiplied them: <b>one chance in 12 million</b> that another couple fits. The jury found the couple guilty.</li><li>1968: the Supreme Court of California set the judgment aside. No figure had any evidence behind it, and nobody had shown that the six were independent.</li></ul><div class="lesson">Multiply plain chances only for independent events. For the others the rule needs the "given": P(A) × P(B | A).</div><div class="src">Read: <a href="https://scocal.stanford.edu/opinion/people-v-collins-22583">the judgment (Stanford Law School)</a> · <a href="https://en.wikipedia.org/wiki/People_v._Collins">People v. Collins (Wikipedia)</a></div></div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> fraud scores, credit scores and risk models multiply many chances. If the signals overlap, such as the same city and the same pin code, the result looks far more certain than it is.</div>
+</section>
+
+<section class="step" data-nav="Bayes" data-tag="Bayes">
+  <h2>Bayes' theorem: turn the "given" around</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> the toss is done: India bats first. How likely is a century from him today?</div></div>
+  <ul class="b"><li>A scout knows this: <b>of his 46 centuries, 30 came when India batted first.</b> That is P(first | century) = 0.65.</li><li>The owner asks the other way: P(century | first). We saw that the two are not the same.</li></ul>
+  <ul class="b" data-brk><li>"A and B" can be written two ways: P(A) × P(B | A), and P(B) × P(A | B). Set them equal and move one piece.</li></ul>
+  <div class="take" style="font-family:Menlo,monospace;font-size:1.05em">P(A | B) = P(B | A) × P(A) / P(B)</div>
+  <table class="tbl">
+    <tr><th>The piece</th><th>Its name</th><th>Here</th></tr>
+    <tr><td>P(A)</td><td>the <b>prior</b>: what we believed before the news</td><td>P(century) = 0.13</td></tr>
+    <tr><td>P(B | A)</td><td>the <b>likelihood</b>: how well the news fits A</td><td>P(first | century) = 0.65</td></tr>
+    <tr><td>P(B)</td><td>the <b>evidence</b>: how common the news is</td><td>P(first) = 0.47</td></tr>
+    <tr><td>P(A | B)</td><td>the <b>posterior</b>: what we believe after the news</td><td>?</td></tr>
+  </table>
+  <pre class="py" data-file="sachin.py" data-wide>event_C = sachin_data['century']      # C: a century
+first = sachin_data['Inns'] == 1      # F: India batted first
+
+P_C = event_C.sum() / total
+P_F = first.sum() / total
+P_F_given_C = (event_C &amp; first).sum() / event_C.sum()
+
+P_C_given_F = P_F_given_C * P_C / P_F     # Bayes
+print(round(P_F_given_C, 4), round(P_C_given_F, 4))</pre>
+  <div class="ask"><span class="ic">✋</span><div>Before the toss: a century in 13 of 100 innings. After "India bats first"?</div></div>
+  <div class="vote">
+    <div class="vopt">Still 13 in 100</div>
+    <div class="vopt" data-win>About 18 in 100</div>
+    <div class="vopt">About 65 in 100</div>
+  </div>
+  <button class="rv run" data-reveal="next" data-vote="prev">Run</button>
+  <div class="reveal">
+    <div class="out">0.6522 0.1765</div>
+    <ul class="b">
+      <li><b>0.65 × 0.13 / 0.47 = 0.18.</b> The news lifts the chance from 13 to 18 in 100.</li>
+      <li>Check by counting: 30 centuries in the 170 innings batting first. 30 / 170 = 0.18. Batting second: 16 / 190 = 0.08.</li>
+    </ul>
+    <div class="diag"><svg viewBox="0 0 640 138" xmlns="http://www.w3.org/2000/svg"><text x="30" y="30" text-anchor="start" font-size="15" font-weight="700" fill="#0f172a">The 170 innings where India batted first</text><rect x="30" y="50" width="102" height="54" fill="#dcfce7" stroke="#10b981" stroke-width="3"/><text x="81" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">30</text><text x="81" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">a century</text><rect x="132" y="50" width="478" height="54" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="371" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">140</text><text x="371" y="126" text-anchor="middle" font-size="13" fill="#0f172a">no century</text></svg><div class="cap">Bayes gives 0.1765. So does the count: 30 of 170.</div></div>
+  </div>
+  <div class="src" style="font-size:.8rem;color:#64748b">See it move: <a href="https://seeing-theory.brown.edu/bayesian-inference/index.html" target="_blank" rel="noopener">Seeing Theory, Bayesian inference</a> (Brown University, free)</div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> a belief should move when news arrives, and by the right amount. Bayes is the rule for that: start from the prior, weigh the news, get the new belief.</div>
+</section>
+
+<section class="step" data-nav="A positive test" data-tag="Bayes">
+  <h2>A positive test: how worried should she be?</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">A hospital's head of screening:</b> our screening test came back positive for a patient. What do I tell her?</div></div>
+  <ul class="b"><li>Of 1,000 women who take the test, <b>10 have the disease</b>. The test finds 8 of those 10.</li><li>Of the 990 who are healthy, the test is wrongly positive for 95.</li></ul>
+  <div class="ask"><span class="ic">✋</span><div>A woman tests positive. How likely is it that she has the disease?</div></div>
+  <div class="vote">
+    <div class="vopt">About 80 in 100</div>
+    <div class="vopt">About 50 in 100</div>
+    <div class="vopt" data-win>About 8 in 100</div>
+  </div>
+  <button class="rv" data-reveal="next" data-vote="prev">Show</button>
+  <div class="reveal">
+    
+    <ul class="b">
+      <li><b>8 of 103: about 8 in 100.</b> 103 women test positive. Only 8 of them have the disease.</li>
+      <li>The test is good. But the disease is rare, so the few wrong results among 990 healthy women outnumber the 8 right ones.</li>
+    </ul>
+    <div class="diag"><svg viewBox="0 0 640 138" xmlns="http://www.w3.org/2000/svg"><text x="30" y="30" text-anchor="start" font-size="15" font-weight="700" fill="#0f172a">The 103 women with a positive test</text><rect x="30" y="50" width="45" height="54" fill="#dcfce7" stroke="#10b981" stroke-width="3"/><text x="53" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">8</text><text x="96" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">have the disease</text><rect x="75" y="50" width="535" height="54" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="343" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">95</text><text x="343" y="126" text-anchor="middle" font-size="13" fill="#0f172a">healthy, wrongly positive</text></svg><div class="cap">P(disease | positive) = 8 / 103. P(positive | disease) = 8 / 10. Two different numbers.</div></div>
+  </div>
+  <div class="case"><div class="tag">Real case · 2007</div><h4>Most doctors got this wrong</h4><ul><li>The psychologist Gerd Gigerenzer gave this question to 160 gynaecologists, with the figures as percentages.</li><li>Only <b>21 percent</b> understood that the answer is about 1 in 10. Most believed 80 to 90 in 100.</li><li>They were then taught to write the figures as counts of people, as on this page.</li><li>After that, <b>87 percent</b> understood the right numbers.</li></ul><div class="lesson">P(disease | positive) is not P(positive | disease). Write counts, not percentages, and the answer shows itself.</div><div class="src">Read: <a href="https://www.bps.org.uk/psychologist/i-took-plunge-and-chose-risky-option">interview with Gerd Gigerenzer (The Psychologist)</a> · <a href="https://www.psychologicalscience.org/observer/helping-physicians-understand-screening-tests-will-improve-health-care">his own account (APS Observer)</a></div></div>
+  <ul class="b" data-brk><li><b>The same rule in software.</b> A spam filter asks: given these words, how likely is spam? In 2002 Paul Graham built one this way: on his own mail it missed fewer than 5 spams in 1,000, with no good mail lost.</li></ul>
+  <div class="src" style="font-size:.8rem;color:#64748b">Read: <a href="https://www.paulgraham.com/spam.html">A Plan for Spam (Paul Graham, 2002)</a></div>
+  <div class="quiz" data-level="t" data-wide>
+    <div class="qt"><span class="pq">Quiz 6</span>In a factory 60% of the workers are skilled and 40% are unskilled. A skilled worker makes a good item 90% of the time, an unskilled worker 60% of the time. An item is picked and it is <b>defective</b>. Which statement is true?</div>
+    
+    <div class="opts">
+      <button class="opt" data-ok>It was more likely made by an unskilled worker than by a skilled one</button>
+      <button class="opt">The chance that a skilled worker made it is 60%</button>
+      <button class="opt">The chance that an unskilled worker made it is 40%</button>
+      <button class="opt">Skilled and unskilled are equally likely</button>
+    </div>
+    <div class="expl"><b>More likely unskilled.</b> Take 100 items: 60 from skilled workers, 6 of them defective. 40 from unskilled workers, 16 defective. Of the 22 defective items, 16 are from unskilled workers: 73%.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> fraud alerts, medical tests and spam filters all raise false alarms. Bayes tells the business how many alarms are real before it blocks a card or frightens a patient.</div>
+</section>
+
+<section class="step" data-nav="Extra: a tree" data-tag="Bayes">
+  <h2>Extra: three events, one branch at a time</h2>
+  <div class="take hw"><b>Extra.</b> One step further. Nothing after it depends on it.</div>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> India bats first, he makes 50 to 99, and India wins. All three together: how likely?</div></div>
+  <ul class="b"><li>Three events: chain the multiplication rule. Each step is "given everything before it".</li></ul>
+  <div class="diag"><svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tr13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker><marker id="tr13r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef4444"/></marker><marker id="tr13g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker></defs><rect x="20" y="106" width="120" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="80" y="129.5" text-anchor="middle" font-size="13" fill="#0f172a">360 innings</text><rect x="220" y="40" width="160" height="38" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="300" y="63.5" text-anchor="middle" font-size="13" fill="#0f172a">batted first: 170</text><rect x="220" y="172" width="160" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="300" y="195.5" text-anchor="middle" font-size="13" fill="#0f172a">batted second: 190</text><rect x="450" y="40" width="150" height="38" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="525" y="63.5" text-anchor="middle" font-size="13" fill="#0f172a">50 to 99 runs: 30</text><rect x="450" y="172" width="150" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="525" y="195.5" text-anchor="middle" font-size="13" fill="#0f172a">50 to 99 runs: 45</text><rect x="660" y="40" width="84" height="38" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="702" y="63.5" text-anchor="middle" font-size="13" fill="#0f172a">won: 20</text><rect x="660" y="172" width="84" height="38" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><text x="702" y="195.5" text-anchor="middle" font-size="13" fill="#0f172a">won: 25</text><line x1="140" y1="118" x2="216" y2="66" stroke="#64748b" stroke-width="2" marker-end="url(#tr13)"/><line x1="140" y1="132" x2="216" y2="186" stroke="#64748b" stroke-width="2" marker-end="url(#tr13)"/><line x1="380" y1="59" x2="446" y2="59" stroke="#64748b" stroke-width="2" marker-end="url(#tr13)"/><line x1="380" y1="191" x2="446" y2="191" stroke="#64748b" stroke-width="2" marker-end="url(#tr13)"/><line x1="600" y1="59" x2="656" y2="59" stroke="#64748b" stroke-width="2" marker-end="url(#tr13)"/><line x1="600" y1="191" x2="656" y2="191" stroke="#64748b" stroke-width="2" marker-end="url(#tr13)"/><text x="300" y="100" text-anchor="middle" font-size="12" fill="#475569">170 / 360</text><text x="525" y="100" text-anchor="middle" font-size="12" fill="#475569">30 / 170</text><text x="702" y="100" text-anchor="middle" font-size="12" fill="#475569">20 / 30</text><text x="300" y="232" text-anchor="middle" font-size="12" fill="#475569">190 / 360</text><text x="525" y="232" text-anchor="middle" font-size="12" fill="#475569">45 / 190</text><text x="702" y="232" text-anchor="middle" font-size="12" fill="#475569">25 / 45</text></svg><div class="cap">Top branch: 170/360 × 30/170 × 20/30 = 20/360. Each fraction looks only at the box before it.</div></div>
+  <pre class="py" data-file="sachin.py" data-wide>r = sachin_data['runs']
+mid = (r &gt;= 50) &amp; (r &lt; 100)        # 50 to 99 runs
+won = sachin_data['Won']
+
+print((first &amp; mid).sum(), (first &amp; mid &amp; won).sum())
+print(round((first &amp; mid &amp; won).sum() / total, 4))</pre>
+  <button class="rv run" data-reveal="next">Run</button>
+  <div class="reveal">
+    <div class="out">30 20
+0.0556</div>
+    <ul class="b">
+      <li>30 innings: batted first, 50 to 99 runs. India won 20 of them. All three together: 20 / 360 = 0.06.</li>
+      <li>Read a branch as a "given": P(win | first and 50 to 99) = 20 / 30 = 0.67. Batting second: 25 / 45 = 0.56.</li>
+      <li>Only two choices, first or second, so P(second) = 1 - P(first). With three or more choices, that shortcut is wrong.</li>
+    </ul>
+    
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> an auction team asks layered questions: at this ground, against this team, batting first. A tree keeps each "given" in its place.</div>
+</section>
+
+<section class="step" data-nav="Which rule?" data-tag="Bayes">
+  <h2>Which rule? Listen for the word</h2>
+  <div class="ask biz"><span class="ic">💼</span><div><b class="who">An IPL team owner:</b> my analysts send me a new question every day. How do I know which rule it needs?</div></div>
+  <ul class="b"><li>Read the question. Find the word. Say the rule, then click the cell.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The word in the question</th><th>The rule</th></tr>
+    <tr><td><b>and</b>, both</td><td>multiplication: P(A) × P(B | A). Independent: P(A) × P(B)</td></tr>
+    <tr><td><b>or</b>, at least one of the two</td><td>addition: P(A) + P(B) - P(A and B)</td></tr>
+    <tr><td><b>not</b>, neither, none</td><td>the complement: 1 - P(...)</td></tr>
+    <tr><td><b>given</b>, if, among those who</td><td>conditional: P(A and B) / P(A), on the smaller room</td></tr>
+    <tr><td>a "given" the wrong way round</td><td>Bayes: P(B | A) × P(A) / P(B)</td></tr>
+  </table>
+  <ul class="b" data-brk><li><b>Six steps for any probability question:</b> read it slowly; count all outcomes; count the ones you want; find the word; pick the rule; work it out one line at a time.</li></ul>
+  <div class="quiz" data-level="t" data-wide>
+    <div class="qt"><span class="pq">Quiz 7</span>A box has 4 red, 5 blue and 6 green balls. Two balls are drawn, and the first is not put back. Which statement is true?</div>
+    
+    <div class="opts">
+      <button class="opt">Both red is as likely as both green</button>
+      <button class="opt">Two balls of the same colour are more likely than two of different colours</button>
+      <button class="opt">One red and one blue is as likely as one blue and one green</button>
+      <button class="opt" data-ok>The chance of at least one green ball is more than 50%</button>
+    </div>
+    <div class="expl"><b>At least one green: 66%.</b> Use "not": no green is 9/15 × 8/14 = 72/210. So at least one green is 1 - 72/210 = 138/210. Both red is 12/210, both green 30/210. Same colour is 62/210, less than half.
+</div>
+  </div>
+  <div class="take biz"><b class="who">Why the business needs this:</b> the hard part of a probability question at work is never the arithmetic. It is hearing whether the manager said "and", "or" or "given".</div>
+</section>
+
+<section class="step" data-nav="Recap">
+  <h2>Recap</h2>
+  <div class="ask"><span class="ic">✍️</span><div>Two minutes. Three points you would tell a friend who missed today. <span class="timer" data-sec="120"></span></div></div>
+  <button class="rv" data-reveal="next">Compare</button>
+  <div class="reveal">
+    
+    <ul class="b"><li>Probability is a share in the long run, from 0 to 1. From data: the rows where it happened, divided by all rows.</li><li>An event is a mask. <code>&amp;</code> is "and", <code>|</code> is "or", <code>~</code> is "not".</li><li>Or: add, and take the overlap away once. Not: 1 minus.</li><li>Given: the room gets smaller. P(B | A) is not P(A | B).</li><li>And: P(A) × P(B | A). Multiply plain chances only for independent events.</li><li>Bayes turns a "given" around: prior, news, posterior.</li></ul>
+  </div>
+  <ul class="b" data-brk><li><b>The owner's questions, answered.</b> Say the number, then click the cell.</li></ul>
+  <table class="tbl" data-cells>
+    <tr><th>The question</th><th>The rule</th><th>Our answer</th></tr>
+    <tr><td>How often a century?</td><td>a share</td><td>46 of 360: 0.13</td></tr>
+    <tr><td>More than 50 runs, or a win?</td><td>addition</td><td>0.33 + 0.51 - 0.20 = 0.64</td></tr>
+    <tr><td>Given more than 50 runs, a win?</td><td>conditional</td><td>73 of 119: 0.61, against 0.51 overall</td></tr>
+    <tr><td>More than 50 runs and a win?</td><td>multiplication</td><td>0.33 × 0.61 = 0.20</td></tr>
+    <tr><td>Given India bats first, a century?</td><td>Bayes</td><td>0.65 × 0.13 / 0.47 = 0.18</td></tr>
+  </table>
+  <div class="take">Every model you will train gives a probability. These five rules are how you read it, combine it and question it.</div>
+  <div class="src" style="font-size:.75rem;color:#94a3b8">Photo of Maggi and chai: Gannu03, <a href="https://commons.wikimedia.org/wiki/File:Veg_maggi_with_masala_chai.jpg">Wikimedia Commons</a>, CC BY-SA 4.0.</div>
+</section>
+
+</div></main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>
